@@ -9,7 +9,7 @@
 
 - [x] **HERO-01**: Guest sees two large planets on the first screen and both participate in the opening orbit sequence
 - [x] **HERO-02**: Memory scene keeps both large planets visible until the memory sequence fully finishes
-- [ ] **HERO-03**: Secondary large planet leaves the hero only after memory and does so through a smooth scripted transition
+- [x] **HERO-03**: Secondary large planet leaves the hero only after memory and does so through a smooth scripted transition
 - [ ] **HERO-04**: Remaining post-memory planet stays compositionally dominant without covering intro text, guest UI, or CTA
 
 ### Guest Personalization
@@ -58,7 +58,7 @@
 |-------------|-------|--------|
 | HERO-01 | Phase 1 | Complete |
 | HERO-02 | Phase 1 | Complete |
-| HERO-03 | Phase 1 | Pending |
+| HERO-03 | Phase 1 | Complete |
 | GUEST-02 | Phase 1 | Complete |
 | HERO-04 | Phase 2 | Pending |
 | GUEST-01 | Phase 2 | Pending |

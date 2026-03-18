@@ -26,7 +26,7 @@ This roadmap turns the existing cosmic wedding invite into a polished, mobile-fi
 
 Plans:
 - [x] 01-01: Audit and centralize hero state/timeline transitions
-- [ ] 01-02: Fix memory-state retention and post-memory single-planet collapse
+- [x] 01-02: Fix memory-state retention and post-memory single-planet collapse
 - [ ] 01-03: Regression-test left/right guest paths and scene timing
 
 ### Phase 2: Guest Focus & Scroll Handoff
@@ -80,7 +80,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Hero Timeline Integrity | 1/3 | In Progress | 01-01 |
+| 1. Hero Timeline Integrity | 2/3 | In Progress | 01-01, 01-02 |
 | 2. Guest Focus & Scroll Handoff | 0/3 | Not started | - |
 | 3. Mobile Detail Stability | 0/2 | Not started | - |
 | 4. RSVP Interaction Polish | 0/2 | Not started | - |
