@@ -1,5 +1,5 @@
 import { initOrbit, ORBIT_CONFIG } from "./core/orbit.js";
-import { initConstellation } from "./core/constellation.js";
+import { getConstellationBuildDuration, initConstellation } from "./core/constellation.js";
 
 function getGuestPlanetFromUrl() {
   const params = new URLSearchParams(window.location.search);
@@ -348,30 +348,37 @@ function boot() {
     return;
   }
 
+  const heroMinimalMode = true;
+  const enableHeroNarration = true;
   const guestPlanet = getGuestPlanetFromUrl();
-  const orbit = initOrbit({ leftPlanet, rightPlanet, centerPlanet });
+  const orbit = initOrbit({ leftPlanet, rightPlanet, centerPlanet, guestPlanet });
   const heroTimers = new Set();
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const halfOrbitDuration = (Math.PI / ORBIT_CONFIG.speed) * 16.6667;
   const orbitStart = ORBIT_CONFIG.appearDelay + ORBIT_CONFIG.appearDuration * 0.34;
   const introRevealDelay = ORBIT_CONFIG.appearDelay + ORBIT_CONFIG.appearDuration * 0.78;
-  const memoryStart = orbitStart + halfOrbitDuration * 0.92;
+  const memoryStart = orbitStart + halfOrbitDuration;
   const memoryEnd =
     memoryStart +
     ORBIT_CONFIG.memoryFlipDelay +
     ORBIT_CONFIG.memoryFlipDuration * 2 +
     ORBIT_CONFIG.memoryPauseDuration +
     ORBIT_CONFIG.memoryResumeDelay;
-  const focusStart = memoryEnd + 320;
-  const constellationStartDelay = memoryStart + ORBIT_CONFIG.memoryFlipDelay * 0.8;
-  const namedStarDelay = Number(namedStar?.dataset.delay || 0);
-  const guestRevealStart = Math.max(memoryEnd + 520, constellationStartDelay + namedStarDelay + 160);
+  const focusStart = memoryEnd;
+  const guestRevealStart = memoryEnd + 520;
   const settledStart = guestRevealStart + 1100;
+  const narrativeStart = settledStart + 120;
+  const constellationStartDelay = narrativeStart;
+  const constellationBuildDuration = getConstellationBuildDuration();
+  const secondLineResponsePause = window.innerWidth <= 768 ? 240 : 320;
+  const secondLineRevealStart = constellationStartDelay + constellationBuildDuration + secondLineResponsePause;
   const heroCheckpoints = {
     orbitStart,
     memoryStart,
     memoryEnd,
     focusStart,
+    narrativeStart,
+    secondLineRevealStart,
     guestRevealStart,
     settledStart
   };
@@ -403,20 +410,27 @@ function boot() {
     return timerId;
   };
 
-  initConstellation({
-    root: scene,
-    startDelay: constellationStartDelay
-  });
+  if (enableHeroNarration) {
+    initConstellation({
+      root: scene,
+      startDelay: constellationStartDelay
+    });
+  }
 
   if (reduceMotion) {
     setHeroStage(heroStage, HERO_STAGE.settled);
     orbit.collapseToSinglePlanet({ guestPlanet });
-    introText?.classList.add("is-visible");
-    introTextSecond?.classList.add("is-visible");
-    guestName?.classList.add("is-visible");
-    planetCta?.classList.add("is-visible");
-    guestStarTrail.activate();
     inviteOpen.activate(orbit.activateInvitePlanet());
+    if (enableHeroNarration && introText) {
+      scheduleHeroTask(() => {
+        introText.classList.add("is-visible");
+      }, 320);
+      if (introTextSecond) {
+        scheduleHeroTask(() => {
+          introTextSecond.classList.add("is-visible");
+        }, 1900);
+      }
+    }
     return;
   }
 
@@ -453,20 +467,21 @@ function boot() {
       stage: HERO_STAGE.guest,
       delay: heroCheckpoints.guestRevealStart,
       action() {
-        if (introTextSecond) {
-          introTextSecond.classList.add("is-visible");
-        }
-        if (guestName) {
+        if (!heroMinimalMode && guestName) {
           guestName.classList.add("is-visible");
         }
-        guestStarTrail.activate();
+        if (!heroMinimalMode) {
+          guestStarTrail.activate();
+        }
       }
     },
     {
       stage: HERO_STAGE.settled,
       delay: heroCheckpoints.settledStart,
       action() {
-        planetCta?.classList.add("is-visible");
+        if (!heroMinimalMode) {
+          planetCta?.classList.add("is-visible");
+        }
         inviteOpen.activate(orbit.activateInvitePlanet());
       }
     }
@@ -479,10 +494,22 @@ function boot() {
     }, delay);
   });
 
-  if (introText) {
+  if (!heroMinimalMode && introText) {
     scheduleHeroTask(() => {
       introText.classList.add("is-visible");
     }, introRevealDelay);
+  }
+
+  if (enableHeroNarration && introText) {
+    scheduleHeroTask(() => {
+      introText.classList.add("is-visible");
+    }, heroCheckpoints.narrativeStart);
+  }
+
+  if (enableHeroNarration && introTextSecond) {
+    scheduleHeroTask(() => {
+      introTextSecond.classList.add("is-visible");
+    }, heroCheckpoints.secondLineRevealStart);
   }
 }
 
