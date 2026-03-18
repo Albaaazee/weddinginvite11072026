@@ -362,11 +362,11 @@ function boot() {
     ORBIT_CONFIG.memoryFlipDuration * 2 +
     ORBIT_CONFIG.memoryPauseDuration +
     ORBIT_CONFIG.memoryResumeDelay;
-  const focusStart = memoryEnd + 200;
+  const focusStart = memoryEnd + 320;
   const constellationStartDelay = memoryStart + ORBIT_CONFIG.memoryFlipDelay * 0.8;
   const namedStarDelay = Number(namedStar?.dataset.delay || 0);
-  const guestRevealStart = Math.max(memoryEnd + 360, constellationStartDelay + namedStarDelay + 120);
-  const settledStart = guestRevealStart + 900;
+  const guestRevealStart = Math.max(memoryEnd + 520, constellationStartDelay + namedStarDelay + 160);
+  const settledStart = guestRevealStart + 1100;
   const heroCheckpoints = {
     orbitStart,
     memoryStart,
