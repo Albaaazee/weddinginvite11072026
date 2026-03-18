@@ -10,19 +10,19 @@
 - [x] **HERO-01**: Guest sees two large planets on the first screen and both participate in the opening orbit sequence
 - [x] **HERO-02**: Memory scene keeps both large planets visible until the memory sequence fully finishes
 - [x] **HERO-03**: Secondary large planet leaves the hero only after memory and does so through a smooth scripted transition
-- [ ] **HERO-04**: Remaining post-memory planet stays compositionally dominant without covering intro text, guest UI, or CTA
+- [x] **HERO-04**: Remaining post-memory planet stays compositionally dominant without covering intro text, guest UI, or CTA
 
 ### Guest Personalization
 
-- [ ] **GUEST-01**: Named guest star and guest name feel integrated into the planetary system instead of appearing as disconnected overlays
+- [x] **GUEST-01**: Named guest star and guest name feel integrated into the planetary system instead of appearing as disconnected overlays
 - [x] **GUEST-02**: `?planet=left|right` determines which planetary storyline remains after the memory scene
-- [ ] **GUEST-03**: Intro copy, guest name, and invite CTA remain readable over the animated background on phone widths
+- [x] **GUEST-03**: Intro copy, guest name, and invite CTA remain readable over the animated background on phone widths
 
 ### Scroll & Flow
 
-- [ ] **FLOW-01**: Hero never behaves like a locked or isolated first screen; the landing scrolls naturally as one page
-- [ ] **FLOW-02**: Guest can open the invitation by tapping the active planet or CTA and be scrolled smoothly to the details section
-- [ ] **FLOW-03**: No overflow or scene state blocks manual downward scrolling after the intro begins or ends
+- [x] **FLOW-01**: Hero never behaves like a locked or isolated first screen; the landing scrolls naturally as one page
+- [x] **FLOW-02**: Guest can open the invitation by tapping the active planet or CTA and be scrolled smoothly to the details section
+- [x] **FLOW-03**: No overflow or scene state blocks manual downward scrolling after the intro begins or ends
 
 ### Event & RSVP
 
@@ -60,12 +60,12 @@
 | HERO-02 | Phase 1 | Complete |
 | HERO-03 | Phase 1 | Complete |
 | GUEST-02 | Phase 1 | Complete |
-| HERO-04 | Phase 2 | Pending |
-| GUEST-01 | Phase 2 | Pending |
-| GUEST-03 | Phase 2 | Pending |
-| FLOW-01 | Phase 2 | Pending |
-| FLOW-02 | Phase 2 | Pending |
-| FLOW-03 | Phase 2 | Pending |
+| HERO-04 | Phase 2 | Complete |
+| GUEST-01 | Phase 2 | Complete |
+| GUEST-03 | Phase 2 | Complete |
+| FLOW-01 | Phase 2 | Complete |
+| FLOW-02 | Phase 2 | Complete |
+| FLOW-03 | Phase 2 | Complete |
 | INFO-01 | Phase 3 | Pending |
 | RSVP-02 | Phase 3 | Pending |
 | RSVP-01 | Phase 4 | Pending |

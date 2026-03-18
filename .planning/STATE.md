@@ -2,15 +2,18 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
+current_phase: 2
+current_phase_name: Guest Focus & Scroll Handoff
+current_plan: 3
 status: executing
-stopped_at: Completed 01-02-PLAN.md
-last_updated: "2026-03-18T10:12:52.949Z"
-last_activity: 2026-03-18 — Completed Plan 02 orbit memory retention and guest-focus collapse
+stopped_at: Completed 02-02-PLAN.md
+last_updated: "2026-03-18T17:12:45.630Z"
+last_activity: 2026-03-18
 progress:
   total_phases: 4
   completed_phases: 0
-  total_plans: 3
-  completed_plans: 2
+  total_plans: 6
+  completed_plans: 4
   percent: 67
 ---
 
@@ -21,32 +24,36 @@ progress:
 See: .planning/PROJECT.md (updated 2026-03-18)
 
 **Core value:** Each guest should feel personally invited into the couple's cosmic story while immediately understanding when, where, and how to attend the wedding.
-**Current focus:** Phase 1: Hero Timeline Integrity
+**Current focus:** Phase 2: Guest Focus & Scroll Handoff
 
 ## Current Position
 
-Phase: 1 of 4 (Hero Timeline Integrity)
-Plan: 2 of 3 in current phase
-Status: In progress
-Last activity: 2026-03-18 — Completed Plan 02 orbit memory retention and guest-focus collapse
+**Current Phase:** 2
+**Current Phase Name:** Guest Focus & Scroll Handoff
+**Total Phases:** 4
+**Current Plan:** 3
+**Total Plans in Phase:** 3
+**Status:** Ready to execute
+**Last Activity:** 2026-03-18
 
 Progress: [███████░░░] 67%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 2
-- Average duration: 5 min
-- Total execution time: 0.2 hours
+- Total plans completed: 4
+- Average duration: 4 min
+- Total execution time: 0.3 hours
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
 | 01 | 2 | 10min | 5min |
+| 02 | 2 | 5min | 3min |
 
 **Recent Trend:**
-- Last 5 plans: 01-01 (7min), 01-02 (3min)
+- Last 5 plans: 01-01 (7min), 01-02 (3min), 02-01 (2min), 02-02 (3min)
 - Trend: Stable
 
 ## Accumulated Context
@@ -65,6 +72,9 @@ Recent decisions affecting current work:
 - [Phase 01]: Keep memory retention inside the existing RAF orbit loop by tuning visibility floors and depth falloff instead of adding a new animation system.
 - [Phase 01]: Define explicit chosen/other/center collapse targets in getSinglePlanetLayout() so post-memory focus stays branch-safe for ?planet=left|right.
 - [Phase 01]: Drive post-memory retreat with transform, opacity, and filter only; do not hide the secondary planet with display changes.
+- [Phase 02]: Derive second-line copy timing from the constellation build duration rather than a viewport-specific hardcoded delay.
+- [Phase 02-guest-focus-scroll-handoff]: Use settledStart as the post-second-line CTA reveal beat so the hero can breathe before the handoff.
+- [Phase 02-guest-focus-scroll-handoff]: Keep the dropped center planet as the canonical CTA and bind the text label through the same openInvite() scroll path.
 
 ### Pending Todos
 
@@ -76,6 +86,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-18T10:12:52.946Z
-Stopped at: Completed 01-02-PLAN.md
-Resume file: .planning/phases/01-hero-timeline-integrity/01-03-PLAN.md
+Last session: 2026-03-18T17:12:45.628Z
+Stopped at: Completed 02-02-PLAN.md
+Resume file: None

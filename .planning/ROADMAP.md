@@ -41,8 +41,8 @@ Plans:
 **Plans**: 3 plans
 
 Plans:
-- [ ] 02-01: Rebalance post-memory hero composition and text hierarchy
-- [ ] 02-02: Wire active-planet / CTA handoff into continuous page scroll
+- [x] 02-01: Rebalance post-memory hero composition and text hierarchy
+- [x] 02-02: Wire active-planet / CTA handoff into continuous page scroll
 - [ ] 02-03: Reduce visual noise and mobile friction in the guest-focus scene
 
 ### Phase 3: Mobile Detail Stability
@@ -81,6 +81,6 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Hero Timeline Integrity | 2/3 | In Progress | 01-01, 01-02 |
-| 2. Guest Focus & Scroll Handoff | 0/3 | Not started | - |
+| 2. Guest Focus & Scroll Handoff | 2/3 | In Progress | 02-01, 02-02 |
 | 3. Mobile Detail Stability | 0/2 | Not started | - |
 | 4. RSVP Interaction Polish | 0/2 | Not started | - |
