@@ -8,7 +8,7 @@ current_plan: 3
 status: executing
 stopped_at: Completed 02-02-PLAN.md
 last_updated: "2026-03-18T17:12:45.630Z"
-last_activity: 2026-03-18
+last_activity: 2026-03-18 — Phase 2 is ready for 02-03 after recording 02-01 alongside the existing 02-02 summary
 progress:
   total_phases: 4
   completed_phases: 0
@@ -34,7 +34,7 @@ See: .planning/PROJECT.md (updated 2026-03-18)
 **Current Plan:** 3
 **Total Plans in Phase:** 3
 **Status:** Ready to execute
-**Last Activity:** 2026-03-18
+**Last Activity:** 2026-03-18 — Phase 2 is ready for 02-03 after recording 02-01 alongside the existing 02-02 summary
 
 Progress: [███████░░░] 67%
 
@@ -72,6 +72,7 @@ Recent decisions affecting current work:
 - [Phase 01]: Keep memory retention inside the existing RAF orbit loop by tuning visibility floors and depth falloff instead of adding a new animation system.
 - [Phase 01]: Define explicit chosen/other/center collapse targets in getSinglePlanetLayout() so post-memory focus stays branch-safe for ?planet=left|right.
 - [Phase 01]: Drive post-memory retreat with transform, opacity, and filter only; do not hide the secondary planet with display changes.
+- [Phase 02]: Use an eight-star deterministic path with equal visual weight so the map reads as a premium constellation instead of a centered cluster.
 - [Phase 02]: Derive second-line copy timing from the constellation build duration rather than a viewport-specific hardcoded delay.
 - [Phase 02-guest-focus-scroll-handoff]: Use settledStart as the post-second-line CTA reveal beat so the hero can breathe before the handoff.
 - [Phase 02-guest-focus-scroll-handoff]: Keep the dropped center planet as the canonical CTA and bind the text label through the same openInvite() scroll path.
@@ -88,4 +89,4 @@ None yet.
 
 Last session: 2026-03-18T17:12:45.628Z
 Stopped at: Completed 02-02-PLAN.md
-Resume file: None
+Resume file: .planning/phases/02-guest-focus-scroll-handoff/02-03-PLAN.md
