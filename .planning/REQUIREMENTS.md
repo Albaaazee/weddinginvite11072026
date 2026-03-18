@@ -7,15 +7,15 @@
 
 ### Hero Narrative
 
-- [ ] **HERO-01**: Guest sees two large planets on the first screen and both participate in the opening orbit sequence
-- [ ] **HERO-02**: Memory scene keeps both large planets visible until the memory sequence fully finishes
+- [x] **HERO-01**: Guest sees two large planets on the first screen and both participate in the opening orbit sequence
+- [x] **HERO-02**: Memory scene keeps both large planets visible until the memory sequence fully finishes
 - [ ] **HERO-03**: Secondary large planet leaves the hero only after memory and does so through a smooth scripted transition
 - [ ] **HERO-04**: Remaining post-memory planet stays compositionally dominant without covering intro text, guest UI, or CTA
 
 ### Guest Personalization
 
 - [ ] **GUEST-01**: Named guest star and guest name feel integrated into the planetary system instead of appearing as disconnected overlays
-- [ ] **GUEST-02**: `?planet=left|right` determines which planetary storyline remains after the memory scene
+- [x] **GUEST-02**: `?planet=left|right` determines which planetary storyline remains after the memory scene
 - [ ] **GUEST-03**: Intro copy, guest name, and invite CTA remain readable over the animated background on phone widths
 
 ### Scroll & Flow
@@ -56,10 +56,10 @@
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| HERO-01 | Phase 1 | Pending |
-| HERO-02 | Phase 1 | Pending |
+| HERO-01 | Phase 1 | Complete |
+| HERO-02 | Phase 1 | Complete |
 | HERO-03 | Phase 1 | Pending |
-| GUEST-02 | Phase 1 | Pending |
+| GUEST-02 | Phase 1 | Complete |
 | HERO-04 | Phase 2 | Pending |
 | GUEST-01 | Phase 2 | Pending |
 | GUEST-03 | Phase 2 | Pending |

@@ -104,61 +104,61 @@ function getSinglePlanetLayout(guestPlanet) {
   if (window.innerWidth <= 768) {
     return {
       chosen: {
-        x: side * Math.min(window.innerWidth * 0.04, 14),
-        y: window.innerHeight * 0.022,
-        scale: 1.08,
+        x: side * Math.min(window.innerWidth * 0.085, 30),
+        y: window.innerHeight * 0.01,
+        scale: 1.18,
         opacity: 1,
         blur: 0,
-        zIndex: 1500
+        zIndex: 1680
       },
       other: {
-        x: side * -Math.min(window.innerWidth * 0.28, 102),
-        y: Math.min(window.innerHeight * 0.06, 34),
-        scale: 0.78,
-        opacity: 0,
-        blur: 3.4,
-        zIndex: 880
+        x: side * -Math.min(window.innerWidth * 0.36, 128),
+        y: Math.min(window.innerHeight * 0.085, 44),
+        scale: 0.72,
+        opacity: 0.1,
+        blur: 4.8,
+        zIndex: 760
       },
       center: {
         x: 0,
-        y: Math.min(window.innerHeight * 0.18, 108),
-        scale: 0.72,
-        opacity: 0,
-        blur: 3.8,
-        zIndex: 820
+        y: Math.min(window.innerHeight * 0.17, 100),
+        scale: 0.76,
+        opacity: 0.16,
+        blur: 2.8,
+        zIndex: 700
       },
-      inviteOffsetY: Math.min(window.innerHeight * 0.1, 56),
-      inviteScale: 1.16
+      inviteOffsetY: Math.min(window.innerHeight * 0.105, 60),
+      inviteScale: 1.22
     };
   }
 
   return {
     chosen: {
-      x: side * Math.min(window.innerWidth * 0.06, 56),
-      y: window.innerHeight * 0.02,
-      scale: 1.1,
+      x: side * Math.min(window.innerWidth * 0.085, 88),
+      y: window.innerHeight * 0.008,
+      scale: 1.22,
       opacity: 1,
       blur: 0,
-      zIndex: 1500
+      zIndex: 1720
     },
     other: {
-      x: side * -Math.min(window.innerWidth * 0.2, 220),
-      y: Math.min(window.innerHeight * 0.08, 78),
-      scale: 0.82,
-      opacity: 0,
-      blur: 3.4,
-      zIndex: 900
+      x: side * -Math.min(window.innerWidth * 0.27, 268),
+      y: Math.min(window.innerHeight * 0.1, 94),
+      scale: 0.74,
+      opacity: 0.08,
+      blur: 5.2,
+      zIndex: 780
     },
     center: {
       x: 0,
-      y: Math.min(window.innerHeight * 0.22, 160),
-      scale: 0.7,
-      opacity: 0,
-      blur: 4,
-      zIndex: 820
+      y: Math.min(window.innerHeight * 0.2, 144),
+      scale: 0.76,
+      opacity: 0.14,
+      blur: 3,
+      zIndex: 720
     },
-    inviteOffsetY: Math.min(window.innerHeight * 0.11, 82),
-    inviteScale: 1.18
+    inviteOffsetY: Math.min(window.innerHeight * 0.11, 84),
+    inviteScale: 1.24
   };
 }
 
@@ -267,12 +267,18 @@ export function initOrbit({ leftPlanet, rightPlanet, centerPlanet }) {
     const otherPlanet = guestPlanet === "right" ? leftPlanet : rightPlanet;
     const layout = getSinglePlanetLayout(guestPlanet);
 
-    [leftPlanet, rightPlanet, centerPlanet].forEach((planet) => {
-      setPlanetTransition(
-        planet,
-        "transform 2.8s cubic-bezier(0.16, 0.84, 0.16, 1), opacity 1.9s ease, filter 1.9s ease"
-      );
-    });
+    setPlanetTransition(
+      chosenPlanet,
+      "transform 2.8s cubic-bezier(0.16, 0.84, 0.16, 1), opacity 1.8s ease, filter 1.8s ease"
+    );
+    setPlanetTransition(
+      otherPlanet,
+      "transform 3s cubic-bezier(0.16, 0.84, 0.16, 1), opacity 2.35s ease, filter 2.35s ease"
+    );
+    setPlanetTransition(
+      centerPlanet,
+      "transform 2.6s cubic-bezier(0.16, 0.84, 0.16, 1), opacity 2.1s ease, filter 2.1s ease"
+    );
 
     setPlanetState(
       chosenPlanet,
