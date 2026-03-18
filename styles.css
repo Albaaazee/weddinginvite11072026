@@ -210,12 +210,12 @@ body {
 .hero-stage[data-stage="focus"],
 .hero-stage[data-stage="settled"] {
   --hero-vignette-opacity: 0.5;
-  --hero-focus-opacity: 0.18;
+  --hero-focus-opacity: 0.2;
   --hero-glow-opacity: 0.34;
   --hero-near-opacity: 0.22;
   --hero-far-opacity: 0.14;
   --hero-constellation-opacity: 0.42;
-  --hero-text-support-opacity: 0.28;
+  --hero-text-support-opacity: 0.32;
   --hero-center-clear-opacity: 0.16;
   --hero-scene-scale: 1.01;
   --hero-scene-shift-y: -0.25rem;
@@ -434,7 +434,13 @@ body {
 .hero-stage[data-stage="focus"] .intro-text,
 .hero-stage[data-stage="settled"] .intro-text {
   left: 62%;
+  top: calc(50% + clamp(4.8rem, 12vw, 8.1rem));
   width: min(78vw, 30rem);
+}
+
+.hero-stage[data-stage="focus"] .guest-name,
+.hero-stage[data-stage="settled"] .guest-name {
+  max-width: min(42vw, 15rem);
 }
 
 .intro-text__line {
