@@ -291,14 +291,32 @@ function initInviteOpen({ target, cta, reduceMotion }) {
   };
 
   let activePlanet = null;
+  const attachInviteTrigger = (node) => {
+    if (!node) {
+      return;
+    }
+
+    node.setAttribute("role", "button");
+    node.setAttribute("aria-label", "Открыть приглашение");
+    node.tabIndex = 0;
+    node.addEventListener("click", openInvite);
+    node.addEventListener("keydown", handleKeyOpen);
+  };
+  const detachInviteTrigger = (node) => {
+    if (!node) {
+      return;
+    }
+
+    node.removeAttribute("role");
+    node.removeAttribute("aria-label");
+    node.removeAttribute("tabindex");
+    node.removeEventListener("click", openInvite);
+    node.removeEventListener("keydown", handleKeyOpen);
+  };
 
   if (cta) {
-    cta.setAttribute("role", "button");
-    cta.tabIndex = 0;
-    cta.setAttribute("aria-label", "Открыть приглашение");
     cta.removeAttribute("aria-hidden");
-    cta.addEventListener("click", openInvite);
-    cta.addEventListener("keydown", handleKeyOpen);
+    attachInviteTrigger(cta);
   }
 
   return {
@@ -309,21 +327,13 @@ function initInviteOpen({ target, cta, reduceMotion }) {
 
       if (activePlanet) {
         activePlanet.classList.remove("planet--scroll-active");
-        activePlanet.removeAttribute("role");
-        activePlanet.removeAttribute("aria-label");
-        activePlanet.removeAttribute("tabindex");
-        activePlanet.removeEventListener("click", openInvite);
-        activePlanet.removeEventListener("keydown", handleKeyOpen);
+        detachInviteTrigger(activePlanet);
       }
 
       activePlanet = planet;
       activePlanet.classList.remove("planet--scroll-ready");
       activePlanet.classList.add("planet--scroll-active");
-      activePlanet.setAttribute("role", "button");
-      activePlanet.setAttribute("aria-label", "Открыть приглашение");
-      activePlanet.tabIndex = 0;
-      activePlanet.addEventListener("click", openInvite);
-      activePlanet.addEventListener("keydown", handleKeyOpen);
+      attachInviteTrigger(activePlanet);
     }
   };
 }
