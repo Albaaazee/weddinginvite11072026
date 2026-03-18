@@ -1,7 +1,7 @@
 const ORBIT_CONFIG = {
   radiusX: 248,
   radiusY: 60,
-  speed: 0.0042,
+  speed: 0.006,
   minScale: 0.86,
   maxScale: 1.1,
   backOpacity: 0.64,
@@ -104,61 +104,61 @@ function getSinglePlanetLayout(guestPlanet) {
   if (window.innerWidth <= 768) {
     return {
       chosen: {
-        x: side * Math.min(window.innerWidth * 0.085, 30),
-        y: window.innerHeight * 0.01,
-        scale: 1.18,
+        x: side * Math.min(window.innerWidth * 0.018, 8),
+        y: -Math.min(window.innerHeight * 0.01, 8),
+        scale: 1.24,
         opacity: 1,
         blur: 0,
         zIndex: 1680
       },
       other: {
-        x: side * -Math.min(window.innerWidth * 0.36, 128),
-        y: Math.min(window.innerHeight * 0.085, 44),
-        scale: 0.72,
-        opacity: 0.1,
-        blur: 4.8,
+        x: side * -Math.min(window.innerWidth * 0.44, 156),
+        y: Math.min(window.innerHeight * 0.05, 26),
+        scale: 0.8,
+        opacity: 0.22,
+        blur: 5.4,
         zIndex: 760
       },
       center: {
         x: 0,
-        y: Math.min(window.innerHeight * 0.17, 100),
-        scale: 0.76,
-        opacity: 0.16,
-        blur: 2.8,
+        y: Math.min(window.innerHeight * 0.16, 92),
+        scale: 0.72,
+        opacity: 0.14,
+        blur: 3.2,
         zIndex: 700
       },
-      inviteOffsetY: Math.min(window.innerHeight * 0.105, 60),
-      inviteScale: 1.22
+      inviteOffsetY: Math.min(window.innerHeight * 0.1, 56),
+      inviteScale: 1.26
     };
   }
 
   return {
     chosen: {
-      x: side * Math.min(window.innerWidth * 0.085, 88),
-      y: window.innerHeight * 0.008,
-      scale: 1.22,
+      x: side * Math.min(window.innerWidth * 0.02, 18),
+      y: -Math.min(window.innerHeight * 0.012, 10),
+      scale: 1.28,
       opacity: 1,
       blur: 0,
       zIndex: 1720
     },
     other: {
-      x: side * -Math.min(window.innerWidth * 0.27, 268),
-      y: Math.min(window.innerHeight * 0.1, 94),
-      scale: 0.74,
-      opacity: 0.08,
-      blur: 5.2,
+      x: side * -Math.min(window.innerWidth * 0.34, 328),
+      y: Math.min(window.innerHeight * 0.055, 34),
+      scale: 0.82,
+      opacity: 0.18,
+      blur: 6.1,
       zIndex: 780
     },
     center: {
       x: 0,
-      y: Math.min(window.innerHeight * 0.2, 144),
-      scale: 0.76,
-      opacity: 0.14,
-      blur: 3,
+      y: Math.min(window.innerHeight * 0.18, 128),
+      scale: 0.74,
+      opacity: 0.12,
+      blur: 3.4,
       zIndex: 720
     },
-    inviteOffsetY: Math.min(window.innerHeight * 0.11, 84),
-    inviteScale: 1.24
+    inviteOffsetY: Math.min(window.innerHeight * 0.1, 74),
+    inviteScale: 1.3
   };
 }
 
@@ -233,20 +233,51 @@ export function initOrbit({ leftPlanet, rightPlanet, centerPlanet }) {
     const leftPlanetVisibility = isMemoryLocked ? Math.max(leftVisibility, 0.9) : leftVisibility;
     const rightPlanetVisibility = isMemoryLocked ? Math.max(rightVisibility, 0.9) : rightVisibility;
     const centerPlanetVisibility = isMemoryLocked ? Math.min(centerVisibility, 0.68) : centerVisibility;
-    const orbitRadiusX = responsive.radiusX * (isMemoryLocked ? 1.08 : 1);
-    const orbitRadiusY = responsive.radiusY * (isMemoryLocked ? 1.14 : 1);
-    const orbitOffsetY = window.innerHeight * (isMemoryLocked ? 0.02 : 0.032);
+    const orbitRadiusX = responsive.radiusX;
+    const orbitRadiusY = responsive.radiusY;
+    const orbitOffsetY = window.innerHeight * (isMemoryLocked ? 0.014 : 0.03);
 
     if (!invitePlanetArmed) {
-      setCenterPlanet(centerPlanet, easedAppear, centerPlanetVisibility, orbitOffsetY);
+      if (isMemoryLocked) {
+        setCenterPlanet(centerPlanet, easedAppear, 0.54, Math.min(window.innerHeight * 0.105, 78));
+      } else {
+        setCenterPlanet(centerPlanet, easedAppear, centerPlanetVisibility, orbitOffsetY);
+      }
     }
 
-    if (appearElapsed > ORBIT_CONFIG.appearDuration && !isMemorySequenceActive) {
+    if (appearElapsed > ORBIT_CONFIG.appearDuration * 0.34 && !isMemorySequenceActive) {
       angle += ORBIT_CONFIG.speed * (delta / 16.6667);
     }
 
-    setOrbitPlanet(leftPlanet, leftAngle, orbitRadiusX, orbitRadiusY, easedAppear, leftPlanetVisibility, orbitOffsetY, orbitPresentation);
-    setOrbitPlanet(rightPlanet, rightAngle, orbitRadiusX, orbitRadiusY, easedAppear, rightPlanetVisibility, orbitOffsetY, orbitPresentation);
+    if (isMemoryLocked) {
+      const memorySpread = responsive.radiusX * (window.innerWidth <= 768 ? 0.94 : 1.02);
+      const memoryLineY = window.innerWidth <= 768 ? 8 : 12;
+      const memoryScale = window.innerWidth <= 768 ? 0.98 : 1.02;
+
+      setPlanetState(leftPlanet, -memorySpread, memoryLineY, memoryScale, 0.96, 0.16, 980);
+      setPlanetState(rightPlanet, memorySpread, memoryLineY, memoryScale, 0.96, 0.16, 980);
+    } else {
+      setOrbitPlanet(
+        leftPlanet,
+        leftAngle,
+        orbitRadiusX,
+        orbitRadiusY,
+        easedAppear,
+        leftPlanetVisibility,
+        orbitOffsetY,
+        orbitPresentation
+      );
+      setOrbitPlanet(
+        rightPlanet,
+        rightAngle,
+        orbitRadiusX,
+        orbitRadiusY,
+        easedAppear,
+        rightPlanetVisibility,
+        orbitOffsetY,
+        orbitPresentation
+      );
+    }
 
     animationFrameId = window.requestAnimationFrame(render);
   };
@@ -269,15 +300,15 @@ export function initOrbit({ leftPlanet, rightPlanet, centerPlanet }) {
 
     setPlanetTransition(
       chosenPlanet,
-      "transform 2.8s cubic-bezier(0.16, 0.84, 0.16, 1), opacity 1.8s ease, filter 1.8s ease"
+      "transform 3.05s cubic-bezier(0.16, 0.84, 0.16, 1), opacity 1.9s ease, filter 1.9s ease"
     );
     setPlanetTransition(
       otherPlanet,
-      "transform 3s cubic-bezier(0.16, 0.84, 0.16, 1), opacity 2.35s ease, filter 2.35s ease"
+      "transform 3.2s cubic-bezier(0.16, 0.84, 0.16, 1), opacity 2.8s ease, filter 2.8s ease"
     );
     setPlanetTransition(
       centerPlanet,
-      "transform 2.6s cubic-bezier(0.16, 0.84, 0.16, 1), opacity 2.1s ease, filter 2.1s ease"
+      "transform 2.8s cubic-bezier(0.16, 0.84, 0.16, 1), opacity 2.3s ease, filter 2.3s ease"
     );
 
     setPlanetState(

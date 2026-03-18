@@ -353,20 +353,20 @@ function boot() {
   const heroTimers = new Set();
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const halfOrbitDuration = (Math.PI / ORBIT_CONFIG.speed) * 16.6667;
-  const orbitStart = ORBIT_CONFIG.appearDelay + ORBIT_CONFIG.appearDuration * 0.48;
+  const orbitStart = ORBIT_CONFIG.appearDelay + ORBIT_CONFIG.appearDuration * 0.34;
   const introRevealDelay = ORBIT_CONFIG.appearDelay + ORBIT_CONFIG.appearDuration * 0.78;
-  const memoryStart = orbitStart + halfOrbitDuration * 0.32;
+  const memoryStart = orbitStart + halfOrbitDuration * 0.92;
   const memoryEnd =
     memoryStart +
     ORBIT_CONFIG.memoryFlipDelay +
     ORBIT_CONFIG.memoryFlipDuration * 2 +
     ORBIT_CONFIG.memoryPauseDuration +
     ORBIT_CONFIG.memoryResumeDelay;
-  const focusStart = memoryEnd + 140;
+  const focusStart = memoryEnd + 200;
   const constellationStartDelay = memoryStart + ORBIT_CONFIG.memoryFlipDelay * 0.8;
   const namedStarDelay = Number(namedStar?.dataset.delay || 0);
-  const guestRevealStart = Math.max(memoryEnd + 240, constellationStartDelay + namedStarDelay + 120);
-  const settledStart = guestRevealStart + 760;
+  const guestRevealStart = Math.max(memoryEnd + 360, constellationStartDelay + namedStarDelay + 120);
+  const settledStart = guestRevealStart + 900;
   const heroCheckpoints = {
     orbitStart,
     memoryStart,
