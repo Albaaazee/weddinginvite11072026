@@ -328,8 +328,7 @@ body {
 }
 
 .guest-name,
-.floating-guest-star,
-.planet-cta {
+.floating-guest-star {
   display: none !important;
 }
 
@@ -608,13 +607,14 @@ body {
 .planet-cta {
   position: absolute;
   left: 50%;
-  bottom: clamp(10rem, 20vh, 11.6rem);
-  z-index: 1700;
+  bottom: max(1.2rem, calc(env(safe-area-inset-bottom) + clamp(1rem, 4vh, 2.1rem)));
+  z-index: 1780;
   display: grid;
   justify-items: center;
-  gap: 0.42rem;
-  width: min(86vw, 22rem);
-  transform: translateX(-50%) translateY(0.8rem);
+  gap: 0.55rem;
+  width: min(88vw, 18rem);
+  padding: 0.75rem 1rem 0.35rem;
+  transform: translateX(-50%) translateY(0.9rem);
   opacity: var(--hero-cta-opacity);
   filter: blur(8px);
   transition:
@@ -622,6 +622,21 @@ body {
     filter 1.1s ease,
     transform 1.1s ease;
   pointer-events: none;
+}
+
+.planet-cta::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 999px;
+  background:
+    radial-gradient(circle at 50% 40%, rgba(132, 167, 241, 0.18), rgba(132, 167, 241, 0.04) 38%, rgba(132, 167, 241, 0) 72%),
+    linear-gradient(180deg, rgba(6, 10, 26, 0.36), rgba(6, 10, 26, 0.08));
+  box-shadow:
+    0 0 1.2rem rgba(107, 139, 220, 0.08),
+    inset 0 0 0 1px rgba(201, 220, 255, 0.08);
+  opacity: 0.9;
 }
 
 .planet-cta.is-visible {
@@ -635,14 +650,17 @@ body {
 .planet-cta__label {
   margin: 0;
   color: rgba(248, 243, 235, 0.96);
-  font-family: var(--story-font);
-  font-size: clamp(1.42rem, 2.4vw, 2.4rem);
-  line-height: 1;
-  white-space: nowrap;
+  font-family: var(--body-font);
+  font-size: clamp(0.82rem, 1.2vw, 0.96rem);
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  text-align: center;
+  max-width: 18ch;
   text-shadow:
-    0 0 0.8rem rgba(255, 241, 214, 0.12),
-    0 0 1.8rem rgba(117, 157, 255, 0.08),
-    0 0 2.6rem rgba(255, 236, 196, 0.06);
+    0 0 0.7rem rgba(255, 241, 214, 0.12),
+    0 0 1.5rem rgba(117, 157, 255, 0.08);
 }
 
 .planet-cta__arrows {
@@ -955,7 +973,7 @@ body {
 .planet-cta:focus-visible {
   outline: 2px solid rgba(242, 232, 195, 0.85);
   outline-offset: 0.4rem;
-  border-radius: 1rem;
+  border-radius: 999px;
 }
 
 .page-content {
@@ -1698,11 +1716,15 @@ body {
   }
 
   .planet-cta {
-    bottom: clamp(10.6rem, 22vh, 12.4rem);
+    bottom: max(0.95rem, calc(env(safe-area-inset-bottom) + 0.95rem));
+    width: min(92vw, 15.5rem);
+    gap: 0.44rem;
+    padding: 0.62rem 0.8rem 0.28rem;
   }
 
   .planet-cta__label {
-    font-size: clamp(1.18rem, 5.4vw, 1.72rem);
+    font-size: clamp(0.76rem, 3.4vw, 0.88rem);
+    letter-spacing: 0.18em;
   }
 
   .page-content {

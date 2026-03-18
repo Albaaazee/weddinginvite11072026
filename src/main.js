@@ -366,12 +366,12 @@ function boot() {
     ORBIT_CONFIG.memoryResumeDelay;
   const focusStart = memoryEnd;
   const guestRevealStart = memoryEnd + 520;
-  const settledStart = guestRevealStart + 1100;
-  const narrativeStart = settledStart + 120;
+  const narrativeStart = guestRevealStart + 1220;
   const constellationStartDelay = narrativeStart;
   const constellationBuildDuration = getConstellationBuildDuration();
   const secondLineResponsePause = window.innerWidth <= 768 ? 240 : 320;
   const secondLineRevealStart = constellationStartDelay + constellationBuildDuration + secondLineResponsePause;
+  const settledStart = secondLineRevealStart + (window.innerWidth <= 768 ? 620 : 720);
   const heroCheckpoints = {
     orbitStart,
     memoryStart,
@@ -418,9 +418,8 @@ function boot() {
   }
 
   if (reduceMotion) {
-    setHeroStage(heroStage, HERO_STAGE.settled);
+    setHeroStage(heroStage, HERO_STAGE.focus);
     orbit.collapseToSinglePlanet({ guestPlanet });
-    inviteOpen.activate(orbit.activateInvitePlanet());
     if (enableHeroNarration && introText) {
       scheduleHeroTask(() => {
         introText.classList.add("is-visible");
@@ -431,6 +430,11 @@ function boot() {
         }, 1900);
       }
     }
+    scheduleHeroTask(() => {
+      setHeroStage(heroStage, HERO_STAGE.settled);
+      planetCta?.classList.add("is-visible");
+      inviteOpen.activate(orbit.activateInvitePlanet());
+    }, 2520);
     return;
   }
 
@@ -479,9 +483,7 @@ function boot() {
       stage: HERO_STAGE.settled,
       delay: heroCheckpoints.settledStart,
       action() {
-        if (!heroMinimalMode) {
-          planetCta?.classList.add("is-visible");
-        }
+        planetCta?.classList.add("is-visible");
         inviteOpen.activate(orbit.activateInvitePlanet());
       }
     }
