@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Свадебное приглашение</title>
+    <link rel="stylesheet" href="styles.css?v=20260318g" />
+  </head>
+  <body>
+    <main class="page">
+      <section class="hero-stage" data-hero-stage data-stage="calm" aria-label="Пролог">
+        <div class="preload-glow" aria-hidden="true"></div>
+        <div class="starfield starfield--near" aria-hidden="true"></div>
+        <div class="starfield starfield--far" aria-hidden="true"></div>
+        <div class="center-clear" aria-hidden="true"></div>
+
+        <div class="scene" data-scene>
+            <div class="planet-system">
+              <div class="planet planet--small" data-planet="center">
+                <span class="planet__memory" aria-hidden="true"></span>
+              </div>
+              <div class="planet planet--large planet--one" data-planet="left">
+                <span class="planet__memory" aria-hidden="true"></span>
+              </div>
+              <div class="planet planet--large planet--two" data-planet="right">
+                <span class="planet__memory" aria-hidden="true"></span>
+              </div>
+            </div>
+
+            <div class="planet-cta" data-planet-cta aria-hidden="true">
+              <p class="planet-cta__label">Открыть приглашение</p>
+              <div class="planet-cta__arrows">
+                <span class="planet-cta__arrow"></span>
+                <span class="planet-cta__arrow"></span>
+              </div>
+            </div>
+
+            <div class="constellation-wrap" aria-hidden="true">
+              <svg class="constellation" viewBox="0 0 1000 600" preserveAspectRatio="none" data-constellation>
+                <defs>
+                  <radialGradient id="silverFill" cx="35%" cy="30%" r="80%">
+                    <stop offset="0" stop-color="#FFFFFF" />
+                    <stop offset="0.38" stop-color="#F3F7FF" />
+                    <stop offset="1" stop-color="#BFD4FF" />
+                  </radialGradient>
+
+                  <radialGradient id="silverHalo" cx="50%" cy="50%" r="60%">
+                    <stop offset="0" stop-color="#EAF2FF" stop-opacity="0.42" />
+                    <stop offset="0.55" stop-color="#C7DCFF" stop-opacity="0.16" />
+                    <stop offset="1" stop-color="#BFD4FF" stop-opacity="0" />
+                  </radialGradient>
+
+                  <filter id="softBloom" x="-120%" y="-120%" width="340%" height="340%">
+                    <feGaussianBlur in="SourceGraphic" stdDeviation="2.1" result="b1" />
+                    <feGaussianBlur in="b1" stdDeviation="6.2" result="b2" />
+                    <feMerge>
+                      <feMergeNode in="b2" />
+                      <feMergeNode in="b1" />
+                      <feMergeNode in="SourceGraphic" />
+                    </feMerge>
+                  </filter>
+
+                  <radialGradient id="silverFill2" cx="35%" cy="30%" r="80%">
+                    <stop offset="0" stop-color="#FFFFFF" />
+                    <stop offset="0.38" stop-color="#F3F7FF" />
+                    <stop offset="1" stop-color="#BFD4FF" />
+                  </radialGradient>
+
+                  <radialGradient id="silverHalo2" cx="50%" cy="50%" r="62%">
+                    <stop offset="0" stop-color="#EEF5FF" stop-opacity="0.55" />
+                    <stop offset="0.55" stop-color="#CFE2FF" stop-opacity="0.22" />
+                    <stop offset="1" stop-color="#BFD4FF" stop-opacity="0" />
+                  </radialGradient>
+
+                  <filter id="softBloomStrong" x="-140%" y="-140%" width="380%" height="380%">
+                    <feGaussianBlur in="SourceGraphic" stdDeviation="2.6" result="b1" />
+                    <feGaussianBlur in="b1" stdDeviation="7.8" result="b2" />
+                    <feGaussianBlur in="b1" stdDeviation="13.5" result="b3" />
+                    <feMerge>
+                      <feMergeNode in="b3" />
+                      <feMergeNode in="b2" />
+                      <feMergeNode in="b1" />
+                      <feMergeNode in="SourceGraphic" />
+                    </feMerge>
+                  </filter>
+
+                  <symbol id="star-regular" viewBox="-50 -50 100 100">
+                    <g filter="url(#softBloom)">
+                      <circle r="30" fill="url(#silverHalo)" />
+                      <path
+                        d="M 0 -42 C 4 -18, 18 -4, 42 0 C 18 4, 4 18, 0 42 C -4 18, -18 4, -42 0 C -18 -4, -4 -18, 0 -42 Z"
+                        fill="url(#silverFill)"
+                      />
+                      <path
+                        d="M 0 -30 C 3 -14, 14 -3, 30 0 C 14 3, 3 14, 0 30 C -3 14, -14 3, -30 0 C -14 -3, -3 -14, 0 -30 Z"
+                        fill="#FFFFFF"
+                        opacity="0.22"
+                      />
+                      <path
+                        d="M 0 -42 C 4 -18, 18 -4, 42 0 C 18 4, 4 18, 0 42 C -4 18, -18 4, -42 0 C -18 -4, -4 -18, 0 -42 Z"
+                        fill="none"
+                        stroke="#EAF2FF"
+                        stroke-opacity="0.35"
+                        stroke-width="1.2"
+                        stroke-linejoin="round"
+                      />
+                    </g>
+                  </symbol>
+
+                  <symbol id="star-named" viewBox="-50 -50 100 100">
+                    <g filter="url(#softBloomStrong)">
+                      <g>
+                        <animateTransform
+                          attributeName="transform"
+                          type="scale"
+                          values="1;1.10;1"
+                          dur="1.8s"
+                          repeatCount="indefinite"
+                          keySplines=".2,.8,.2,1;.2,.8,.2,1"
+                          calcMode="spline"
+                        />
+                        <animate
+                          attributeName="opacity"
+                          values="0.90;1;0.90"
+                          dur="1.8s"
+                          repeatCount="indefinite"
+                        />
+                        <circle r="32" fill="url(#silverHalo2)" />
+                        <path
+                          d="M 0 -42 C 4 -18, 18 -4, 42 0 C 18 4, 4 18, 0 42 C -4 18, -18 4, -42 0 C -18 -4, -4 -18, 0 -42 Z"
+                          fill="url(#silverFill2)"
+                        />
+                        <path
+                          d="M 0 -30 C 3 -14, 14 -3, 30 0 C 14 3, 3 14, 0 30 C -3 14, -14 3, -30 0 C -14 -3, -3 -14, 0 -30 Z"
+                          fill="#FFFFFF"
+                          opacity="0.25"
+                        />
+                        <path
+                          d="M 0 -42 C 4 -18, 18 -4, 42 0 C 18 4, 4 18, 0 42 C -4 18, -18 4, -42 0 C -18 -4, -4 -18, 0 -42 Z"
+                          fill="none"
+                          stroke="#EEF5FF"
+                          stroke-opacity="0.38"
+                          stroke-width="1.2"
+                          stroke-linejoin="round"
+                        />
+                      </g>
+                    </g>
+                  </symbol>
+                </defs>
+
+                <g class="constellation__layer constellation__layer--lines lines" data-constellation-lines></g>
+                <g class="constellation__layer constellation__layer--stars stars" data-constellation-stars></g>
+              </svg>
+            </div>
+
+            <div class="guest-name" data-guest-name>Имя гостя</div>
+          </div>
+
+        <div class="intro-text" data-intro-text>
+          <p class="intro-text__line">Во Вселенной миллиарды звёзд…</p>
+          <p class="intro-text__line intro-text__line--second" data-intro-text-second>
+            Но самые важные — те, что рядом с нами.
+          </p>
+        </div>
+
+        <div class="floating-guest-star" data-floating-guest-star aria-hidden="true">
+          <svg class="floating-guest-star__icon" viewBox="-50 -50 100 100" aria-hidden="true">
+              <defs>
+                <radialGradient id="floatingSilverFill" cx="35%" cy="30%" r="80%">
+                  <stop offset="0" stop-color="#FFFFFF" />
+                  <stop offset="0.38" stop-color="#F3F7FF" />
+                  <stop offset="1" stop-color="#BFD4FF" />
+                </radialGradient>
+
+                <radialGradient id="floatingSilverHalo" cx="50%" cy="50%" r="62%">
+                  <stop offset="0" stop-color="#EEF5FF" stop-opacity="0.55" />
+                  <stop offset="0.55" stop-color="#CFE2FF" stop-opacity="0.22" />
+                  <stop offset="1" stop-color="#BFD4FF" stop-opacity="0" />
+                </radialGradient>
+
+                <filter id="floatingBloomStrong" x="-140%" y="-140%" width="380%" height="380%">
+                  <feGaussianBlur in="SourceGraphic" stdDeviation="2.6" result="b1" />
+                  <feGaussianBlur in="b1" stdDeviation="7.8" result="b2" />
+                  <feGaussianBlur in="b1" stdDeviation="13.5" result="b3" />
+                  <feMerge>
+                    <feMergeNode in="b3" />
+                    <feMergeNode in="b2" />
+                    <feMergeNode in="b1" />
+                    <feMergeNode in="SourceGraphic" />
+                  </feMerge>
+                </filter>
+              </defs>
+
+              <g filter="url(#floatingBloomStrong)">
+                <circle r="32" fill="url(#floatingSilverHalo)" />
+                <path
+                  d="M 0 -42 C 4 -18, 18 -4, 42 0 C 18 4, 4 18, 0 42 C -4 18, -18 4, -42 0 C -18 -4, -4 -18, 0 -42 Z"
+                  fill="url(#floatingSilverFill)"
+                />
+                <path
+                  d="M 0 -30 C 3 -14, 14 -3, 30 0 C 14 3, 3 14, 0 30 C -3 14, -14 3, -30 0 C -14 -3, -3 -14, 0 -30 Z"
+                  fill="#FFFFFF"
+                  opacity="0.25"
+                />
+                <path
+                  d="M 0 -42 C 4 -18, 18 -4, 42 0 C 18 4, 4 18, 0 42 C -4 18, -18 4, -42 0 C -18 -4, -4 -18, 0 -42 Z"
+                  fill="none"
+                  stroke="#EEF5FF"
+                  stroke-opacity="0.38"
+                  stroke-width="1.2"
+                  stroke-linejoin="round"
+                />
+              </g>
+          </svg>
+        </div>
+      </section>
+
+      <section class="page-content" data-open-target aria-label="Приглашение">
+        <div class="continuation-inner" data-continuation-story>
+          <article class="continuation-block story-intro-header" data-story-block>
+            <h2 class="continuation-title">
+              У каждой звезды есть свой мир<br />
+              Но судьба соединяет Вселенные
+            </h2>
+          </article>
+
+          <article class="continuation-block story-panel story-panel--origins" data-story-block>
+            <p>Мы выросли в разных краях.</p>
+            <p>Среди разных пейзажей.</p>
+            <p>Под разными небесами.</p>
+            <p>Каждая планета — это часть нашего пути.</p>
+            <p>Наши семьи. Наши города. Наши воспоминания.</p>
+            <p>Эти миры вращались своими орбитами,</p>
+            <p>пока однажды их траектории не пересеклись.</p>
+            <p>Так родилась новая планета.</p>
+            <p class="continuation-break">Наша.</p>
+          </article>
+
+          <article class="continuation-block story-panel story-panel--guests" data-story-block>
+            <p>Звёзды в этой Вселенной — это вы.</p>
+            <p>Люди, которые были рядом.</p>
+            <p>Люди, которые стали частью нашей истории.</p>
+            <p>Когда вы подтверждаете своё присутствие,</p>
+            <p>ваша звезда загорается</p>
+            <p class="continuation-break">и находит своё место на нашей планете.</p>
+          </article>
+
+          <article class="continuation-block story-panel story-panel--closing" data-story-block>
+            <p>Мы будем счастливы разделить этот день</p>
+            <p>с каждой звездой нашей Вселенной.</p>
+          </article>
+
+          <article class="continuation-block section-header section-header--date" data-story-block>
+            <h2 class="continuation-title date-title">Вселенная выбрала этот день</h2>
+          </article>
+
+          <article class="continuation-block calendar-section media-panel media-panel--calendar" data-story-block>
+            <div class="calendar-wrap">
+              <div class="date-calendar-frame">
+                <img
+                  class="date-calendar-image"
+                  src="./assets/calendar.png"
+                  alt="Календарь события: июль 2026"
+                  width="1024"
+                  height="1024"
+                  loading="eager"
+                  decoding="async"
+                />
+              </div>
+            </div>
+          </article>
+
+          <article class="continuation-block section-header section-header--location" data-story-block>
+            <h2 class="continuation-title location-title">Место где сойдуться наши орбиты</h2>
+          </article>
+
+          <article class="continuation-block location-section media-panel media-panel--location" data-story-block>
+            <div class="location-photo-frame">
+              <img
+                class="location-photo"
+                src="./assets/location-photo.png"
+                alt="Локация свадьбы: Парк-отель Архангельская Слобода"
+                width="1536"
+                height="1024"
+                loading="eager"
+                decoding="async"
+              />
+            </div>
+            <p class="location-address">
+              Ульяновская область, Чердаклинский район, село Архангельское, «Парк-отель Архангельская Слобода».
+            </p>
+            <a
+              class="location-route-button"
+              href="https://yandex.ru/maps/?ll=48.646774%2C54.438278&mode=routes&rtext=~54.438278%2C48.646774&rtt=auto&z=16"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-route-button
+              data-route-address="Ульяновская область, Чердаклинский район, село Архангельское, «Парк-отель Архангельская Слобода»"
+              data-route-coordinates="54.438278,48.646774"
+            >
+              Как добраться
+            </a>
+          </article>
+
+          <article class="continuation-block section-header section-header--timing" data-story-block>
+            <h2 class="continuation-title">Звёздный тайминг дня</h2>
+          </article>
+
+          <article class="continuation-block timing-panel" data-story-block>
+            <p>Мы ещё согласовываем детали программы.</p>
+            <p>Совсем скоро здесь появится расписание нашего особенного дня.</p>
+          </article>
+
+          <article class="continuation-block section-header section-header--dresscode" data-story-block>
+            <h2 class="continuation-title">Dress Code</h2>
+          </article>
+
+          <article class="continuation-block dresscode-section media-panel media-panel--dresscode" data-story-block>
+            <div class="dresscode-photo-frame">
+              <img
+                class="dresscode-photo"
+                src="./assets/dress-code.png"
+                alt="Цветовая палитра свадьбы"
+                width="1536"
+                height="1024"
+                loading="eager"
+                decoding="async"
+              />
+            </div>
+          </article>
+
+          <article class="continuation-block section-header section-header--rsvp" data-story-block>
+            <h2 class="continuation-title">Подтверждение присутствия</h2>
+          </article>
+
+          <article class="continuation-block rsvp-section" data-story-block>
+            <form class="rsvp-form" data-rsvp-form novalidate>
+              <fieldset class="rsvp-fieldset">
+                <legend class="rsvp-legend">Сможете ли вы присутствовать на нашем празднике?</legend>
+                <label class="rsvp-option">
+                  <input type="radio" name="attendance" value="yes" />
+                  <span>С радостью буду</span>
+                </label>
+                <label class="rsvp-option">
+                  <input type="radio" name="attendance" value="no" />
+                  <span>К сожалению, не смогу</span>
+                </label>
+                <span class="rsvp-error" data-error-for="attendance" aria-live="polite"></span>
+              </fieldset>
+
+              <fieldset class="rsvp-fieldset">
+                <legend class="rsvp-legend">Планируете ли вы прийти с сопровождающей?</legend>
+                <label class="rsvp-option">
+                  <input type="radio" name="hasCompanion" value="no" />
+                  <span>Нет</span>
+                </label>
+                <label class="rsvp-option">
+                  <input type="radio" name="hasCompanion" value="yes" />
+                  <span>Да</span>
+                </label>
+                <span class="rsvp-error" data-error-for="hasCompanion" aria-live="polite"></span>
+              </fieldset>
+
+              <div class="rsvp-companion" data-companion-wrap hidden>
+                <label class="rsvp-label" for="companionName">
+                  Если вы будете не одни, заполните поле ниже, пожалуйста. Имя и фамилия вашей спутницы.
+                </label>
+                <input
+                  class="rsvp-input"
+                  id="companionName"
+                  name="companionName"
+                  type="text"
+                  placeholder="Имя и фамилия"
+                  autocomplete="name"
+                  data-companion-input
+                />
+                <span class="rsvp-error" data-error-for="companionName" aria-live="polite"></span>
+              </div>
+
+              <fieldset class="rsvp-fieldset">
+                <legend class="rsvp-legend">Ваши предпочтения по напиткам</legend>
+                <div class="rsvp-options-grid">
+                  <label class="rsvp-option">
+                    <input type="checkbox" name="drinks" value="Красное вино" />
+                    <span>Красное вино</span>
+                  </label>
+                  <label class="rsvp-option">
+                    <input type="checkbox" name="drinks" value="Белое вино" />
+                    <span>Белое вино</span>
+                  </label>
+                  <label class="rsvp-option">
+                    <input type="checkbox" name="drinks" value="Игристое / шампанское" />
+                    <span>Игристое / шампанское</span>
+                  </label>
+                  <label class="rsvp-option">
+                    <input type="checkbox" name="drinks" value="Виски" />
+                    <span>Виски</span>
+                  </label>
+                  <label class="rsvp-option">
+                    <input type="checkbox" name="drinks" value="Коньяк" />
+                    <span>Коньяк</span>
+                  </label>
+                  <label class="rsvp-option">
+                    <input type="checkbox" name="drinks" value="Водка" />
+                    <span>Водка</span>
+                  </label>
+                  <label class="rsvp-option">
+                    <input type="checkbox" name="drinks" value="Джин" />
+                    <span>Джин</span>
+                  </label>
+                  <label class="rsvp-option">
+                    <input type="checkbox" name="drinks" value="Ром" />
+                    <span>Ром</span>
+                  </label>
+                  <label class="rsvp-option">
+                    <input type="checkbox" name="drinks" value="Текила" />
+                    <span>Текила</span>
+                  </label>
+                  <label class="rsvp-option">
+                    <input type="checkbox" name="drinks" value="Коктейли" />
+                    <span>Коктейли</span>
+                  </label>
+                  <label class="rsvp-option">
+                    <input type="checkbox" name="drinks" value="Без алкоголя" />
+                    <span>Без алкоголя</span>
+                  </label>
+                </div>
+              </fieldset>
+
+              <fieldset class="rsvp-fieldset">
+                <legend class="rsvp-legend">Планируете ли вы приехать за день до мероприятия?</legend>
+                <label class="rsvp-option">
+                  <input type="radio" name="earlyArrival" value="yes" />
+                  <span>Да</span>
+                </label>
+                <label class="rsvp-option">
+                  <input type="radio" name="earlyArrival" value="no" />
+                  <span>Нет</span>
+                </label>
+                <label class="rsvp-option">
+                  <input type="radio" name="earlyArrival" value="unknown" />
+                  <span>Пока не знаю</span>
+                </label>
+                <span class="rsvp-error" data-error-for="earlyArrival" aria-live="polite"></span>
+              </fieldset>
+
+              <div class="rsvp-fieldset">
+                <label class="rsvp-legend" for="rsvpNote">Пожелания или важная информация для нас</label>
+                <textarea
+                  class="rsvp-textarea"
+                  id="rsvpNote"
+                  name="note"
+                  rows="4"
+                  placeholder="Напишите, если хотите чем-то поделиться"
+                ></textarea>
+              </div>
+
+              <div class="rsvp-actions">
+                <button class="rsvp-submit" type="submit">Отправить ответ</button>
+                <span class="rsvp-status" data-rsvp-status aria-live="polite"></span>
+              </div>
+            </form>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="./src/main.js?v=20260318g"></script>
+  </body>
+</html>
