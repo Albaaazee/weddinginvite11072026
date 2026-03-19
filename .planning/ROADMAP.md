@@ -24,8 +24,8 @@ This milestone upgrades the shipped invite into a cleaner, more premium, and mor
 
 ## Phases
 
-- [ ] **Phase 5: Scroll Reliability & Page Flow** - Remove blocked or magnetized scrolling and make gesture handoff feel natural
-- [ ] **Phase 6: Premium Visual System** - Refresh the middle-site body with a restrained premium background, borders, and alignment
+- [x] **Phase 5: Scroll Reliability & Page Flow** - Remove blocked or magnetized scrolling and make gesture handoff feel natural
+- [x] **Phase 6: Premium Visual System** - Refresh the landing with the approved premium background, borders, alignment, and dress code presentation
 - [ ] **Phase 7: RSVP Data Backbone** - Extend the form and persist responses cleanly to Google Sheets
 - [ ] **Phase 8: Final Star Scene & Audio** - Add the personalized post-submit page, ambient star field, and music controls
 
@@ -43,23 +43,23 @@ This milestone upgrades the shipped invite into a cleaner, more premium, and mor
 **Plans**: 2 plans
 
 Plans:
-- [ ] 05-01: Audit and remove competing scroll authorities across hero handoff and section boundaries
-- [ ] 05-02: Verify scroll continuity on phone and desktop, then apply targeted flow fixes
+- [x] 05-01: Audit and remove competing scroll authorities across hero handoff and section boundaries
+- [x] 05-02: Verify scroll continuity on phone and desktop, then apply targeted flow fixes
 
 ### Phase 6: Premium Visual System
-**Goal**: The middle body of the invite feels cleaner, more expensive, and more art-directed while staying restrained.
+**Goal**: The invite feels cleaner, more expensive, and more art-directed while staying restrained and scroll-safe.
 **Depends on**: Phase 5
 **Requirements**: VISUAL-01, VISUAL-02, VISUAL-03, VISUAL-04
 **Success Criteria** (what must be TRUE):
-  1. Main content sections use a Starry Night-inspired background system without touching the first or last animated slides.
+  1. The approved painterly premium background supports the current landing experience without destabilizing readability or scroll behavior.
   2. Block alignment, spacing, and typography feel cohesive and premium across mobile and desktop.
   3. Important sections gain premium framing that structures the page without heavy card UI.
   4. Dress code imagery fits the new premium visual language.
 **Plans**: 2 plans
 
 Plans:
-- [ ] 06-01: Establish premium background, layout rhythm, and border system for the main body
-- [ ] 06-02: Integrate refined section visuals, including dress code artwork and responsive polish
+- [x] 06-01: Establish premium background, layout rhythm, and border system for the main body
+- [x] 06-02: Integrate refined section visuals, including dress code artwork and responsive polish
 
 ### Phase 7: RSVP Data Backbone
 **Goal**: RSVP becomes operationally useful, easier to extend, and ready to feed the final page.
@@ -99,7 +99,7 @@ Current milestone phases execute in numeric order: 5 -> 6 -> 7 -> 8
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 5. Scroll Reliability & Page Flow | 0/2 | Not Started | - |
-| 6. Premium Visual System | 0/2 | Not Started | - |
-| 7. RSVP Data Backbone | 0/2 | Not Started | - |
+| 5. Scroll Reliability & Page Flow | 2/2 | Complete | 05-01, 05-02 |
+| 6. Premium Visual System | 2/2 | Complete | 06-01, 06-02 |
+| 7. RSVP Data Backbone | 0/2 | Ready to Execute | - |
 | 8. Final Star Scene & Audio | 0/2 | Not Started | - |

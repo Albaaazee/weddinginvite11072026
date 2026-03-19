@@ -2,19 +2,19 @@
 gsd_state_version: 1.0
 milestone: v1.1
 milestone_name: Premium Invite Upgrade
-current_phase: 5
-current_phase_name: Scroll Reliability & Page Flow
+current_phase: 7
+current_phase_name: RSVP Data Backbone
 current_plan: 1
 status: ready_to_execute
-stopped_at: Phase 5 planned; ready to execute plan 05-01
-last_updated: "2026-03-19T16:48:33Z"
-last_activity: 2026-03-19 - Phase 5 planned with research, validation, and two execution plans
+stopped_at: Phase 7 planned; next step is to execute Plan 07-01
+last_updated: "2026-03-20T00:15:00Z"
+last_activity: 2026-03-20 - Phase 7 planned for RSVP normalization and Google Sheets persistence
 progress:
   total_phases: 4
-  completed_phases: 0
+  completed_phases: 2
   total_plans: 8
-  completed_plans: 0
-  percent: 0
+  completed_plans: 4
+  percent: 50
 ---
 
 # Project State
@@ -24,39 +24,39 @@ progress:
 See: .planning/PROJECT.md (updated 2026-03-19)
 
 **Core value:** Each guest should feel personally invited into the couple's cosmic story while immediately understanding when, where, and how to attend the wedding.
-**Current focus:** Start milestone v1.1 by fixing scroll reliability before the premium redesign and Google Sheets/finale work
+**Current focus:** Execute the RSVP normalization pass before wiring Google Sheets persistence
 
 ## Current Position
 
-**Current Phase:** 5
-**Current Phase Name:** Scroll Reliability & Page Flow
+**Current Phase:** 7
+**Current Phase Name:** RSVP Data Backbone
 **Total Phases:** 4
 **Current Plan:** 1
 **Total Plans in Phase:** 2
 **Status:** Ready to execute
-**Last Activity:** 2026-03-19 - Phase 5 planned with research, validation, and two execution plans
+**Last Activity:** 2026-03-20 - Phase 7 planned for RSVP normalization and Google Sheets persistence
 
-Progress: [..........] 0%
+Progress: [#####.....] 50%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed in current milestone: 0
-- Average duration: n/a
-- Total execution time: 0 hours
+- Total plans completed in current milestone: 4
+- Average duration: 29 min
+- Total execution time: 1.9 hours
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
-| 05 | 0 | - | - |
-| 06 | 0 | - | - |
+| 05 | 2 | 73min | 36.5min |
+| 06 | 2 | 43min | 21.5min |
 | 07 | 0 | - | - |
 | 08 | 0 | - | - |
 
 **Recent Trend:**
-- Last 5 plans: none yet in v1.1
-- Trend: New milestone started
+- Last 5 plans: 05-01 (12min), 05-02 (61min), 06-01 (24min), 06-02 (19min)
+- Trend: Stable
 
 ## Accumulated Context
 
@@ -82,19 +82,23 @@ Recent decisions affecting current work:
 - [Milestone v1.1]: Keep the site static and use Google Apps Script + Google Sheets as the simplest persistence layer.
 - [Milestone v1.1]: Apply the Van Gogh-inspired background only to middle sections, excluding the first and last animated slides.
 - [Milestone v1.1]: Personalize the final page from the current RSVP payload first, with aggregate star count as enhancement.
+- [Phase 05]: Collapse hidden background layers and disable overflow anchoring before reintroducing premium body visuals.
+- [Phase 05]: After invite open, the hero may leave active document flow so manual page scroll remains authoritative.
+- [Phase 06]: Use one approved painterly background across the current landing, including the hero, while preserving readability and scroll safety through a single fixed background layer.
 
 ### Pending Todos
 
-None yet.
+- Execute Phase 7 Plan 07-01 for RSVP normalization and branch-safe payload design.
+- Execute Phase 7 Plan 07-02 for Google Sheets persistence, setup, and verification.
 
 ### Blockers/Concerns
 
 - The Google Sheet, Apps Script project, and final music file do not exist yet; Phase 7 and Phase 8 will need concrete setup inputs.
-- The final background asset choice for the Starry Night-inspired treatment is still open and will need review during Phase 6.
+- The current site background source is still only 1024x1536; it is compositionally approved, but a higher-resolution replacement may be desirable later.
 - Historical plan leftovers `01-03` and `02-03` remain archived in old milestone docs but do not block v1.1.
 
 ## Session Continuity
 
-Last session: 2026-03-19T16:48:33Z
-Stopped at: Phase 5 planned; ready to execute 05-01
-Resume file: .planning/phases/05-scroll-reliability-page-flow/05-01-PLAN.md
+Last session: 2026-03-20T00:15:00Z
+Stopped at: Phase 7 planned and ready to execute
+Resume file: .planning/phases/07-rsvp-data-backbone/07-01-PLAN.md
