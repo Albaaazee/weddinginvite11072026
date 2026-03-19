@@ -1,60 +1,62 @@
 ---
 gsd_state_version: 1.0
-milestone: v1.0
-milestone_name: milestone
-current_phase: 2
-current_phase_name: Guest Focus & Scroll Handoff
-current_plan: 3
-status: executing
-stopped_at: Phase 3 context gathered
-last_updated: "2026-03-19T14:53:43.120Z"
-last_activity: 2026-03-19 — Session resumed into Phase 2 / Plan 02-03 using the mid-plan checkpoint for mobile hero QA
+milestone: v1.1
+milestone_name: Premium Invite Upgrade
+current_phase: 5
+current_phase_name: Scroll Reliability & Page Flow
+current_plan: planning
+status: ready_to_plan
+stopped_at: Milestone v1.1 defined with research complete; Phase 5 is next
+last_updated: "2026-03-19T16:37:44Z"
+last_activity: 2026-03-19 - Milestone v1.1 Premium Invite Upgrade created after research and scope definition
 progress:
   total_phases: 4
   completed_phases: 0
-  total_plans: 6
-  completed_plans: 4
-  percent: 67
+  total_plans: 8
+  completed_plans: 0
+  percent: 0
 ---
 
 # Project State
 
 ## Project Reference
 
-See: .planning/PROJECT.md (updated 2026-03-18)
+See: .planning/PROJECT.md (updated 2026-03-19)
 
 **Core value:** Each guest should feel personally invited into the couple's cosmic story while immediately understanding when, where, and how to attend the wedding.
-**Current focus:** Phase 2: Guest Focus & Scroll Handoff
+**Current focus:** Start milestone v1.1 by fixing scroll reliability before the premium redesign and Google Sheets/finale work
 
 ## Current Position
 
-**Current Phase:** 2
-**Current Phase Name:** Guest Focus & Scroll Handoff
+**Current Phase:** 5
+**Current Phase Name:** Scroll Reliability & Page Flow
 **Total Phases:** 4
-**Current Plan:** 3
-**Total Plans in Phase:** 3
-**Status:** Ready to execute
-**Last Activity:** 2026-03-19 — Session resumed into Phase 2 / Plan 02-03 using the mid-plan checkpoint for mobile hero QA
+**Current Plan:** planning
+**Total Plans in Phase:** 2
+**Status:** Ready to plan
+**Last Activity:** 2026-03-19 - Milestone v1.1 Premium Invite Upgrade created after research and scope definition
 
-Progress: [███████░░░] 67%
+Progress: [..........] 0%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 4
-- Average duration: 4 min
-- Total execution time: 0.3 hours
+- Total plans completed in current milestone: 0
+- Average duration: n/a
+- Total execution time: 0 hours
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
-| 01 | 2 | 10min | 5min |
-| 02 | 2 | 5min | 3min |
+| 05 | 0 | - | - |
+| 06 | 0 | - | - |
+| 07 | 0 | - | - |
+| 08 | 0 | - | - |
 
 **Recent Trend:**
-- Last 5 plans: 01-01 (7min), 01-02 (3min), 02-01 (2min), 02-02 (3min)
-- Trend: Stable
+- Last 5 plans: none yet in v1.1
+- Trend: New milestone started
 
 ## Accumulated Context
 
@@ -76,6 +78,10 @@ Recent decisions affecting current work:
 - [Phase 02]: Derive second-line copy timing from the constellation build duration rather than a viewport-specific hardcoded delay.
 - [Phase 02-guest-focus-scroll-handoff]: Use settledStart as the post-second-line CTA reveal beat so the hero can breathe before the handoff.
 - [Phase 02-guest-focus-scroll-handoff]: Keep the dropped center planet as the canonical CTA and bind the text label through the same openInvite() scroll path.
+- [Milestone v1.1]: Fix scroll reliability before introducing the premium redesign.
+- [Milestone v1.1]: Keep the site static and use Google Apps Script + Google Sheets as the simplest persistence layer.
+- [Milestone v1.1]: Apply the Van Gogh-inspired background only to middle sections, excluding the first and last animated slides.
+- [Milestone v1.1]: Personalize the final page from the current RSVP payload first, with aggregate star count as enhancement.
 
 ### Pending Todos
 
@@ -83,10 +89,12 @@ None yet.
 
 ### Blockers/Concerns
 
-- Real-device visual QA is still needed after hero timing and mobile changes
+- The Google Sheet, Apps Script project, and final music file do not exist yet; Phase 7 and Phase 8 will need concrete setup inputs.
+- The final background asset choice for the Starry Night-inspired treatment is still open and will need review during Phase 6.
+- Historical plan leftovers `01-03` and `02-03` remain archived in old milestone docs but do not block v1.1.
 
 ## Session Continuity
 
-Last session: 2026-03-19T14:53:43.111Z
-Stopped at: Phase 3 context gathered
-Resume file: .planning/phases/03-mobile-detail-stability/03-CONTEXT.md
+Last session: 2026-03-19T16:37:44Z
+Stopped at: Milestone v1.1 created; ready to plan Phase 5
+Resume file: .planning/ROADMAP.md

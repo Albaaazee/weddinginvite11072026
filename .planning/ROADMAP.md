@@ -2,85 +2,104 @@
 
 ## Overview
 
-This roadmap turns the existing cosmic wedding invite into a polished, mobile-first experience without replacing its artistic system. The work starts by fixing hero scene timing and planet state transitions, then tightens guest focus and continuous scroll behavior, then stabilizes the informational sections on mobile, and finishes with RSVP/front-end QA so the invite feels coherent end-to-end.
+This roadmap now has two layers:
+
+- `v1.0` delivered the first complete invite flow and phone-approved RSVP experience
+- `v1.1 Premium Invite Upgrade` focuses on scroll reliability, a more expensive visual language, Google Sheets-backed RSVP operations, and a stronger post-submit finale
+
+Historical note: old plan stubs `01-03` and `02-03` remain in the archive as superseded leftovers from the first milestone. They do not block the new milestone.
+
+## Milestone Archive: v1.0 Delivered
+
+| Phase | Result | Notes |
+|-------|--------|-------|
+| 1. Hero Timeline Integrity | Delivered | Later hero work superseded remaining regression stub |
+| 2. Guest Focus & Scroll Handoff | Delivered | Later flow work shipped despite an archived friction-reduction stub |
+| 3. Mobile Detail Stability | Complete | Completed 2026-03-19 |
+| 4. RSVP Interaction Polish | Complete | Completed 2026-03-19 |
+
+## Current Milestone: v1.1 Premium Invite Upgrade
+
+This milestone upgrades the shipped invite into a cleaner, more premium, and more operationally useful experience. Phase order intentionally starts with the blocking scroll bug, then establishes the new visual system, then stabilizes RSVP persistence to Google Sheets, and finally layers in the personalized star finale and music.
 
 ## Phases
 
-- [ ] **Phase 1: Hero Timeline Integrity** - Fix scene sequencing so the two-planet story behaves correctly through memory
-- [ ] **Phase 2: Guest Focus & Scroll Handoff** - Make post-memory scenes readable, personal, and connected to the rest of the landing
-- [ ] **Phase 3: Mobile Detail Stability** - Polish informational sections and navigation affordances for phone screens
-- [ ] **Phase 4: RSVP Interaction Polish** - Finalize RSVP validation behavior and regression-proof the invite flow
+- [ ] **Phase 5: Scroll Reliability & Page Flow** - Remove blocked or magnetized scrolling and make gesture handoff feel natural
+- [ ] **Phase 6: Premium Visual System** - Refresh the middle-site body with a restrained premium background, borders, and alignment
+- [ ] **Phase 7: RSVP Data Backbone** - Extend the form and persist responses cleanly to Google Sheets
+- [ ] **Phase 8: Final Star Scene & Audio** - Add the personalized post-submit page, ambient star field, and music controls
 
 ## Phase Details
 
-### Phase 1: Hero Timeline Integrity
-**Goal**: The hero correctly tells the two-planets-to-one-planet story with clean timing and no premature disappearance.
-**Depends on**: Nothing (first phase)
-**Requirements**: HERO-01, HERO-02, HERO-03, GUEST-02
+### Phase 5: Scroll Reliability & Page Flow
+**Goal**: The invite scrolls like one natural page again, without blocked upward pull, magnetized pauses, or end-of-page hesitation.
+**Depends on**: Delivered v1.0 baseline
+**Requirements**: FLOW-04, FLOW-05
 **Success Criteria** (what must be TRUE):
-  1. Guest sees two large planets on the first screen and both animate as part of the opening orbit.
-  2. Memory scene still contains both large planets for its full duration.
-  3. Only after memory finishes does the secondary large planet leave the hero in a controlled, non-jarring way.
-  4. `?planet=left|right` reliably chooses which planet remains after memory.
-**Plans**: 3 plans
-
-Plans:
-- [x] 01-01: Audit and centralize hero state/timeline transitions
-- [x] 01-02: Fix memory-state retention and post-memory single-planet collapse
-- [ ] 01-03: Regression-test left/right guest paths and scene timing
-
-### Phase 2: Guest Focus & Scroll Handoff
-**Goal**: Post-memory hero scenes feel clear, personal, and connected to the rest of the page.
-**Depends on**: Phase 1
-**Requirements**: HERO-04, GUEST-01, GUEST-03, FLOW-01, FLOW-02, FLOW-03
-**Success Criteria** (what must be TRUE):
-  1. The remaining planet owns the composition after memory without colliding with text or guest UI.
-  2. Guest star, guest name, and intro text read as part of one coherent scene on desktop and mobile.
-  3. Hero no longer feels like a blocked layer; guests can scroll naturally or open the invite via the active affordance.
-  4. Tapping the active planet or CTA smoothly hands off into the details section.
-**Plans**: 3 plans
-
-Plans:
-- [x] 02-01: Rebalance post-memory hero composition and text hierarchy
-- [x] 02-02: Wire active-planet / CTA handoff into continuous page scroll
-- [ ] 02-03: Reduce visual noise and mobile friction in the guest-focus scene
-
-### Phase 3: Mobile Detail Stability
-**Goal**: The informational half of the invite remains polished, readable, and dependable on phones.
-**Depends on**: Phase 2
-**Requirements**: INFO-01, RSVP-02
-**Success Criteria** (what must be TRUE):
-  1. Date, location, dress code, and RSVP sections are readable on common phone widths without layout breaks.
-  2. The route button consistently opens navigation with the correct destination.
-  3. Page rhythm below the hero feels like one continuous landing rather than disconnected blocks.
+  1. Guests can scroll up and down through the page continuously on iPhone and desktop.
+  2. Opening the invite no longer leaves behind hidden locks or staged scroll conflicts.
+  3. The page end does not temporarily resist upward scroll after pauses.
+  4. Fixes preserve the approved hero experience instead of redesigning it.
 **Plans**: 2 plans
 
 Plans:
-- [ ] 03-01: Tune spacing, text wrapping, and panel stability for mobile detail sections
-- [ ] 03-02: Verify route and event-detail behaviors across guest flows
+- [ ] 05-01: Audit and remove competing scroll authorities across hero handoff and section boundaries
+- [ ] 05-02: Verify scroll continuity on phone and desktop, then apply targeted flow fixes
 
-### Phase 4: RSVP Interaction Polish
-**Goal**: RSVP interaction feels complete for the current front-end-only milestone and the whole invite passes regression checks.
-**Depends on**: Phase 3
-**Requirements**: RSVP-01
+### Phase 6: Premium Visual System
+**Goal**: The middle body of the invite feels cleaner, more expensive, and more art-directed while staying restrained.
+**Depends on**: Phase 5
+**Requirements**: VISUAL-01, VISUAL-02, VISUAL-03, VISUAL-04
 **Success Criteria** (what must be TRUE):
-  1. RSVP form blocks incomplete submissions and shows clear inline guidance.
-  2. Companion logic behaves correctly when toggled on and off.
-  3. Full landing flow works without regressions after hero and mobile changes.
+  1. Main content sections use a Starry Night-inspired background system without touching the first or last animated slides.
+  2. Block alignment, spacing, and typography feel cohesive and premium across mobile and desktop.
+  3. Important sections gain premium framing that structures the page without heavy card UI.
+  4. Dress code imagery fits the new premium visual language.
 **Plans**: 2 plans
 
 Plans:
-- [ ] 04-01: Harden RSVP validation and conditional-field behavior
-- [ ] 04-02: Run final invite-flow QA across hero, content, and RSVP
+- [ ] 06-01: Establish premium background, layout rhythm, and border system for the main body
+- [ ] 06-02: Integrate refined section visuals, including dress code artwork and responsive polish
+
+### Phase 7: RSVP Data Backbone
+**Goal**: RSVP becomes operationally useful, easier to extend, and ready to feed the final page.
+**Depends on**: Phase 6
+**Requirements**: RSVP-03, RSVP-04, RSVP-05, DATA-01, DATA-02
+**Success Criteria** (what must be TRUE):
+  1. Form captures guest name and optional companion name cleanly.
+  2. Attendance and decline paths both end in coherent copy.
+  3. Responses are written into Google Sheets with a stable row contract.
+  4. Adding future questions no longer requires rewriting the full submit flow.
+**Plans**: 2 plans
+
+Plans:
+- [ ] 07-01: Restructure RSVP data model and form branches for guest/companion/decline states
+- [ ] 07-02: Implement Google Sheets persistence plus setup and verification path
+
+### Phase 8: Final Star Scene & Audio
+**Goal**: RSVP completion ends in a memorable personalized finale with practical contacts and controllable music.
+**Depends on**: Phase 7
+**Requirements**: FINAL-01, FINAL-02, FINAL-03, FINAL-04, AUDIO-01, AUDIO-02
+**Success Criteria** (what must be TRUE):
+  1. Successful submit opens a dedicated final page.
+  2. Current guest and optional companion appear as the brightest named stars.
+  3. Additional stars scale with total questionnaire count without requiring live shared-name sync.
+  4. Final page exposes useful contact actions and social links.
+  5. Music behaves gracefully whether autoplay is allowed or blocked.
+**Plans**: 2 plans
+
+Plans:
+- [ ] 08-01: Build final star scene, contact actions, and attendance-aware copy states
+- [ ] 08-02: Add music controls and run final multi-device experiential QA
 
 ## Progress
 
 **Execution Order:**
-Phases execute in numeric order: 1 → 2 → 3 → 4
+Current milestone phases execute in numeric order: 5 -> 6 -> 7 -> 8
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Hero Timeline Integrity | 2/3 | In Progress | 01-01, 01-02 |
-| 2. Guest Focus & Scroll Handoff | 2/3 | In Progress | 02-01, 02-02 |
-| 3. Mobile Detail Stability | 0/2 | Not started | - |
-| 4. RSVP Interaction Polish | 0/2 | Not started | - |
+| 5. Scroll Reliability & Page Flow | 0/2 | Not Started | - |
+| 6. Premium Visual System | 0/2 | Not Started | - |
+| 7. RSVP Data Backbone | 0/2 | Not Started | - |
+| 8. Final Star Scene & Audio | 0/2 | Not Started | - |
