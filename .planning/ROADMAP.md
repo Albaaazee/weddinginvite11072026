@@ -73,8 +73,8 @@ Plans:
 **Plans**: 2 plans
 
 Plans:
-- [ ] 07-01: Restructure RSVP data model and form branches for guest/companion/decline states
-- [ ] 07-02: Implement Google Sheets persistence plus setup and verification path
+- [x] 07-01: Restructure RSVP data model and form branches for guest/companion/decline states
+- [x] 07-02: Implement Google Sheets persistence plus setup and verification path
 
 ### Phase 8: Final Star Scene & Audio
 **Goal**: RSVP completion ends in a memorable personalized finale with practical contacts and controllable music.
@@ -89,7 +89,7 @@ Plans:
 **Plans**: 2 plans
 
 Plans:
-- [ ] 08-01: Build final star scene, contact actions, and attendance-aware copy states
+- [x] 08-01: Build final star scene, contact actions, and attendance-aware copy states
 - [ ] 08-02: Add music controls and run final multi-device experiential QA
 
 ## Progress
@@ -101,5 +101,5 @@ Current milestone phases execute in numeric order: 5 -> 6 -> 7 -> 8
 |-------|----------------|--------|-----------|
 | 5. Scroll Reliability & Page Flow | 2/2 | Complete | 05-01, 05-02 |
 | 6. Premium Visual System | 2/2 | Complete | 06-01, 06-02 |
-| 7. RSVP Data Backbone | 0/2 | Ready to Execute | - |
-| 8. Final Star Scene & Audio | 0/2 | Not Started | - |
+| 7. RSVP Data Backbone | 2/2 | Complete | 07-01, 07-02 |
+| 8. Final Star Scene & Audio | 1/2 | In Progress | 08-01 |

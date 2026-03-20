@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Свадебное приглашение</title>
-    <link rel="stylesheet" href="styles.css?v=20260318g" />
+    <link rel="stylesheet" href="styles.css?v=20260320l" />
   </head>
   <body>
     <main class="page">
@@ -28,128 +28,78 @@
             </div>
 
             <div class="planet-cta" data-planet-cta aria-hidden="true">
-              <p class="planet-cta__label">Открыть приглашение</p>
-              <div class="planet-cta__arrows">
-                <span class="planet-cta__arrow"></span>
-                <span class="planet-cta__arrow"></span>
+              <div class="planet-cta__label" aria-label="Открыть приглашение">
+                <span class="planet-cta__label-part">Открыть</span>
+                <span class="planet-cta__label-gap" aria-hidden="true"></span>
+                <span class="planet-cta__label-part">Приглашение</span>
               </div>
             </div>
 
             <div class="constellation-wrap" aria-hidden="true">
-              <svg class="constellation" viewBox="0 0 1000 600" preserveAspectRatio="none" data-constellation>
+              <svg class="constellation" viewBox="0 0 920 540" preserveAspectRatio="xMidYMid meet" data-constellation>
                 <defs>
-                  <radialGradient id="silverFill" cx="35%" cy="30%" r="80%">
-                    <stop offset="0" stop-color="#FFFFFF" />
-                    <stop offset="0.38" stop-color="#F3F7FF" />
-                    <stop offset="1" stop-color="#BFD4FF" />
-                  </radialGradient>
+                  <linearGradient id="lineGradient" x1="180" y1="130" x2="760" y2="360" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#FFFFFF" stop-opacity="0.18" />
+                    <stop offset="0.5" stop-color="#FFFFFF" stop-opacity="0.72" />
+                    <stop offset="1" stop-color="#FFFFFF" stop-opacity="0.22" />
+                  </linearGradient>
 
-                  <radialGradient id="silverHalo" cx="50%" cy="50%" r="60%">
-                    <stop offset="0" stop-color="#EAF2FF" stop-opacity="0.42" />
-                    <stop offset="0.55" stop-color="#C7DCFF" stop-opacity="0.16" />
-                    <stop offset="1" stop-color="#BFD4FF" stop-opacity="0" />
-                  </radialGradient>
-
-                  <filter id="softBloom" x="-120%" y="-120%" width="340%" height="340%">
-                    <feGaussianBlur in="SourceGraphic" stdDeviation="2.1" result="b1" />
-                    <feGaussianBlur in="b1" stdDeviation="6.2" result="b2" />
+                  <filter id="softGlow" x="-400%" y="-400%" width="900%" height="900%">
+                    <feGaussianBlur stdDeviation="4.5" result="blur1" />
+                    <feGaussianBlur in="SourceGraphic" stdDeviation="1.2" result="blur2" />
                     <feMerge>
-                      <feMergeNode in="b2" />
-                      <feMergeNode in="b1" />
+                      <feMergeNode in="blur1" />
+                      <feMergeNode in="blur2" />
                       <feMergeNode in="SourceGraphic" />
                     </feMerge>
                   </filter>
 
-                  <radialGradient id="silverFill2" cx="35%" cy="30%" r="80%">
-                    <stop offset="0" stop-color="#FFFFFF" />
-                    <stop offset="0.38" stop-color="#F3F7FF" />
-                    <stop offset="1" stop-color="#BFD4FF" />
-                  </radialGradient>
-
-                  <radialGradient id="silverHalo2" cx="50%" cy="50%" r="62%">
-                    <stop offset="0" stop-color="#EEF5FF" stop-opacity="0.55" />
-                    <stop offset="0.55" stop-color="#CFE2FF" stop-opacity="0.22" />
-                    <stop offset="1" stop-color="#BFD4FF" stop-opacity="0" />
-                  </radialGradient>
-
-                  <filter id="softBloomStrong" x="-140%" y="-140%" width="380%" height="380%">
-                    <feGaussianBlur in="SourceGraphic" stdDeviation="2.6" result="b1" />
-                    <feGaussianBlur in="b1" stdDeviation="7.8" result="b2" />
-                    <feGaussianBlur in="b1" stdDeviation="13.5" result="b3" />
+                  <filter id="heroGlow" x="-500%" y="-500%" width="1100%" height="1100%">
+                    <feGaussianBlur stdDeviation="7" result="blur1" />
+                    <feGaussianBlur in="SourceGraphic" stdDeviation="1.8" result="blur2" />
                     <feMerge>
-                      <feMergeNode in="b3" />
-                      <feMergeNode in="b2" />
-                      <feMergeNode in="b1" />
+                      <feMergeNode in="blur1" />
+                      <feMergeNode in="blur2" />
                       <feMergeNode in="SourceGraphic" />
                     </feMerge>
                   </filter>
 
-                  <symbol id="star-regular" viewBox="-50 -50 100 100">
-                    <g filter="url(#softBloom)">
-                      <circle r="30" fill="url(#silverHalo)" />
-                      <path
-                        d="M 0 -42 C 4 -18, 18 -4, 42 0 C 18 4, 4 18, 0 42 C -4 18, -18 4, -42 0 C -18 -4, -4 -18, 0 -42 Z"
-                        fill="url(#silverFill)"
-                      />
-                      <path
-                        d="M 0 -30 C 3 -14, 14 -3, 30 0 C 14 3, 3 14, 0 30 C -3 14, -14 3, -30 0 C -14 -3, -3 -14, 0 -30 Z"
-                        fill="#FFFFFF"
-                        opacity="0.22"
-                      />
-                      <path
-                        d="M 0 -42 C 4 -18, 18 -4, 42 0 C 18 4, 4 18, 0 42 C -4 18, -18 4, -42 0 C -18 -4, -4 -18, 0 -42 Z"
-                        fill="none"
-                        stroke="#EAF2FF"
-                        stroke-opacity="0.35"
-                        stroke-width="1.2"
-                        stroke-linejoin="round"
-                      />
-                    </g>
-                  </symbol>
+                  <g id="smallStar" filter="url(#softGlow)">
+                    <circle r="2.8" fill="white" />
+                    <circle r="8.5" fill="white" fill-opacity="0.22" />
+                  </g>
 
-                  <symbol id="star-named" viewBox="-50 -50 100 100">
-                    <g filter="url(#softBloomStrong)">
-                      <g>
-                        <animateTransform
-                          attributeName="transform"
-                          type="scale"
-                          values="1;1.10;1"
-                          dur="1.8s"
-                          repeatCount="indefinite"
-                          keySplines=".2,.8,.2,1;.2,.8,.2,1"
-                          calcMode="spline"
-                        />
-                        <animate
-                          attributeName="opacity"
-                          values="0.90;1;0.90"
-                          dur="1.8s"
-                          repeatCount="indefinite"
-                        />
-                        <circle r="32" fill="url(#silverHalo2)" />
-                        <path
-                          d="M 0 -42 C 4 -18, 18 -4, 42 0 C 18 4, 4 18, 0 42 C -4 18, -18 4, -42 0 C -18 -4, -4 -18, 0 -42 Z"
-                          fill="url(#silverFill2)"
-                        />
-                        <path
-                          d="M 0 -30 C 3 -14, 14 -3, 30 0 C 14 3, 3 14, 0 30 C -3 14, -14 3, -30 0 C -14 -3, -3 -14, 0 -30 Z"
-                          fill="#FFFFFF"
-                          opacity="0.25"
-                        />
-                        <path
-                          d="M 0 -42 C 4 -18, 18 -4, 42 0 C 18 4, 4 18, 0 42 C -4 18, -18 4, -42 0 C -18 -4, -4 -18, 0 -42 Z"
-                          fill="none"
-                          stroke="#EEF5FF"
-                          stroke-opacity="0.38"
-                          stroke-width="1.2"
-                          stroke-linejoin="round"
-                        />
-                      </g>
-                    </g>
-                  </symbol>
+                  <g id="mainStar" filter="url(#softGlow)">
+                    <circle r="3.8" fill="white" />
+                    <circle r="12" fill="white" fill-opacity="0.28" />
+                  </g>
+
+                  <g id="heroStar" filter="url(#heroGlow)">
+                    <circle r="4.8" fill="white" />
+                    <circle r="16" fill="white" fill-opacity="0.34" />
+                    <path d="M0 -14 L2 -2 L14 0 L2 2 L0 14 L-2 2 L-14 0 L-2 -2 Z" fill="white" />
+                    <path d="M0 -22 L1 -6 L22 0 L1 6 L0 22 L-1 6 L-22 0 L-1 -6 Z" fill="white" fill-opacity="0.38" />
+                  </g>
                 </defs>
 
-                <g class="constellation__layer constellation__layer--lines lines" data-constellation-lines></g>
-                <g class="constellation__layer constellation__layer--stars stars" data-constellation-stars></g>
+                <g class="constellation__layer constellation__layer--lines lines" data-constellation-lines>
+                  <path class="line" d="M180 305L285 220L410 255L520 170L650 215L760 145" />
+                  <path class="line" d="M410 255L470 355L610 330L705 250" />
+                  <path class="line" d="M285 220L355 145L520 170" />
+                </g>
+
+                <g class="constellation__layer constellation__layer--stars stars" data-constellation-stars>
+                  <g class="star star--main"><use href="#mainStar" x="180" y="305" /></g>
+                  <g class="star star--hero"><use href="#heroStar" x="285" y="220" /></g>
+                  <g class="star star--main"><use href="#mainStar" x="410" y="255" /></g>
+                  <g class="star star--small"><use href="#smallStar" x="355" y="145" /></g>
+                  <g class="star star--hero"><use href="#heroStar" x="520" y="170" /></g>
+                  <g class="star star--main"><use href="#mainStar" x="650" y="215" /></g>
+                  <g class="star star--main"><use href="#mainStar" x="760" y="145" /></g>
+                  <g class="star star--small"><use href="#smallStar" x="470" y="355" /></g>
+                  <g class="star star--main"><use href="#mainStar" x="610" y="330" /></g>
+                  <g class="star star--small"><use href="#smallStar" x="705" y="250" /></g>
+                </g>
               </svg>
             </div>
 
@@ -220,7 +170,7 @@
           <article class="continuation-block story-intro-header" data-story-block>
             <h2 class="continuation-title">
               У каждой звезды есть свой мир<br />
-              Но судьба соединяет Вселенные
+              Но судьба соединяет вселенные
             </h2>
           </article>
 
@@ -271,7 +221,7 @@
           </article>
 
           <article class="continuation-block section-header section-header--location" data-story-block>
-            <h2 class="continuation-title location-title">Место где сойдуться наши орбиты</h2>
+            <h2 class="continuation-title location-title">Место, где сойдутся наши орбиты</h2>
           </article>
 
           <article class="continuation-block location-section media-panel media-panel--location" data-story-block>
@@ -312,17 +262,17 @@
           </article>
 
           <article class="continuation-block section-header section-header--dresscode" data-story-block>
-            <h2 class="continuation-title">Dress Code</h2>
+            <h2 class="continuation-title">Дресс-код</h2>
           </article>
 
           <article class="continuation-block dresscode-section media-panel media-panel--dresscode" data-story-block>
             <div class="dresscode-photo-frame">
               <img
                 class="dresscode-photo"
-                src="./assets/dress-code.png"
-                alt="Цветовая палитра свадьбы"
-                width="1536"
-                height="1024"
+                src="./assets/dress-code-final.png"
+                alt="Палитра дресс-кода: глубокий синий, золотой, серебристо-серый, шампань и айвори"
+                width="900"
+                height="720"
                 loading="eager"
                 decoding="async"
               />
@@ -334,7 +284,22 @@
           </article>
 
           <article class="continuation-block rsvp-section" data-story-block>
-            <form class="rsvp-form" data-rsvp-form novalidate>
+            <form class="rsvp-form" data-rsvp-form data-rsvp-endpoint="https://script.google.com/macros/s/AKfycbxWO8kNz5EZhB4W0i-8KCAwZUDPfKX4_VwB7em9fIVr7Q0BtcnSGMT_DbKlfWzp4MVZ/exec" novalidate>
+              <div class="rsvp-fieldset">
+                <label class="rsvp-legend" for="guestName">Ваше имя и фамилия</label>
+                <input
+                  class="rsvp-input"
+                  id="guestName"
+                  name="guestName"
+                  type="text"
+                  placeholder="Имя и фамилия"
+                  autocomplete="name"
+                  aria-describedby="rsvp-error-guestName"
+                  data-guest-input
+                />
+                <span class="rsvp-error" id="rsvp-error-guestName" data-error-for="guestName" aria-live="polite"></span>
+              </div>
+
               <fieldset class="rsvp-fieldset">
                 <legend class="rsvp-legend">Сможете ли вы присутствовать на нашем празднике?</legend>
                 <label class="rsvp-option">
@@ -345,11 +310,11 @@
                   <input type="radio" name="attendance" value="no" />
                   <span>К сожалению, не смогу</span>
                 </label>
-                <span class="rsvp-error" data-error-for="attendance" aria-live="polite"></span>
+                <span class="rsvp-error" id="rsvp-error-attendance" data-error-for="attendance" aria-live="polite"></span>
               </fieldset>
 
-              <fieldset class="rsvp-fieldset">
-                <legend class="rsvp-legend">Планируете ли вы прийти с сопровождающей?</legend>
+              <fieldset class="rsvp-fieldset" data-rsvp-attending-only hidden>
+                <legend class="rsvp-legend">Планируете ли вы прийти с сопровождающим?</legend>
                 <label class="rsvp-option">
                   <input type="radio" name="hasCompanion" value="no" />
                   <span>Нет</span>
@@ -358,12 +323,12 @@
                   <input type="radio" name="hasCompanion" value="yes" />
                   <span>Да</span>
                 </label>
-                <span class="rsvp-error" data-error-for="hasCompanion" aria-live="polite"></span>
+                <span class="rsvp-error" id="rsvp-error-hasCompanion" data-error-for="hasCompanion" aria-live="polite"></span>
               </fieldset>
 
               <div class="rsvp-companion" data-companion-wrap hidden>
                 <label class="rsvp-label" for="companionName">
-                  Если вы будете не одни, заполните поле ниже, пожалуйста. Имя и фамилия вашей спутницы.
+                  Если вы будете не одни, пожалуйста, укажите имя и фамилию сопровождающего гостя.
                 </label>
                 <input
                   class="rsvp-input"
@@ -372,12 +337,13 @@
                   type="text"
                   placeholder="Имя и фамилия"
                   autocomplete="name"
+                  aria-describedby="rsvp-error-companionName"
                   data-companion-input
                 />
-                <span class="rsvp-error" data-error-for="companionName" aria-live="polite"></span>
+                <span class="rsvp-error" id="rsvp-error-companionName" data-error-for="companionName" aria-live="polite"></span>
               </div>
 
-              <fieldset class="rsvp-fieldset">
+              <fieldset class="rsvp-fieldset" data-rsvp-attending-only hidden>
                 <legend class="rsvp-legend">Ваши предпочтения по напиткам</legend>
                 <div class="rsvp-options-grid">
                   <label class="rsvp-option">
@@ -427,7 +393,7 @@
                 </div>
               </fieldset>
 
-              <fieldset class="rsvp-fieldset">
+              <fieldset class="rsvp-fieldset" data-rsvp-attending-only hidden>
                 <legend class="rsvp-legend">Планируете ли вы приехать за день до мероприятия?</legend>
                 <label class="rsvp-option">
                   <input type="radio" name="earlyArrival" value="yes" />
@@ -441,7 +407,7 @@
                   <input type="radio" name="earlyArrival" value="unknown" />
                   <span>Пока не знаю</span>
                 </label>
-                <span class="rsvp-error" data-error-for="earlyArrival" aria-live="polite"></span>
+                <span class="rsvp-error" id="rsvp-error-earlyArrival" data-error-for="earlyArrival" aria-live="polite"></span>
               </fieldset>
 
               <div class="rsvp-fieldset">
@@ -460,11 +426,75 @@
                 <span class="rsvp-status" data-rsvp-status aria-live="polite"></span>
               </div>
             </form>
+
+            <div class="finale-screen" data-finale-screen aria-hidden="false">
+              <div class="finale-screen__inner">
+                <h2 class="finale-heading" data-finale-heading tabindex="-1">Новая звезда уже на нашем небе</h2>
+                <div class="finale-stars" data-finale-stars aria-label="Именные звёзды гостей"></div>
+
+                <div class="finale-planet-shell">
+                  <img
+                    class="finale-planet"
+                    data-finale-planet
+                    src="./assets/planet-center.png"
+                    alt="Центральная планета финальной сцены"
+                    width="1100"
+                    height="1100"
+                    loading="eager"
+                    decoding="async"
+                  />
+                </div>
+
+                <div class="finale-copy-shell">
+                  <p class="finale-copy" data-finale-body>
+                    Даже если дополнительные данные ещё не успели загрузиться, ваш ответ уже сохранён. Эта страница знает, что вы с нами.
+                  </p>
+                  <p class="finale-copy finale-copy--companion" data-finale-companion hidden></p>
+                </div>
+
+                <div class="finale-contact-list" data-finale-contact-list>
+                  <article class="finale-contact-card finale-contact-card--left">
+                    <h3 class="finale-contact-name">Ульяна</h3>
+                    <a class="finale-contact-link" href="tel:+79279861700">
+                      <img class="finale-contact-icon" src="./assets/трубка.png" alt="" width="28" height="28" loading="lazy" decoding="async" />
+                      <span>8 927 986 17 00</span>
+                    </a>
+                    <a class="finale-contact-link" href="https://www.instagram.com/coffee.with.cinnamon?igsh=Nm13MDhiY3lua2N6" target="_blank" rel="noopener noreferrer">
+                      <img class="finale-contact-icon" src="./assets/иснт.png" alt="" width="28" height="28" loading="lazy" decoding="async" />
+                      <span>@coffee.with.cinnamon</span>
+                    </a>
+                  </article>
+
+                  <article class="finale-contact-card finale-contact-card--right">
+                    <h3 class="finale-contact-name">Альберт</h3>
+                    <a class="finale-contact-link" href="tel:+79964030209">
+                      <img class="finale-contact-icon" src="./assets/трубка.png" alt="" width="28" height="28" loading="lazy" decoding="async" />
+                      <span>8 996 403 02 09</span>
+                    </a>
+                    <a class="finale-contact-link" href="https://www.instagram.com/a_rizee?igsh=bTh0aG5od2djN2s5&utm_source=qr" target="_blank" rel="noopener noreferrer">
+                      <img class="finale-contact-icon" src="./assets/иснт.png" alt="" width="28" height="28" loading="lazy" decoding="async" />
+                      <span>@a_rizee</span>
+                    </a>
+                  </article>
+                </div>
+              </div>
+            </div>
           </article>
         </div>
       </section>
+
+      <div class="site-audio-control" data-audio-controls hidden data-audio-source="assets/Joris%20Voorn%20-%20Horizon%20%28Melatonin%20Version%29%20%5Baudiovk.com%5D.mp3">
+        <button class="site-audio-toggle" type="button" data-audio-toggle aria-label="Управление музыкой">mute</button>
+        <audio
+          data-audio-element
+          data-audio-source="assets/Joris%20Voorn%20-%20Horizon%20%28Melatonin%20Version%29%20%5Baudiovk.com%5D.mp3"
+          preload="auto"
+          loop
+        ></audio>
+        <span class="site-audio-status" data-audio-status aria-live="polite"></span>
+      </div>
     </main>
 
-    <script type="module" src="./src/main.js?v=20260318g"></script>
+    <script type="module" src="./src/main.js?v=20260320l"></script>
   </body>
 </html>

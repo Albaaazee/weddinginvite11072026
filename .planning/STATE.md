@@ -2,19 +2,19 @@
 gsd_state_version: 1.0
 milestone: v1.1
 milestone_name: Premium Invite Upgrade
-current_phase: 7
-current_phase_name: RSVP Data Backbone
-current_plan: 1
-status: ready_to_execute
-stopped_at: Phase 7 planned; next step is to execute Plan 07-01
-last_updated: "2026-03-20T00:15:00Z"
-last_activity: 2026-03-20 - Phase 7 planned for RSVP normalization and Google Sheets persistence
+current_phase: 8
+current_phase_name: final star scene & audio
+current_plan: 2
+status: waiting_for_user
+stopped_at: Phase 8 Plan 02 is waiting for the blocking phone checkpoint on finale, contacts, and audio fallback
+last_updated: "2026-03-19T22:32:01Z"
+last_activity: 2026-03-20 - Plan 08-01 executed and Plan 08-02 prepared for live phone QA
 progress:
   total_phases: 4
-  completed_phases: 2
+  completed_phases: 3
   total_plans: 8
-  completed_plans: 4
-  percent: 50
+  completed_plans: 7
+  percent: 88
 ---
 
 # Project State
@@ -24,26 +24,26 @@ progress:
 See: .planning/PROJECT.md (updated 2026-03-19)
 
 **Core value:** Each guest should feel personally invited into the couple's cosmic story while immediately understanding when, where, and how to attend the wedding.
-**Current focus:** Execute the RSVP normalization pass before wiring Google Sheets persistence
+**Current focus:** Execute the final star scene and audio experience on top of the now-verified RSVP data backbone
 
 ## Current Position
 
-**Current Phase:** 7
-**Current Phase Name:** RSVP Data Backbone
+**Current Phase:** 8
+**Current Phase Name:** final star scene & audio
 **Total Phases:** 4
-**Current Plan:** 1
+**Current Plan:** 2
 **Total Plans in Phase:** 2
-**Status:** Ready to execute
-**Last Activity:** 2026-03-20 - Phase 7 planned for RSVP normalization and Google Sheets persistence
+**Status:** Waiting for user
+**Last Activity:** 2026-03-20 - Plan 08-01 executed and Plan 08-02 prepared for live phone QA
 
-Progress: [#####.....] 50%
+Progress: [#########.] 88%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed in current milestone: 4
-- Average duration: 29 min
-- Total execution time: 1.9 hours
+- Total plans completed in current milestone: 6
+- Average duration: 28 min
+- Total execution time: 2.3 hours
 
 **By Phase:**
 
@@ -51,11 +51,11 @@ Progress: [#####.....] 50%
 |-------|-------|-------|----------|
 | 05 | 2 | 73min | 36.5min |
 | 06 | 2 | 43min | 21.5min |
-| 07 | 0 | - | - |
-| 08 | 0 | - | - |
+| 07 | 2 | 31min | 15.5min |
+| 08 | 1 | 20min | 20min |
 
 **Recent Trend:**
-- Last 5 plans: 05-01 (12min), 05-02 (61min), 06-01 (24min), 06-02 (19min)
+- Last 5 plans: 05-02 (61min), 06-01 (24min), 06-02 (19min), 07-01 (9min), 07-02 (22min)
 - Trend: Stable
 
 ## Accumulated Context
@@ -88,17 +88,20 @@ Recent decisions affecting current work:
 
 ### Pending Todos
 
-- Execute Phase 7 Plan 07-01 for RSVP normalization and branch-safe payload design.
-- Execute Phase 7 Plan 07-02 for Google Sheets persistence, setup, and verification.
+- Run the blocking phone checkpoint for Plan 08-02 and confirm finale, contact links, and audio fallback behavior.
+- Replace placeholder phone / Telegram / Instagram values before final launch if the current placeholder values are not final.
+- Add the final music file at `assets/music/finale-track.mp3` or update the configured source before launch.
 
 ### Blockers/Concerns
 
-- The Google Sheet, Apps Script project, and final music file do not exist yet; Phase 7 and Phase 8 will need concrete setup inputs.
+- The current Apps Script `doGet()` still returns only service health, so aggregate star density is falling back to the local default until `submissionCount` is deployed.
+- The phone / Telegram / Instagram values are still placeholders and should be replaced before launch.
+- The final music file path is wired, but the placeholder asset is not yet present in `assets/music/finale-track.mp3`.
 - The current site background source is still only 1024x1536; it is compositionally approved, but a higher-resolution replacement may be desirable later.
 - Historical plan leftovers `01-03` and `02-03` remain archived in old milestone docs but do not block v1.1.
 
 ## Session Continuity
 
 Last session: 2026-03-20T00:15:00Z
-Stopped at: Phase 7 planned and ready to execute
-Resume file: .planning/phases/07-rsvp-data-backbone/07-01-PLAN.md
+Stopped at: Phase 8 Plan 02 is waiting for the blocking phone checkpoint on finale, contacts, and audio fallback
+Resume file: .planning/phases/08-final-star-scene-audio/08-02-PLAN.md

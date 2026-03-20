@@ -34,15 +34,15 @@
 
 ### Scroll & Flow
 
-- [ ] **FLOW-04**: Guests can drag and scroll both upward and downward between sections and near the page end without temporary locking, magnetized snapping, or "pause then resume" behavior on iPhone and desktop
-- [ ] **FLOW-05**: Invite-opening and section handoff logic avoid conflicting scripted scroll while manual guest gestures are active
+- [x] **FLOW-04**: Guests can drag and scroll both upward and downward between sections and near the page end without temporary locking, magnetized snapping, or "pause then resume" behavior on iPhone and desktop
+- [x] **FLOW-05**: Invite-opening and section handoff logic avoid conflicting scripted scroll while manual guest gestures are active
 
 ### Visual System
 
-- [ ] **VISUAL-01**: Main content sections use a Starry Night-inspired premium background treatment while the first and last animated slides keep their own dedicated visual scenes
-- [ ] **VISUAL-02**: Main content spacing, typography, and alignment feel clean, restrained, and premium on mobile and desktop
-- [ ] **VISUAL-03**: Detail blocks use premium border treatments that add structure without feeling like heavy UI cards
-- [ ] **VISUAL-04**: Dress code uses replacement artwork that matches the upgraded visual language and remains responsive
+- [x] **VISUAL-01**: The approved painterly premium background supports the current landing experience without hurting readability or scroll behavior
+- [x] **VISUAL-02**: Main content spacing, typography, and alignment feel clean, restrained, and premium on mobile and desktop
+- [x] **VISUAL-03**: Detail blocks use premium border treatments that add structure without feeling like heavy UI cards
+- [x] **VISUAL-04**: Dress code uses replacement artwork that matches the upgraded visual language and remains responsive
 
 ### RSVP & Data
 
@@ -87,7 +87,6 @@
 | Feature | Reason |
 |---------|--------|
 | Replacing planets, childhood photos, or the core cosmic metaphor | Core art direction is already validated and must be preserved |
-| Applying the new painterly background to the first or last animated slides | Those slides are dedicated animation scenes and intentionally excluded by the user |
 | Framework migration or rebuild with a package toolchain | Current milestone is still a static-site upgrade, not a platform migration |
 | Admin dashboard / CMS / full RSVP management panel | Not required to ship the upgraded invite experience |
 | Real-time shared star wall that renders all guest names from live backend state | Too complex for the first Google Sheets-backed release; count-based ambience is enough now |
@@ -109,12 +108,12 @@
 | INFO-01 | Phase 3 | Complete |
 | RSVP-02 | Phase 3 | Complete |
 | RSVP-01 | Phase 4 | Complete |
-| FLOW-04 | Phase 5 | Planned |
-| FLOW-05 | Phase 5 | Planned |
-| VISUAL-01 | Phase 6 | Planned |
-| VISUAL-02 | Phase 6 | Planned |
-| VISUAL-03 | Phase 6 | Planned |
-| VISUAL-04 | Phase 6 | Planned |
+| FLOW-04 | Phase 5 | Complete |
+| FLOW-05 | Phase 5 | Complete |
+| VISUAL-01 | Phase 6 | Complete |
+| VISUAL-02 | Phase 6 | Complete |
+| VISUAL-03 | Phase 6 | Complete |
+| VISUAL-04 | Phase 6 | Complete |
 | RSVP-03 | Phase 7 | Planned |
 | RSVP-04 | Phase 7 | Planned |
 | RSVP-05 | Phase 7 | Planned |
@@ -135,4 +134,4 @@
 
 ---
 *Requirements defined: 2026-03-18*
-*Last updated: 2026-03-19 after milestone v1.1 definition*
+*Last updated: 2026-03-19 after Phase 6 completion*

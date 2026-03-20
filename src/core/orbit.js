@@ -1,17 +1,17 @@
 const ORBIT_CONFIG = {
   radiusX: 248,
   radiusY: 60,
-  speed: 0.006,
+  speed: 0.0086,
   minScale: 0.86,
   maxScale: 1.1,
   backOpacity: 0.64,
   backBlur: 1.1,
-  appearDelay: 2200,
-  appearDuration: 2600,
-  memoryPauseDuration: 1700,
-  memoryFlipDelay: 1080,
-  memoryFlipDuration: 1220,
-  memoryResumeDelay: 1160
+  appearDelay: 1200,
+  appearDuration: 2400,
+  memoryPauseDuration: 1300,
+  memoryFlipDelay: 860,
+  memoryFlipDuration: 980,
+  memoryResumeDelay: 780
 };
 
 function clamp(value, min, max) {
@@ -164,15 +164,15 @@ function getSinglePlanetLayout(guestPlanet) {
         blur: 0,
         zIndex: 1240
       },
-      inviteOffsetY: Math.min(window.innerHeight * 0.42, 272),
-      inviteScale: 1.64,
+      inviteOffsetY: Math.min(window.innerHeight * 0.44, 332),
+      inviteScale: 1.56,
       inviteOpacity: 0.985,
       inviteBlur: 0.08,
       inviteSaturate: 1.16,
       inviteContrast: 1.12,
       inviteBrightness: 1.08,
       inviteZIndex: 1760,
-      inviteOvershoot: 24,
+      inviteOvershoot: 22,
       inviteRebound: 10
     };
   }
@@ -202,15 +202,15 @@ function getSinglePlanetLayout(guestPlanet) {
         blur: 0,
         zIndex: 1260
       },
-      inviteOffsetY: Math.min(window.innerHeight * 0.44, 336),
-      inviteScale: 1.58,
+      inviteOffsetY: Math.min(window.innerHeight * 0.48, 388),
+      inviteScale: 1.52,
       inviteOpacity: 0.98,
       inviteBlur: 0.12,
       inviteSaturate: 1.14,
       inviteContrast: 1.1,
       inviteBrightness: 1.07,
       inviteZIndex: 1760,
-      inviteOvershoot: 28,
+      inviteOvershoot: 26,
       inviteRebound: 12
   };
 }

@@ -1,5 +1,7 @@
 import { initOrbit, ORBIT_CONFIG } from "./core/orbit.js";
 import { getConstellationBuildDuration, initConstellation } from "./core/constellation.js";
+import { buildFinaleModel, loadSubmissionCount, renderFinale } from "./features/finale.js";
+import { initFinaleAudio } from "./features/audio.js";
 
 function getGuestPlanetFromUrl() {
   const params = new URLSearchParams(window.location.search);
@@ -18,6 +20,62 @@ function preloadImages(sources) {
         })
     )
   );
+}
+
+function initHeroViewportLock(heroStage) {
+  if (!(heroStage instanceof HTMLElement)) {
+    return {
+      lock() {},
+      destroy() {}
+    };
+  }
+
+  let resizeFrame = 0;
+  let isLocked = false;
+
+  const applyHeight = (height) => {
+    const nextHeight = Math.max(1, Math.round(height));
+    heroStage.style.setProperty("--hero-stage-height", `${nextHeight}px`);
+  };
+
+  const syncHeight = () => {
+    if (isLocked) {
+      return;
+    }
+
+    applyHeight(window.innerHeight || heroStage.getBoundingClientRect().height);
+  };
+
+  const handleResize = () => {
+    if (resizeFrame) {
+      window.cancelAnimationFrame(resizeFrame);
+    }
+
+    resizeFrame = window.requestAnimationFrame(() => {
+      resizeFrame = 0;
+      syncHeight();
+    });
+  };
+
+  syncHeight();
+  window.addEventListener("resize", handleResize);
+  window.addEventListener("orientationchange", handleResize);
+
+  return {
+    lock() {
+      isLocked = true;
+      applyHeight(heroStage.getBoundingClientRect().height);
+    },
+    destroy() {
+      if (resizeFrame) {
+        window.cancelAnimationFrame(resizeFrame);
+        resizeFrame = 0;
+      }
+
+      window.removeEventListener("resize", handleResize);
+      window.removeEventListener("orientationchange", handleResize);
+    }
+  };
 }
 
 function initFloatingGuestStar({ triggerStar, floatingStar }) {
@@ -104,28 +162,183 @@ function initContinuationStory(root) {
   };
 }
 
+function normalizeRsvpPayload({
+  guestName,
+  attendance,
+  hasCompanion,
+  companionName,
+  drinks,
+  earlyArrival,
+  note
+}) {
+  const isAttending = attendance === "yes";
+  const hasCompanionValue = isAttending && hasCompanion === "yes";
+
+  return {
+    schemaVersion: "rsvp-v1",
+    source: "wedding-invite",
+    guestName,
+    guestPlanet: getGuestPlanetFromUrl(),
+    attendance,
+    attendanceBranch: isAttending ? "attending" : "declined",
+    isAttending,
+    hasCompanion: hasCompanionValue,
+    companionName: hasCompanionValue ? companionName : "",
+    drinks: isAttending ? drinks : [],
+    earlyArrival: isAttending ? earlyArrival : "",
+    note,
+    userAgent: window.navigator.userAgent,
+    submittedAt: new Date().toISOString()
+  };
+}
+
+async function submitRsvpToEndpoint(endpoint, payload) {
+  const response = await fetch(endpoint, {
+    method: "POST",
+    mode: "no-cors",
+    headers: {
+      "Content-Type": "text/plain;charset=utf-8"
+    },
+    body: JSON.stringify(payload)
+  });
+
+  if (response.type === "opaque") {
+    // Apps Script web apps don't expose CORS headers for browser JSON clients.
+    // `no-cors` lets the request reach the endpoint; an opaque response still
+    // indicates the browser completed the network handoff successfully.
+    return {
+      ok: true,
+      opaque: true
+    };
+  }
+
+  let data = null;
+
+  try {
+    data = await response.json();
+  } catch (error) {
+    data = null;
+  }
+
+  if (!response.ok || data?.ok === false) {
+    throw new Error(data?.error || "RSVP_SUBMIT_FAILED");
+  }
+
+  return data;
+}
+
 function initRsvpForm(root = document) {
   const form = root.querySelector("[data-rsvp-form]");
   if (!form) {
     return;
   }
 
+  const guestNameInput = form.querySelector("[data-guest-input]");
   const companionWrap = form.querySelector("[data-companion-wrap]");
   const companionInput = form.querySelector("[data-companion-input]");
+  const attendanceRadios = Array.from(form.querySelectorAll('input[name="attendance"]'));
   const companionRadios = Array.from(form.querySelectorAll('input[name="hasCompanion"]'));
+  const earlyArrivalRadios = Array.from(form.querySelectorAll('input[name="earlyArrival"]'));
+  const drinkCheckboxes = Array.from(form.querySelectorAll('input[name="drinks"]'));
+  const noteInput = form.querySelector('textarea[name="note"]');
   const status = form.querySelector("[data-rsvp-status]");
+  const submitButton = form.querySelector(".rsvp-submit");
+  const endpoint = form.dataset.rsvpEndpoint?.trim() || "";
+  const finaleScreen = document.querySelector("[data-finale-screen]");
+  const attendanceOnlySections = Array.from(form.querySelectorAll("[data-rsvp-attending-only]"));
   const errorNodes = new Map(
     Array.from(form.querySelectorAll("[data-error-for]")).map((node) => [node.dataset.errorFor, node])
   );
+  let finaleRenderVersion = 0;
+  const fieldConfigs = new Map([
+    [
+      "guestName",
+      {
+        wrapper: errorNodes.get("guestName")?.closest(".rsvp-fieldset") || null,
+        inputs: guestNameInput ? [guestNameInput] : []
+      }
+    ],
+    [
+      "attendance",
+      {
+        wrapper: errorNodes.get("attendance")?.closest(".rsvp-fieldset") || null,
+        inputs: attendanceRadios
+      }
+    ],
+    [
+      "hasCompanion",
+      {
+        wrapper: errorNodes.get("hasCompanion")?.closest(".rsvp-fieldset") || null,
+        inputs: companionRadios
+      }
+    ],
+    [
+      "companionName",
+      {
+        wrapper: companionWrap || null,
+        inputs: companionInput ? [companionInput] : []
+      }
+    ],
+    [
+      "earlyArrival",
+      {
+        wrapper: errorNodes.get("earlyArrival")?.closest(".rsvp-fieldset") || null,
+        inputs: earlyArrivalRadios
+      }
+    ]
+  ]);
+
+  const setFieldInvalid = (key, isInvalid) => {
+    const config = fieldConfigs.get(key);
+    if (!config) {
+      return;
+    }
+
+    config.wrapper?.classList.toggle("is-invalid", isInvalid);
+
+    if (config.wrapper) {
+      config.wrapper.setAttribute("aria-invalid", isInvalid ? "true" : "false");
+    }
+
+    config.inputs.forEach((input) => {
+      input.setAttribute("aria-invalid", isInvalid ? "true" : "false");
+    });
+  };
+
+  const clearStatus = () => {
+    status?.classList.remove("is-success", "is-error", "is-pending");
+    if (status) {
+      status.textContent = "";
+    }
+  };
+
+  const setStatus = (type, text) => {
+    if (!status) {
+      return;
+    }
+
+    status.classList.remove("is-success", "is-error", "is-pending");
+    if (type) {
+      status.classList.add(type);
+    }
+    status.textContent = text;
+  };
+
+  const setSubmitting = (isSubmitting) => {
+    if (submitButton instanceof HTMLButtonElement) {
+      submitButton.disabled = isSubmitting;
+      submitButton.setAttribute("aria-busy", isSubmitting ? "true" : "false");
+    }
+  };
 
   const clearErrors = () => {
     errorNodes.forEach((node) => {
       node.textContent = "";
     });
-    status?.classList.remove("is-success", "is-error");
-    if (status) {
-      status.textContent = "";
-    }
+    fieldConfigs.forEach((_, key) => {
+      setFieldInvalid(key, false);
+    });
+    clearStatus();
   };
 
   const setError = (key, text) => {
@@ -133,6 +346,15 @@ function initRsvpForm(root = document) {
     if (node) {
       node.textContent = text;
     }
+    setFieldInvalid(key, Boolean(text));
+  };
+
+  const clearFieldError = (key) => {
+    const node = errorNodes.get(key);
+    if (node) {
+      node.textContent = "";
+    }
+    setFieldInvalid(key, false);
   };
 
   const getRadioValue = (name) => {
@@ -140,82 +362,207 @@ function initRsvpForm(root = document) {
     return selected?.value || "";
   };
 
+  const showFinaleScene = async (payload) => {
+    if (!(finaleScreen instanceof HTMLElement)) {
+      return;
+    }
+
+    finaleRenderVersion += 1;
+    const renderVersion = finaleRenderVersion;
+    const baseModel = buildFinaleModel(payload);
+
+    renderFinale(finaleScreen, baseModel);
+
+    const submissionCount = await loadSubmissionCount(endpoint);
+    if (renderVersion !== finaleRenderVersion || submissionCount === baseModel.submissionCount) {
+      return;
+    }
+
+    renderFinale(finaleScreen, {
+      ...baseModel,
+      submissionCount
+    });
+  };
+
   const toggleCompanionField = () => {
     const hasCompanion = getRadioValue("hasCompanion") === "yes";
+    const isAttending = getRadioValue("attendance") === "yes";
     if (!companionWrap || !companionInput) {
       return;
     }
 
-    companionWrap.hidden = !hasCompanion;
-    companionInput.required = hasCompanion;
+    companionWrap.hidden = !isAttending || !hasCompanion;
+    companionInput.required = isAttending && hasCompanion;
 
-    if (!hasCompanion) {
+    if (!isAttending || !hasCompanion) {
       companionInput.value = "";
-      setError("companionName", "");
+      clearFieldError("companionName");
     }
   };
 
+  const toggleAttendanceSections = () => {
+    const isAttending = getRadioValue("attendance") === "yes";
+
+    attendanceOnlySections.forEach((section) => {
+      section.hidden = !isAttending;
+      section.setAttribute("aria-hidden", isAttending ? "false" : "true");
+
+      Array.from(section.querySelectorAll("input, select, textarea, button")).forEach((control) => {
+        control.disabled = !isAttending;
+      });
+    });
+
+    if (!isAttending) {
+      clearFieldError("hasCompanion");
+      clearFieldError("companionName");
+      clearFieldError("earlyArrival");
+    }
+  };
+
+  const attachGroupListeners = (inputs, key, onChange) => {
+    inputs.forEach((input) => {
+      input.addEventListener("change", () => {
+        clearStatus();
+        clearFieldError(key);
+        onChange?.();
+      });
+    });
+  };
+
+  form.addEventListener("input", clearStatus);
+  form.addEventListener("change", clearStatus);
+
+  attachGroupListeners(attendanceRadios, "attendance", () => {
+    toggleAttendanceSections();
+    toggleCompanionField();
+
+    if (getRadioValue("attendance") !== "yes") {
+      clearFieldError("hasCompanion");
+      clearFieldError("companionName");
+      clearFieldError("earlyArrival");
+    }
+  });
   companionRadios.forEach((radio) => {
-    radio.addEventListener("change", toggleCompanionField);
+    radio.addEventListener("change", () => {
+      clearStatus();
+      clearFieldError("hasCompanion");
+      toggleCompanionField();
+
+      if (getRadioValue("hasCompanion") !== "yes") {
+        clearFieldError("companionName");
+      }
+    });
+  });
+  attachGroupListeners(earlyArrivalRadios, "earlyArrival");
+
+  companionInput?.addEventListener("input", () => {
+    clearStatus();
+    if (companionInput.value.trim().length >= 2 || getRadioValue("hasCompanion") !== "yes") {
+      clearFieldError("companionName");
+    }
+  });
+  guestNameInput?.addEventListener("input", () => {
+    clearStatus();
+    if (guestNameInput.value.trim().length >= 2) {
+      clearFieldError("guestName");
+    }
   });
 
+  drinkCheckboxes.forEach((checkbox) => {
+    checkbox.addEventListener("change", clearStatus);
+  });
+  noteInput?.addEventListener("input", clearStatus);
+
+  toggleAttendanceSections();
   toggleCompanionField();
 
-  form.addEventListener("submit", (event) => {
+  form.addEventListener("submit", async (event) => {
     event.preventDefault();
     clearErrors();
 
     const attendance = getRadioValue("attendance");
     const hasCompanion = getRadioValue("hasCompanion");
     const earlyArrival = getRadioValue("earlyArrival");
+    const guestName = guestNameInput?.value.trim() || "";
     const companionName = companionInput?.value.trim() || "";
+    const isAttending = attendance === "yes";
     let hasError = false;
+    let firstInvalidControl = null;
+
+    const setFirstInvalidControl = (control) => {
+      if (!firstInvalidControl && control) {
+        firstInvalidControl = control;
+      }
+    };
+
+    if (guestName.length < 2) {
+      setError("guestName", "Пожалуйста, укажите имя и фамилию.");
+      hasError = true;
+      setFirstInvalidControl(guestNameInput);
+    }
 
     if (!attendance) {
       setError("attendance", "Пожалуйста, выберите вариант ответа.");
       hasError = true;
+      setFirstInvalidControl(attendanceRadios[0]);
     }
 
-    if (!hasCompanion) {
+    if (isAttending && !hasCompanion) {
       setError("hasCompanion", "Пожалуйста, выберите вариант ответа.");
       hasError = true;
+      setFirstInvalidControl(companionRadios[0]);
     }
 
-    if (hasCompanion === "yes" && companionName.length < 2) {
-      setError("companionName", "Укажите имя и фамилию спутницы.");
+    if (isAttending && hasCompanion === "yes" && companionName.length < 2) {
+      setError("companionName", "Укажите имя и фамилию сопровождающего гостя.");
       hasError = true;
+      setFirstInvalidControl(companionInput);
     }
 
-    if (!earlyArrival) {
+    if (isAttending && !earlyArrival) {
       setError("earlyArrival", "Пожалуйста, выберите вариант ответа.");
       hasError = true;
+      setFirstInvalidControl(earlyArrivalRadios[0]);
     }
 
     if (hasError) {
-      status?.classList.add("is-error");
-      if (status) {
-        status.textContent = "Пожалуйста, заполните обязательные поля.";
-      }
+      setStatus("is-error", "Пожалуйста, заполните обязательные поля.");
+      firstInvalidControl?.focus();
       return;
     }
 
     const formData = new FormData(form);
-    const payload = {
+    const payload = normalizeRsvpPayload({
+      guestName,
       attendance,
-      hasCompanion: hasCompanion === "yes",
-      companionName: hasCompanion === "yes" ? companionName : "",
+      hasCompanion,
+      companionName,
       drinks: formData.getAll("drinks"),
       earlyArrival,
-      note: (formData.get("note") || "").toString().trim(),
-      submittedAt: new Date().toISOString()
-    };
+      note: (formData.get("note") || "").toString().trim()
+    });
 
     form.dispatchEvent(new CustomEvent("rsvp:submit", { detail: payload }));
     console.info("[RSVP] Payload ready to send", payload);
 
-    status?.classList.add("is-success");
-    if (status) {
-      status.textContent = "Спасибо! Ваш ответ сохранён. Скоро подключим отправку.";
+    if (!endpoint) {
+      setStatus("is-success", "Ответ принят. Финальная сцена уже ждёт вас ниже.");
+      await showFinaleScene(payload);
+      return;
+    }
+
+    setSubmitting(true);
+    setStatus("is-pending", "Отправляем ваш ответ...");
+
+    try {
+      await submitRsvpToEndpoint(endpoint, payload);
+      setStatus("is-success", "Ответ сохранён. Финальная сцена уже ждёт вас ниже.");
+      await showFinaleScene(payload);
+    } catch (error) {
+      console.error("[RSVP] Submit failed", error);
+      setStatus("is-error", "Не удалось отправить ответ. Проверьте подключение или настройки RSVP и попробуйте ещё раз.");
+    } finally {
+      setSubmitting(false);
     }
   });
 }
@@ -267,18 +614,84 @@ function isActivationKey(event) {
   return event.key === "Enter" || event.key === " ";
 }
 
-function initInviteOpen({ target, cta, reduceMotion }) {
+function initInviteOpen({ target, cta, reduceMotion, onOpen }) {
   if (!target) {
     return {
       activate() {}
     };
   }
 
+  let openGuardTimer = 0;
+  let hasOpened = false;
+  let isOpening = false;
+
+  const blurActiveTrigger = () => {
+    const activeElement = document.activeElement;
+    if (activeElement instanceof HTMLElement) {
+      activeElement.blur();
+    }
+  };
+
+  const clearOpenGuard = () => {
+    if (openGuardTimer) {
+      window.clearTimeout(openGuardTimer);
+      openGuardTimer = 0;
+    }
+
+    isOpening = false;
+  };
+
+  const scheduleOpenGuardRelease = (targetTop) => {
+    const distance = Math.abs(window.scrollY - targetTop);
+    const guardDuration = distance < 12 ? 0 : 160;
+
+    if (guardDuration === 0) {
+      window.requestAnimationFrame(clearOpenGuard);
+      return;
+    }
+
+    openGuardTimer = window.setTimeout(() => {
+      clearOpenGuard();
+    }, guardDuration);
+  };
+
   const openInvite = () => {
-    target.scrollIntoView({
-      behavior: reduceMotion ? "auto" : "smooth",
-      block: "start"
+    if (isOpening) {
+      return;
+    }
+
+    isOpening = true;
+    blurActiveTrigger();
+
+    if (!hasOpened) {
+      hasOpened = true;
+      onOpen?.();
+      if (activePlanet) {
+        activePlanet.classList.remove("planet--scroll-active", "planet--scroll-ready");
+        detachInviteTrigger(activePlanet);
+      }
+      if (cta) {
+        cta.classList.remove("is-visible");
+        cta.setAttribute("aria-hidden", "true");
+        detachInviteTrigger(cta);
+      }
+      document.body.classList.add("invite-opened");
+      window.requestAnimationFrame(() => {
+        window.scrollTo({
+          top: 0,
+          behavior: "auto"
+        });
+        scheduleOpenGuardRelease(0);
+      });
+      return;
+    }
+
+    const targetTop = Math.max(0, Math.round(target.getBoundingClientRect().top + window.scrollY));
+    window.scrollTo({
+      top: targetTop,
+      behavior: "auto"
     });
+    scheduleOpenGuardRelease(targetTop);
   };
 
   const handleKeyOpen = (event) => {
@@ -321,6 +734,10 @@ function initInviteOpen({ target, cta, reduceMotion }) {
 
   return {
     activate(planet) {
+      if (hasOpened) {
+        return;
+      }
+
       if (!planet || activePlanet === planet) {
         return;
       }
@@ -360,11 +777,13 @@ function boot() {
 
   const heroMinimalMode = true;
   const enableHeroNarration = true;
+  const heroViewportLock = initHeroViewportLock(heroStage);
   const guestPlanet = getGuestPlanetFromUrl();
   const orbit = initOrbit({ leftPlanet, rightPlanet, centerPlanet, guestPlanet });
   const heroTimers = new Set();
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const halfOrbitDuration = (Math.PI / ORBIT_CONFIG.speed) * 16.6667;
+  const focusPlanetSettleDuration = 2200;
   const orbitStart = ORBIT_CONFIG.appearDelay + ORBIT_CONFIG.appearDuration * 0.34;
   const introRevealDelay = ORBIT_CONFIG.appearDelay + ORBIT_CONFIG.appearDuration * 0.78;
   const memoryStart = orbitStart + halfOrbitDuration;
@@ -375,18 +794,21 @@ function boot() {
     ORBIT_CONFIG.memoryPauseDuration +
     ORBIT_CONFIG.memoryResumeDelay;
   const focusStart = memoryEnd;
-  const guestRevealStart = memoryEnd + 520;
-  const narrativeStart = guestRevealStart + 1220;
+  const guestRevealStart = focusStart + focusPlanetSettleDuration;
+  const invitePlanetDropStart = guestRevealStart + (window.innerWidth <= 768 ? 160 : 220);
+  const narrativeStart = invitePlanetDropStart + (window.innerWidth <= 768 ? 920 : 1040);
   const constellationStartDelay = narrativeStart;
   const constellationBuildDuration = getConstellationBuildDuration();
-  const secondLineResponsePause = window.innerWidth <= 768 ? 240 : 320;
+  const secondLineResponsePause = window.innerWidth <= 768 ? 420 : 520;
   const secondLineRevealStart = constellationStartDelay + constellationBuildDuration + secondLineResponsePause;
-  const settledStart = secondLineRevealStart + (window.innerWidth <= 768 ? 620 : 720);
+  const settledStart = invitePlanetDropStart;
+  const inviteLabelRevealDelay = secondLineRevealStart - invitePlanetDropStart + (window.innerWidth <= 768 ? 880 : 980);
   const heroCheckpoints = {
     orbitStart,
     memoryStart,
     memoryEnd,
     focusStart,
+    invitePlanetDropStart,
     narrativeStart,
     secondLineRevealStart,
     guestRevealStart,
@@ -395,7 +817,11 @@ function boot() {
   const memoryAssetsReady = preloadImages([
     "./assets/memory-left.png",
     "./assets/memory-right.png",
-    "./assets/memory-center.png"
+    "./assets/сердце.png",
+    "./assets/маленькая планета.png",
+    "./assets/planet-center.png",
+    "./assets/трубка.png",
+    "./assets/иснт.png"
   ]);
   const guestStarTrail = initFloatingGuestStar({
     triggerStar: namedStar,
@@ -403,11 +829,31 @@ function boot() {
   });
   initContinuationStory(continuationStory);
   initRsvpForm(continuationStory || document);
+  initFinaleAudio(document.body);
   initRouteButtons(document);
+  const stopConstellation = enableHeroNarration
+    ? initConstellation({
+        root: scene,
+        startDelay: constellationStartDelay
+      })
+    : () => {};
   const inviteOpen = initInviteOpen({
     target: openTarget,
     cta: planetCta,
-    reduceMotion
+    reduceMotion,
+    onOpen() {
+      heroTimers.forEach((timerId) => {
+        window.clearTimeout(timerId);
+      });
+      heroTimers.clear();
+      heroViewportLock.lock();
+      orbit.destroy();
+      stopConstellation();
+      guestStarTrail.reset();
+      if (heroStage) {
+        setHeroStage(heroStage, HERO_STAGE.settled);
+      }
+    }
   });
 
   const scheduleHeroTask = (callback, delay) => {
@@ -419,13 +865,6 @@ function boot() {
     heroTimers.add(timerId);
     return timerId;
   };
-
-  if (enableHeroNarration) {
-    initConstellation({
-      root: scene,
-      startDelay: constellationStartDelay
-    });
-  }
 
   if (reduceMotion) {
     setHeroStage(heroStage, HERO_STAGE.focus);
@@ -442,8 +881,10 @@ function boot() {
     }
     scheduleHeroTask(() => {
       setHeroStage(heroStage, HERO_STAGE.settled);
-      planetCta?.classList.add("is-visible");
       inviteOpen.activate(orbit.activateInvitePlanet());
+      scheduleHeroTask(() => {
+        planetCta?.classList.add("is-visible");
+      }, 520);
     }, 2520);
     return;
   }
@@ -493,8 +934,10 @@ function boot() {
       stage: HERO_STAGE.settled,
       delay: heroCheckpoints.settledStart,
       action() {
-        planetCta?.classList.add("is-visible");
         inviteOpen.activate(orbit.activateInvitePlanet());
+        scheduleHeroTask(() => {
+          planetCta?.classList.add("is-visible");
+        }, inviteLabelRevealDelay);
       }
     }
   ];

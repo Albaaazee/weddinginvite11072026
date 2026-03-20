@@ -1,7 +1,7 @@
 ---
 phase: 07
 slug: rsvp-data-backbone
-status: draft
+status: complete
 nyquist_compliant: true
 wave_0_complete: true
 created: 2026-03-20
@@ -38,12 +38,12 @@ created: 2026-03-20
 
 | Task ID | Plan | Wave | Requirement | Test Type | Automated Command | File Exists | Status |
 |---------|------|------|-------------|-----------|-------------------|-------------|--------|
-| 07-01-01 | 01 | 1 | RSVP-03 | grep | `rg -n "guestName|name=\\\"guestName\\\"|rsvp-error-guestName" index.html src/main.js` | yes | pending |
-| 07-01-02 | 01 | 1 | RSVP-04, RSVP-05, DATA-02 | grep | `rg -n "companionName|attendance|decline|payload|submittedAt" src/main.js index.html` | yes | pending |
-| 07-01-03 | 01 | 1 | RSVP-03, RSVP-04, RSVP-05 | syntax | `node --check src/main.js` | yes | pending |
-| 07-02-01 | 02 | 2 | DATA-01 | grep | `rg -n "fetch\\(|Apps Script|SpreadsheetApp|appendRow|openById|endpoint" src main.js index.html .planning/phases/07-rsvp-data-backbone` | yes | pending |
-| 07-02-02 | 02 | 2 | DATA-01, DATA-02 | smoke | `curl -I "http://127.0.0.1:8123/index.html?planet=left" && curl -I "http://127.0.0.1:8123/index.html?planet=right"` | yes | pending |
-| 07-02-03 | 02 | 2 | DATA-01 | human | `submit a real RSVP to the deployed Apps Script endpoint and verify a correct row appears in Google Sheets` | yes | pending |
+| 07-01-01 | 01 | 1 | RSVP-03 | grep | `rg -n "guestName|name=\\\"guestName\\\"|rsvp-error-guestName" index.html src/main.js` | yes | green |
+| 07-01-02 | 01 | 1 | RSVP-04, RSVP-05, DATA-02 | grep | `rg -n "companionName|attendance|decline|payload|submittedAt" src/main.js index.html` | yes | green |
+| 07-01-03 | 01 | 1 | RSVP-03, RSVP-04, RSVP-05 | syntax | `node --check src/main.js` | yes | green |
+| 07-02-01 | 02 | 2 | DATA-01 | grep | `rg -n "fetch\\(|Apps Script|SpreadsheetApp|appendRow|openById|endpoint" src main.js index.html .planning/phases/07-rsvp-data-backbone` | yes | green |
+| 07-02-02 | 02 | 2 | DATA-01, DATA-02 | smoke | `curl -I "http://127.0.0.1:8123/index.html?planet=left" && curl -I "http://127.0.0.1:8123/index.html?planet=right"` | yes | green |
+| 07-02-03 | 02 | 2 | DATA-01 | human | `submit a real RSVP to the deployed Apps Script endpoint and verify a correct row appears in Google Sheets` | yes | green |
 
 *Status: pending / green / red / flaky*
 
@@ -67,6 +67,6 @@ created: 2026-03-20
 - [x] No watch-mode flags
 - [x] `nyquist_compliant: true` set in frontmatter
 
-**Approval:** pending
+**Approval:** passed - real Apps Script writes verified for both attendance branches on 2026-03-19
 
 ---

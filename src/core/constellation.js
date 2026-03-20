@@ -2,101 +2,21 @@ function randomRange(min, max) {
   return min + Math.random() * (max - min);
 }
 
-const DESKTOP_STARS = [
-  { x: 76, y: 210, size: 30 },
-  { x: 184, y: 142, size: 30 },
-  { x: 312, y: 88, size: 29 },
-  { x: 458, y: 164, size: 31 },
-  { x: 596, y: 110, size: 30 },
-  { x: 714, y: 194, size: 29 },
-  { x: 846, y: 124, size: 30 },
-  { x: 938, y: 228, size: 29 }
-];
+export const STAR_APPEAR_ORDER = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
 
-const MOBILE_STARS = [
-  { x: 64, y: 264, size: 32 },
-  { x: 176, y: 180, size: 31 },
-  { x: 302, y: 122, size: 31 },
-  { x: 438, y: 198, size: 32 },
-  { x: 576, y: 136, size: 31 },
-  { x: 704, y: 224, size: 31 },
-  { x: 838, y: 166, size: 32 },
-  { x: 946, y: 254, size: 31 }
-];
-
-export const STAR_APPEAR_ORDER = [0, 2, 1, 4, 3, 6, 5, 7];
-export const CONNECTIONS = [
-  [0, 1],
-  [1, 2],
-  [2, 3],
-  [3, 4],
-  [4, 5],
-  [5, 6],
-  [6, 7]
-];
+const CONNECTION_COUNT = 3;
 
 const STAR_APPEAR_STEP_MS = {
-  desktop: 360,
-  mobile: 340
+  desktop: 560,
+  mobile: 520
 };
 
 const LINE_APPEAR_STEP_MS = {
-  desktop: 240,
-  mobile: 220
+  desktop: 420,
+  mobile: 380
 };
 
 const CONSTELLATION_BUILD_BUFFER_MS = 900;
-
-function createStarNode(index, config) {
-  const group = document.createElementNS("http://www.w3.org/2000/svg", "g");
-  group.classList.add("star");
-  group.dataset.index = String(index);
-  group.setAttribute("transform", `translate(${config.x} ${config.y})`);
-
-  const graphic = document.createElementNS("http://www.w3.org/2000/svg", "g");
-  graphic.classList.add("star__graphic");
-
-  const haloOuter = document.createElementNS("http://www.w3.org/2000/svg", "circle");
-  haloOuter.classList.add("star__halo", "star__halo--outer");
-  haloOuter.setAttribute("r", String(config.size * 0.62));
-
-  const haloInner = document.createElementNS("http://www.w3.org/2000/svg", "circle");
-  haloInner.classList.add("star__halo", "star__halo--inner");
-  haloInner.setAttribute("r", String(config.size * 0.3));
-
-  const spark = document.createElementNS("http://www.w3.org/2000/svg", "path");
-  spark.classList.add("star__spark");
-  const outer = config.size * 0.48;
-  const inner = config.size * 0.18;
-  spark.setAttribute(
-    "d",
-    `M 0 -${outer} C ${inner} -${inner}, ${inner} -${inner}, ${outer} 0 C ${inner} ${inner}, ${inner} ${inner}, 0 ${outer} C -${inner} ${inner}, -${inner} ${inner}, -${outer} 0 C -${inner} -${inner}, -${inner} -${inner}, 0 -${outer} Z`
-  );
-
-  const core = document.createElementNS("http://www.w3.org/2000/svg", "circle");
-  core.classList.add("star__core");
-  core.setAttribute("r", String(config.size * 0.12));
-
-  graphic.appendChild(haloOuter);
-  graphic.appendChild(haloInner);
-  graphic.appendChild(spark);
-  graphic.appendChild(core);
-  group.appendChild(graphic);
-  return group;
-}
-
-function createLineNode(from, to) {
-  const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
-  path.classList.add("line");
-  const midpointX = (from.x + to.x) / 2;
-  const midpointY = (from.y + to.y) / 2;
-  const arcDirection = to.y >= from.y ? -1 : 1;
-  const bend = Math.min(34, Math.max(18, Math.abs(to.x - from.x) * 0.08));
-  const controlX = midpointX;
-  const controlY = midpointY + bend * arcDirection;
-  path.setAttribute("d", `M${from.x} ${from.y} Q${controlX} ${controlY} ${to.x} ${to.y}`);
-  return path;
-}
 
 function getTimingPreset(isCompactViewport) {
   return {
@@ -108,10 +28,9 @@ function getTimingPreset(isCompactViewport) {
 export function getConstellationBuildDuration({ isCompactViewport = window.innerWidth <= 768 } = {}) {
   const { starStep, lineStep } = getTimingPreset(isCompactViewport);
   const starCount = STAR_APPEAR_ORDER.length;
-  const connectionCount = CONNECTIONS.length;
   const lastStarReveal = starStep * Math.max(starCount - 1, 0);
-  const lineBaseDelay = lastStarReveal + starStep + 280;
-  const lastLineReveal = lineBaseDelay + lineStep * Math.max(connectionCount - 1, 0);
+  const lineBaseDelay = lastStarReveal + starStep + 360;
+  const lastLineReveal = lineBaseDelay + lineStep * Math.max(CONNECTION_COUNT - 1, 0);
 
   return lastLineReveal + CONSTELLATION_BUILD_BUFFER_MS;
 }
@@ -122,20 +41,12 @@ export function initConstellation({ root, startDelay = 0 } = {}) {
   }
 
   const svg = root.querySelector(".constellation");
-  const starsLayer = svg?.querySelector("[data-constellation-stars]");
-  const linesLayer = svg?.querySelector("[data-constellation-lines]");
-  if (!svg || !starsLayer || !linesLayer) {
+  if (!svg) {
     return () => {};
   }
 
-  const starConfigs = window.innerWidth <= 768 ? MOBILE_STARS : DESKTOP_STARS;
-  starsLayer.replaceChildren(...starConfigs.map((config, index) => createStarNode(index, config)));
-  linesLayer.replaceChildren(
-    ...CONNECTIONS.map(([fromIndex, toIndex]) => createLineNode(starConfigs[fromIndex], starConfigs[toIndex]))
-  );
-
-  const stars = Array.from(starsLayer.querySelectorAll(".star"));
-  const lines = Array.from(linesLayer.querySelectorAll(".line"));
+  const stars = Array.from(svg.querySelectorAll(".star"));
+  const lines = Array.from(svg.querySelectorAll(".line"));
   const timeouts = [];
   const isCompactViewport = window.innerWidth <= 768;
 
@@ -154,7 +65,7 @@ export function initConstellation({ root, startDelay = 0 } = {}) {
   const run = () => {
     const { starStep, lineStep } = getTimingPreset(isCompactViewport);
     const starsInOrder = STAR_APPEAR_ORDER.map((index) => stars[index]).filter(Boolean);
-    const lineBaseDelay = starStep * starsInOrder.length + 280;
+    const lineBaseDelay = starStep * starsInOrder.length + 360;
     const twinkleDelay = getConstellationBuildDuration({ isCompactViewport });
 
     starsInOrder.forEach((star, index) => {
@@ -175,8 +86,8 @@ export function initConstellation({ root, startDelay = 0 } = {}) {
 
     const twinkleTimer = window.setTimeout(() => {
       stars.forEach((star) => {
-        star.style.setProperty("--twinkle-delay", `${randomRange(0, 1.4).toFixed(2)}s`);
-        star.style.setProperty("--twinkle-dur", `${randomRange(4.4, 6.2).toFixed(2)}s`);
+        star.style.setProperty("--twinkle-delay", `${randomRange(0, 1.8).toFixed(2)}s`);
+        star.style.setProperty("--twinkle-dur", `${randomRange(5.8, 8.2).toFixed(2)}s`);
         star.classList.add("twinkle");
       });
     }, twinkleDelay);

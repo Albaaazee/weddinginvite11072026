@@ -10,7 +10,7 @@ This project is a wedding invitation landing page with a cosmic visual story bui
 
 **Target features:**
 - Fix the scroll-blocking and magnetized-scroll bug between sections and near the page end
-- Refresh the middle-site visual system with a restrained premium treatment inspired by "The Starry Night"
+- Refresh the invite visual system with a restrained premium treatment inspired by "The Starry Night"
 - Save RSVP data to Google Sheets and extend the form with guest and companion naming
 - Add a personalized final star page with contacts plus optional background music
 
@@ -31,14 +31,13 @@ Each guest should feel personally invited into the couple's cosmic story while i
 ### Active
 
 - [ ] Scroll never blocks, magnetizes, or pauses between sections or near the bottom on iPhone and desktop
-- [ ] Middle content sections gain a premium, restrained visual system with aligned spacing and premium framing
+- [x] Premium painterly background, aligned spacing, and restrained premium framing are approved for the current landing
 - [ ] RSVP answers persist to Google Sheets through the simplest maintainable integration path
 - [ ] RSVP collects guest and optional companion names cleanly and branches gracefully for "не смогу прийти"
 - [ ] Successful submission opens a final star scene with bright current-guest stars, useful contacts, and optional music control
 
 ### Out of Scope
 
-- Replacing the first or last animated slides with the new painterly background
 - Building a full admin panel, CMS, or live multi-user star wall in this milestone
 - Rebuilding the project with a new framework or radically different structure
 
@@ -53,7 +52,7 @@ Each guest should feel personally invited into the couple's cosmic story while i
 ## Constraints
 
 - **Art Direction**: Preserve the existing planets, childhood photos, and cosmic metaphor while making the middle body feel more expensive and restrained
-- **Background Scope**: Apply the Van Gogh-inspired treatment to the main body only; keep the first and last animated slides visually distinct
+- **Background Scope**: Use the user-approved painterly background in the current landing experience while keeping readability and scroll stability intact
 - **Tech Stack**: Keep the project as a static landing with small vanilla JS modules; add only the minimum backend surface needed for Google Sheets writes
 - **Performance**: Mobile smoothness remains a top priority; the premium look cannot introduce new scroll jank
 - **Compatibility**: Guest-side behavior must continue to work through `?planet=left|right`
@@ -68,7 +67,7 @@ Each guest should feel personally invited into the couple's cosmic story while i
 | Preserve the existing planet and memory art system | The cosmic identity is already emotionally approved; the upgrade should feel evolutionary | Accepted |
 | Use Google Apps Script + Google Sheets for RSVP persistence | Simplest maintainable operational path for a static site | Accepted |
 | Fix scroll reliability before visual redesign | A premium look will not land if the page still feels blocked or magnetized | Accepted |
-| Exclude the first and last animated slides from the new background treatment | Those scenes are special animation beats and should keep their own visual identity | Accepted |
+| Use one approved painterly background across the current landing | Live review showed the single background felt more cohesive while still preserving readability | Accepted |
 | Render the final page from the current submission first | The success experience should not depend on live multi-user readback to feel complete | Accepted |
 
 ---
