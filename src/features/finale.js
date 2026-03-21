@@ -1,44 +1,40 @@
-const ATTENDING_HEADING = "Финальная звёздная сцена";
-const DECLINED_HEADING = "Финальная звёздная сцена";
-
-function hashString(value) {
-  let hash = 2166136261;
-
-  for (let index = 0; index < value.length; index += 1) {
-    hash ^= value.charCodeAt(index);
-    hash = Math.imul(hash, 16777619);
-  }
-
-  return hash >>> 0;
-}
-
-function createSeededRandom(seed) {
-  let state = seed || 1;
-
-  return () => {
-    state = (state * 1664525 + 1013904223) >>> 0;
-    return state / 4294967296;
-  };
-}
+const FINALE_HEADING = "Новая звезда уже на нашем небе";
+const WEDDING_DATE = new Date("2026-07-11T00:00:00+04:00");
+const FINALE_GUEST_STAR_URL = "/assets/finale-guest-star-crop.png";
 
 function buildFinaleCopy({ guestName, companionName, attendanceBranch, hasCompanion }) {
   if (attendanceBranch === "declined") {
     return {
-      heading: DECLINED_HEADING,
-      body: `${guestName}, спасибо, что были с нами в этом приглашении. Нам будет жаль не увидеть вас в этот день рядом, но ваше имя всё равно остаётся в нашем небе очень тёплым светом.`,
-      companion: hasCompanion && companionName
-        ? `И звезда ${companionName} тоже будет сиять рядом с вами в этом маленьком созвездии памяти о нашем дне.`
-        : ""
+      heading: FINALE_HEADING,
+      body:
+        hasCompanion && companionName
+          ? `${guestName} и ${companionName}, спасибо, что ответили нам. Даже если в этот день вы не рядом, ваши имена всё равно остаются частью нашего неба.`
+          : "Спасибо, что ответили нам. Даже если в этот день вы не рядом, ваше имя всё равно остаётся частью нашего неба."
     };
   }
 
   return {
-    heading: ATTENDING_HEADING,
-    body: `${guestName}, спасибо, что откликнулись на наше приглашение. Нам очень радостно знать, что в этот день наше небо станет ярче именно благодаря вам.`,
-    companion: hasCompanion && companionName
-      ? `Теперь рядом загораются сразу две именные звезды: ${guestName} и ${companionName}.`
-      : ""
+    heading: FINALE_HEADING,
+    body:
+      hasCompanion && companionName
+        ? `${guestName} и ${companionName}, спасибо, что будете рядом с нами в этот день. Наше небо уже светится теплее благодаря вам двоим.`
+        : "Спасибо, что будете рядом с нами в этот день. Наше небо уже светится теплее благодаря вам."
   };
+}
+
+function formatCountdownValue(value) {
+  return String(value).padStart(2, "0");
+}
+
+function getCountdownText(targetDate) {
+  const remaining = Math.max(0, targetDate.getTime() - Date.now());
+  const totalSeconds = Math.floor(remaining / 1000);
+  const days = Math.floor(totalSeconds / 86400);
+  const hours = Math.floor((totalSeconds % 86400) / 3600);
+  const minutes = Math.floor((totalSeconds % 3600) / 60);
+  const seconds = totalSeconds % 60;
+
+  return `${days} д ${formatCountdownValue(hours)}:${formatCountdownValue(minutes)}:${formatCountdownValue(seconds)}`;
 }
 
 function getAcceptedCount(options = {}) {
@@ -60,7 +56,7 @@ export function buildFinaleModel(payload = {}, options = {}) {
   const companionName = String(payload.companionName || "").trim();
   const attendanceBranch = payload.attendanceBranch === "declined" ? "declined" : "attending";
   const isAttending = attendanceBranch === "attending";
-  const hasCompanion = Boolean(payload.hasCompanion && companionName);
+  const hasCompanion = companionName.length > 0;
   const acceptedCount = Math.max(1, getAcceptedCount(options));
   const copy = buildFinaleCopy({
     guestName,
@@ -78,8 +74,7 @@ export function buildFinaleModel(payload = {}, options = {}) {
     acceptedCount,
     submissionCount: acceptedCount,
     heading: copy.heading,
-    body: copy.body,
-    companion: copy.companion
+    body: copy.body
   };
 }
 
@@ -87,7 +82,7 @@ export function createNamedStars(model) {
   const namedStars = [
     {
       name: model.guestName,
-      size: model.hasCompanion ? 1.24 : 1.38,
+      size: model.hasCompanion ? 1.24 : 1.36,
       accent: "guest"
     }
   ];
@@ -95,32 +90,12 @@ export function createNamedStars(model) {
   if (model.hasCompanion) {
     namedStars.push({
       name: model.companionName,
-      size: 1.16,
+      size: 1.14,
       accent: "companion"
     });
   }
 
   return namedStars;
-}
-
-function createAmbientStars(model, namedStarCount) {
-  const seed = hashString(`${model.guestName}|${model.companionName}|${model.acceptedCount}`);
-  const random = createSeededRandom(seed);
-  const total = Math.max(namedStarCount, model.acceptedCount);
-  const ambientStars = [];
-
-  for (let index = 0; index < total; index += 1) {
-    ambientStars.push({
-      size: 0.46 + random() * 0.38,
-      delay: (random() * 1.2).toFixed(2),
-      duration: (4.8 + random() * 2.4).toFixed(2),
-      opacity: (0.16 + random() * 0.28).toFixed(2),
-      drift: ((random() - 0.5) * 18).toFixed(2),
-      lift: ((random() - 0.5) * 10).toFixed(2)
-    });
-  }
-
-  return ambientStars;
 }
 
 function createStarElement(star, { named = false } = {}) {
@@ -137,15 +112,18 @@ function createStarElement(star, { named = false } = {}) {
     return element;
   }
 
-  const halo = document.createElement("span");
-  halo.className = "finale-star__halo";
-  halo.setAttribute("aria-hidden", "true");
-  element.appendChild(halo);
+  const icon = document.createElement("img");
+  icon.className = "finale-star__icon";
+  icon.src = FINALE_GUEST_STAR_URL;
+  icon.alt = "";
+  icon.width = 64;
+  icon.height = 64;
+  icon.decoding = "async";
 
   const label = document.createElement("span");
   label.className = "finale-star__label";
   label.textContent = star.name;
-  element.appendChild(label);
+  element.append(icon, label);
 
   return element;
 }
@@ -157,42 +135,45 @@ export function renderFinale(root, model) {
 
   const headingNode = root.querySelector("[data-finale-heading]");
   const bodyNode = root.querySelector("[data-finale-body]");
-  const companionNode = root.querySelector("[data-finale-companion]");
-  const starsNode = root.querySelector("[data-finale-stars]");
+  const countdownNode = root.querySelector("[data-finale-countdown]");
+  const starsNode = root.querySelector("[data-finale-named-stars]");
 
   root.hidden = false;
   root.setAttribute("aria-hidden", "false");
+  root.dataset.finaleReady = "true";
   root.dataset.attendanceBranch = model.attendanceBranch;
   root.dataset.acceptedCount = String(model.acceptedCount);
 
-  headingNode.textContent = model.heading;
-  bodyNode.textContent = model.body;
+  if (headingNode instanceof HTMLElement) {
+    headingNode.textContent = model.heading;
+  }
 
-  if (companionNode instanceof HTMLElement) {
-    companionNode.hidden = !model.companion;
-    companionNode.textContent = model.companion;
+  if (bodyNode instanceof HTMLElement) {
+    bodyNode.hidden = false;
+    bodyNode.style.display = "block";
+    bodyNode.style.visibility = "visible";
+    bodyNode.style.opacity = "1";
+    bodyNode.textContent = model.body;
+  }
+
+  if (countdownNode instanceof HTMLElement) {
+    countdownNode.textContent = getCountdownText(WEDDING_DATE);
+    root.__finaleCountdownTimer && window.clearInterval(root.__finaleCountdownTimer);
+    root.__finaleCountdownTimer = window.setInterval(() => {
+      countdownNode.textContent = getCountdownText(WEDDING_DATE);
+    }, 1000);
   }
 
   if (starsNode instanceof HTMLElement) {
+    starsNode.hidden = false;
+    starsNode.style.display = "grid";
+    starsNode.style.visibility = "visible";
+    starsNode.style.opacity = "1";
     starsNode.replaceChildren();
 
     const namedStars = createNamedStars(model);
-    const ambientStars = createAmbientStars(model, namedStars.length);
-    let cursor = 0;
-
-    namedStars.forEach((star, index) => {
-      const nextCursor = Math.round(((index + 1) * ambientStars.length) / (namedStars.length + 1));
-
-      ambientStars.slice(cursor, nextCursor).forEach((ambientStar) => {
-        starsNode.appendChild(createStarElement(ambientStar));
-      });
-
+    namedStars.forEach((star) => {
       starsNode.appendChild(createStarElement(star, { named: true }));
-      cursor = nextCursor;
-    });
-
-    ambientStars.slice(cursor).forEach((ambientStar) => {
-      starsNode.appendChild(createStarElement(ambientStar));
     });
   }
 

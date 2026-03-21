@@ -70,7 +70,7 @@ test("attending duo builds two named stars and approved duo body copy", () => {
   const stars = createNamedStars(model);
   assert.equal(stars.length, 2);
   assert.deepEqual(
-    stars.map((star) => star.size),
+    Array.from(stars, (star) => star.size),
     [1.24, 1.14]
   );
 });

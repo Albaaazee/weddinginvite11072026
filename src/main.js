@@ -172,7 +172,8 @@ function normalizeRsvpPayload({
   note
 }) {
   const isAttending = attendance === "yes";
-  const hasCompanionValue = isAttending && hasCompanion === "yes";
+  const trimmedCompanionName = String(companionName || "").trim();
+  const hasCompanionValue = isAttending && (Boolean(hasCompanion) || trimmedCompanionName.length >= 2);
 
   return {
     schemaVersion: "rsvp-v1",
@@ -183,7 +184,7 @@ function normalizeRsvpPayload({
     attendanceBranch: isAttending ? "attending" : "declined",
     isAttending,
     hasCompanion: hasCompanionValue,
-    companionName: hasCompanionValue ? companionName : "",
+    companionName: isAttending ? trimmedCompanionName : "",
     drinks: isAttending ? drinks : [],
     earlyArrival: isAttending ? earlyArrival : "",
     note,
@@ -193,38 +194,62 @@ function normalizeRsvpPayload({
 }
 
 async function submitRsvpToEndpoint(endpoint, payload) {
-  const response = await fetch(endpoint, {
-    method: "POST",
-    mode: "no-cors",
-    headers: {
-      "Content-Type": "text/plain;charset=utf-8"
-    },
-    body: JSON.stringify(payload)
-  });
+  const request = (async () => {
+    const response = await fetch(endpoint, {
+      method: "POST",
+      mode: "no-cors",
+      headers: {
+        "Content-Type": "text/plain;charset=utf-8"
+      },
+      body: JSON.stringify(payload)
+    });
 
-  if (response.type === "opaque") {
-    // Apps Script web apps don't expose CORS headers for browser JSON clients.
-    // `no-cors` lets the request reach the endpoint; an opaque response still
-    // indicates the browser completed the network handoff successfully.
-    return {
-      ok: true,
-      opaque: true
-    };
+    if (response.type === "opaque") {
+      // Apps Script web apps don't expose CORS headers for browser JSON clients.
+      // `no-cors` lets the request reach the endpoint; an opaque response still
+      // indicates the browser completed the network handoff successfully.
+      return {
+        ok: true,
+        opaque: true
+      };
+    }
+
+    let data = null;
+
+    try {
+      data = await response.json();
+    } catch (error) {
+      data = null;
+    }
+
+    if (!response.ok || data?.ok === false) {
+      throw new Error(data?.error || "RSVP_SUBMIT_FAILED");
+    }
+
+    return data;
+  })().catch((error) => ({ __error: error }));
+
+  const useSoftTimeout = endpoint.includes("script.google.com/macros/");
+  const result = useSoftTimeout
+    ? await Promise.race([
+        request,
+        new Promise((resolve) => {
+          window.setTimeout(() => {
+            resolve({
+              ok: true,
+              opaque: true,
+              assumedDelivered: true
+            });
+          }, 2600);
+        })
+      ])
+    : await request;
+
+  if (result && typeof result === "object" && "__error" in result) {
+    throw result.__error;
   }
 
-  let data = null;
-
-  try {
-    data = await response.json();
-  } catch (error) {
-    data = null;
-  }
-
-  if (!response.ok || data?.ok === false) {
-    throw new Error(data?.error || "RSVP_SUBMIT_FAILED");
-  }
-
-  return data;
+  return result;
 }
 
 function initRsvpForm(root = document) {
@@ -237,14 +262,15 @@ function initRsvpForm(root = document) {
   const companionWrap = form.querySelector("[data-companion-wrap]");
   const companionInput = form.querySelector("[data-companion-input]");
   const attendanceRadios = Array.from(form.querySelectorAll('input[name="attendance"]'));
-  const companionRadios = Array.from(form.querySelectorAll('input[name="hasCompanion"]'));
   const earlyArrivalRadios = Array.from(form.querySelectorAll('input[name="earlyArrival"]'));
   const drinkCheckboxes = Array.from(form.querySelectorAll('input[name="drinks"]'));
   const noteInput = form.querySelector('textarea[name="note"]');
   const status = form.querySelector("[data-rsvp-status]");
   const submitButton = form.querySelector(".rsvp-submit");
   const endpoint = form.dataset.rsvpEndpoint?.trim() || "";
+  const finaleStage = document.querySelector("[data-finale-stage]");
   const finaleScreen = document.querySelector("[data-finale-screen]");
+  const finaleHeading = document.querySelector("[data-finale-heading]");
   const attendanceOnlySections = Array.from(form.querySelectorAll("[data-rsvp-attending-only]"));
   const errorNodes = new Map(
     Array.from(form.querySelectorAll("[data-error-for]")).map((node) => [node.dataset.errorFor, node])
@@ -263,13 +289,6 @@ function initRsvpForm(root = document) {
       {
         wrapper: errorNodes.get("attendance")?.closest(".rsvp-fieldset") || null,
         inputs: attendanceRadios
-      }
-    ],
-    [
-      "hasCompanion",
-      {
-        wrapper: errorNodes.get("hasCompanion")?.closest(".rsvp-fieldset") || null,
-        inputs: companionRadios
       }
     ],
     [
@@ -363,41 +382,30 @@ function initRsvpForm(root = document) {
   };
 
   const showFinaleScene = async (payload) => {
-    if (!(finaleScreen instanceof HTMLElement)) {
+    if (!(finaleStage instanceof HTMLElement) || !(finaleScreen instanceof HTMLElement)) {
       return;
     }
 
     finaleRenderVersion += 1;
     const renderVersion = finaleRenderVersion;
     const baseModel = buildFinaleModel(payload);
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+    finaleStage.hidden = false;
     renderFinale(finaleScreen, baseModel);
+    document.body.classList.add("finale-visible");
+    finaleStage.scrollIntoView({
+      behavior: reduceMotion ? "auto" : "smooth",
+      block: "start"
+    });
+    finaleHeading?.focus({ preventScroll: true });
 
     const submissionCount = await loadSubmissionCount(endpoint);
     if (renderVersion !== finaleRenderVersion || submissionCount === baseModel.submissionCount) {
       return;
     }
 
-    renderFinale(finaleScreen, {
-      ...baseModel,
-      submissionCount
-    });
-  };
-
-  const toggleCompanionField = () => {
-    const hasCompanion = getRadioValue("hasCompanion") === "yes";
-    const isAttending = getRadioValue("attendance") === "yes";
-    if (!companionWrap || !companionInput) {
-      return;
-    }
-
-    companionWrap.hidden = !isAttending || !hasCompanion;
-    companionInput.required = isAttending && hasCompanion;
-
-    if (!isAttending || !hasCompanion) {
-      companionInput.value = "";
-      clearFieldError("companionName");
-    }
+    renderFinale(finaleScreen, buildFinaleModel(payload, { submissionCount }));
   };
 
   const toggleAttendanceSections = () => {
@@ -413,9 +421,11 @@ function initRsvpForm(root = document) {
     });
 
     if (!isAttending) {
-      clearFieldError("hasCompanion");
       clearFieldError("companionName");
       clearFieldError("earlyArrival");
+      if (companionInput) {
+        companionInput.value = "";
+      }
     }
   };
 
@@ -434,30 +444,18 @@ function initRsvpForm(root = document) {
 
   attachGroupListeners(attendanceRadios, "attendance", () => {
     toggleAttendanceSections();
-    toggleCompanionField();
 
     if (getRadioValue("attendance") !== "yes") {
-      clearFieldError("hasCompanion");
       clearFieldError("companionName");
       clearFieldError("earlyArrival");
     }
-  });
-  companionRadios.forEach((radio) => {
-    radio.addEventListener("change", () => {
-      clearStatus();
-      clearFieldError("hasCompanion");
-      toggleCompanionField();
-
-      if (getRadioValue("hasCompanion") !== "yes") {
-        clearFieldError("companionName");
-      }
-    });
   });
   attachGroupListeners(earlyArrivalRadios, "earlyArrival");
 
   companionInput?.addEventListener("input", () => {
     clearStatus();
-    if (companionInput.value.trim().length >= 2 || getRadioValue("hasCompanion") !== "yes") {
+    const length = companionInput.value.trim().length;
+    if (length === 0 || length >= 2) {
       clearFieldError("companionName");
     }
   });
@@ -474,18 +472,17 @@ function initRsvpForm(root = document) {
   noteInput?.addEventListener("input", clearStatus);
 
   toggleAttendanceSections();
-  toggleCompanionField();
 
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
     clearErrors();
 
     const attendance = getRadioValue("attendance");
-    const hasCompanion = getRadioValue("hasCompanion");
     const earlyArrival = getRadioValue("earlyArrival");
     const guestName = guestNameInput?.value.trim() || "";
     const companionName = companionInput?.value.trim() || "";
     const isAttending = attendance === "yes";
+    const hasCompanion = isAttending && companionName.length >= 2;
     let hasError = false;
     let firstInvalidControl = null;
 
@@ -507,14 +504,8 @@ function initRsvpForm(root = document) {
       setFirstInvalidControl(attendanceRadios[0]);
     }
 
-    if (isAttending && !hasCompanion) {
-      setError("hasCompanion", "Пожалуйста, выберите вариант ответа.");
-      hasError = true;
-      setFirstInvalidControl(companionRadios[0]);
-    }
-
-    if (isAttending && hasCompanion === "yes" && companionName.length < 2) {
-      setError("companionName", "Укажите имя и фамилию сопровождающего гостя.");
+    if (isAttending && companionName.length === 1) {
+      setError("companionName", "Укажите имя и фамилию спутника/спутницы или оставьте поле пустым.");
       hasError = true;
       setFirstInvalidControl(companionInput);
     }
@@ -541,26 +532,28 @@ function initRsvpForm(root = document) {
       earlyArrival,
       note: (formData.get("note") || "").toString().trim()
     });
+    const finalePromise = showFinaleScene(payload);
 
     form.dispatchEvent(new CustomEvent("rsvp:submit", { detail: payload }));
     console.info("[RSVP] Payload ready to send", payload);
 
     if (!endpoint) {
-      setStatus("is-success", "Ответ принят. Финальная сцена уже ждёт вас ниже.");
-      await showFinaleScene(payload);
+      setStatus("is-success", "Ответ принят. Финальная сцена уже открыта для вас.");
+      await finalePromise;
       return;
     }
 
     setSubmitting(true);
-    setStatus("is-pending", "Отправляем ваш ответ...");
+    setStatus("is-pending", "Сохраняем ваш ответ...");
 
     try {
       await submitRsvpToEndpoint(endpoint, payload);
-      setStatus("is-success", "Ответ сохранён. Финальная сцена уже ждёт вас ниже.");
-      await showFinaleScene(payload);
+      setStatus("is-success", "Ответ сохранён. Финальная сцена уже открыта для вас.");
+      await finalePromise;
     } catch (error) {
       console.error("[RSVP] Submit failed", error);
-      setStatus("is-error", "Не удалось отправить ответ. Проверьте подключение или настройки RSVP и попробуйте ещё раз.");
+      setStatus("is-error", "Не удалось отправить ответ. Финальная сцена ниже уже обновлена локально, но ответ стоит повторить позже.");
+      await finalePromise;
     } finally {
       setSubmitting(false);
     }
@@ -729,7 +722,6 @@ function initInviteOpen({ target, cta, reduceMotion, onOpen }) {
 
   if (cta) {
     cta.removeAttribute("aria-hidden");
-    attachInviteTrigger(cta);
   }
 
   return {
@@ -819,7 +811,10 @@ function boot() {
     "./assets/memory-right.png",
     "./assets/сердце.png",
     "./assets/маленькая планета.png",
+    "./assets/башкирия.png",
+    "./assets/ульяновск.png",
     "./assets/planet-center.png",
+    "./assets/finale-guest-star-crop.png",
     "./assets/трубка.png",
     "./assets/иснт.png"
   ]);
@@ -855,6 +850,26 @@ function boot() {
       }
     }
   });
+
+  const bindPlanetMemoryPreview = (planet, planetKey) => {
+    if (!planet) {
+      return;
+    }
+
+    const handlePreview = (event) => {
+      event.preventDefault();
+      if (document.body.classList.contains("invite-opened")) {
+        return;
+      }
+
+      orbit.previewForegroundPlanetMemory?.(planetKey);
+    };
+
+    planet.addEventListener("pointerup", handlePreview);
+  };
+
+  bindPlanetMemoryPreview(leftPlanet, "left");
+  bindPlanetMemoryPreview(rightPlanet, "right");
 
   const scheduleHeroTask = (callback, delay) => {
     const timerId = window.setTimeout(() => {
