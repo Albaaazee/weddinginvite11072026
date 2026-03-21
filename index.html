@@ -4,7 +4,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Свадебное приглашение</title>
-    <link rel="stylesheet" href="styles.css?v=20260320m" />
+    <link rel="preload" as="image" href="./assets/finale-guest-star-crop.png" />
+    <link rel="stylesheet" href="styles.css?v=20260321ag" />
   </head>
   <body>
     <main class="page">
@@ -205,11 +206,12 @@
           </article>
 
           <article class="continuation-block calendar-section media-panel media-panel--calendar" data-story-block>
+            <p class="calendar-kicker">Июль 2026</p>
             <div class="calendar-wrap">
               <div class="date-calendar-frame">
                 <img
                   class="date-calendar-image"
-                  src="./assets/calendar.png"
+                  src="./assets/календарь.png"
                   alt="Календарь события: июль 2026"
                   width="1024"
                   height="1024"
@@ -225,16 +227,62 @@
           </article>
 
           <article class="continuation-block location-section media-panel media-panel--location" data-story-block>
-            <div class="location-photo-frame">
-              <img
-                class="location-photo"
-                src="./assets/location-photo.png"
-                alt="Локация свадьбы: Парк-отель Архангельская Слобода"
-                width="1536"
-                height="1024"
-                loading="eager"
-                decoding="async"
-              />
+            <div class="location-gallery" aria-label="Фотографии локации">
+              <div class="location-photo-frame">
+                <img
+                  class="location-photo"
+                  src="./assets/location-photo.png"
+                  alt="Локация свадьбы: Парк-отель Архангельская Слобода"
+                  width="1536"
+                  height="1024"
+                  loading="eager"
+                  decoding="async"
+                />
+              </div>
+              <div class="location-photo-frame">
+                <img
+                  class="location-photo"
+                  src="./assets/слобода.jpg"
+                  alt="Локация свадьбы: вид на Архангельскую Слободу"
+                  width="585"
+                  height="420"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <div class="location-photo-frame">
+                <img
+                  class="location-photo"
+                  src="./assets/слобода2.jpg"
+                  alt="Локация свадьбы: детали территории Архангельской Слободы"
+                  width="585"
+                  height="420"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <div class="location-photo-frame">
+                <img
+                  class="location-photo"
+                  src="./assets/слобод3.jpg"
+                  alt="Локация свадьбы: ещё один ракурс Архангельской Слободы"
+                  width="585"
+                  height="420"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <div class="location-photo-frame">
+                <img
+                  class="location-photo"
+                  src="./assets/leto-territoriya-2-585-420.jpg"
+                  alt="Локация свадьбы: территория и природа комплекса"
+                  width="585"
+                  height="420"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
             </div>
             <p class="location-address">
               Ульяновская область, Чердаклинский район, село Архангельское, «Парк-отель Архангельская Слобода».
@@ -257,8 +305,79 @@
           </article>
 
           <article class="continuation-block timing-panel" data-story-block>
-            <p>Мы ещё согласовываем детали программы.</p>
-            <p>Совсем скоро здесь появится расписание нашего особенного дня.</p>
+            <div class="timing-list" aria-label="Расписание свадебного дня">
+              <article class="timing-item">
+                <div class="timing-item__icon-wrap" aria-hidden="true">
+                  <img
+                    class="timing-item__icon"
+                    src="./assets/Встреча%20%D0%B3%D0%BE%D1%82%D1%81%D0%B5%D1%86.png"
+                    alt=""
+                    width="96"
+                    height="96"
+                    loading="eager"
+                    decoding="async"
+                  />
+                </div>
+                <div class="timing-item__copy">
+                  <p class="timing-item__time">15:00</p>
+                  <p class="timing-item__label">Встреча гостей / welcome</p>
+                </div>
+              </article>
+
+              <article class="timing-item">
+                <div class="timing-item__icon-wrap" aria-hidden="true">
+                  <img
+                    class="timing-item__icon"
+                    src="./assets/%D1%86%D0%B5%D1%80%D0%B5%D0%BC%D0%BE%D0%BD%D0%B8%D1%8F.png"
+                    alt=""
+                    width="96"
+                    height="96"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div class="timing-item__copy">
+                  <p class="timing-item__time">15:30</p>
+                  <p class="timing-item__label">Церемония регистрации</p>
+                </div>
+              </article>
+
+              <article class="timing-item">
+                <div class="timing-item__icon-wrap" aria-hidden="true">
+                  <img
+                    class="timing-item__icon"
+                    src="./assets/%D0%B1%D0%B0%D0%BD%D0%BA%D0%B5%D1%82.png"
+                    alt=""
+                    width="96"
+                    height="96"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div class="timing-item__copy">
+                  <p class="timing-item__time">17:00</p>
+                  <p class="timing-item__label">Начало банкета</p>
+                </div>
+              </article>
+
+              <article class="timing-item">
+                <div class="timing-item__icon-wrap" aria-hidden="true">
+                  <img
+                    class="timing-item__icon"
+                    src="./assets/%D0%B7%D0%B0%D0%B2%D0%B5%D1%80%D1%88%D0%B5%D0%BD%D0%B8%D0%B5.png"
+                    alt=""
+                    width="96"
+                    height="96"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div class="timing-item__copy">
+                  <p class="timing-item__time">23:00</p>
+                  <p class="timing-item__label">Завершение вечера</p>
+                </div>
+              </article>
+            </div>
           </article>
 
           <article class="continuation-block section-header section-header--dresscode" data-story-block>
@@ -266,6 +385,10 @@
           </article>
 
           <article class="continuation-block dresscode-section media-panel media-panel--dresscode" data-story-block>
+            <p class="dresscode-note">
+              Нам будет особенно приятно, если ваш образ мягко поддержит палитру этого вечера.
+              Но важнее всего, чтобы вы чувствовали себя красиво, свободно и комфортно рядом с нами.
+            </p>
             <div class="dresscode-photo-frame">
               <img
                 class="dresscode-photo"
@@ -313,29 +436,16 @@
                 <span class="rsvp-error" id="rsvp-error-attendance" data-error-for="attendance" aria-live="polite"></span>
               </fieldset>
 
-              <fieldset class="rsvp-fieldset" data-rsvp-attending-only hidden>
-                <legend class="rsvp-legend">Планируете ли вы прийти с сопровождающим?</legend>
-                <label class="rsvp-option">
-                  <input type="radio" name="hasCompanion" value="no" />
-                  <span>Нет</span>
-                </label>
-                <label class="rsvp-option">
-                  <input type="radio" name="hasCompanion" value="yes" />
-                  <span>Да</span>
-                </label>
-                <span class="rsvp-error" id="rsvp-error-hasCompanion" data-error-for="hasCompanion" aria-live="polite"></span>
-              </fieldset>
-
-              <div class="rsvp-companion" data-companion-wrap hidden>
+              <div class="rsvp-companion" data-companion-wrap data-rsvp-attending-only hidden>
                 <label class="rsvp-label" for="companionName">
-                  Если вы будете не одни, пожалуйста, укажите имя и фамилию сопровождающего гостя.
+                  Если вы будете не одни, заполните поле ниже, пожалуйста.
                 </label>
                 <input
                   class="rsvp-input"
                   id="companionName"
                   name="companionName"
                   type="text"
-                  placeholder="Имя и фамилия"
+                  placeholder="Имя и фамилия вашего спутника/спутницы"
                   autocomplete="name"
                   aria-describedby="rsvp-error-companionName"
                   data-companion-input
@@ -383,6 +493,10 @@
                     <span>Текила</span>
                   </label>
                   <label class="rsvp-option">
+                    <input type="checkbox" name="drinks" value="Самогон" />
+                    <span>Самогон</span>
+                  </label>
+                  <label class="rsvp-option">
                     <input type="checkbox" name="drinks" value="Коктейли" />
                     <span>Коктейли</span>
                   </label>
@@ -405,7 +519,7 @@
                 </label>
                 <label class="rsvp-option">
                   <input type="radio" name="earlyArrival" value="unknown" />
-                  <span>Пока не знаю</span>
+                  <span>Я местный!</span>
                 </label>
                 <span class="rsvp-error" id="rsvp-error-earlyArrival" data-error-for="earlyArrival" aria-live="polite"></span>
               </fieldset>
@@ -427,59 +541,67 @@
               </div>
             </form>
 
-            <div class="finale-screen" data-finale-screen aria-hidden="false">
-              <div class="finale-screen__inner">
-                <h2 class="finale-heading" data-finale-heading tabindex="-1">Новая звезда уже на нашем небе</h2>
-                <div class="finale-stars" data-finale-stars aria-label="Именные звёзды гостей"></div>
-
-                <div class="finale-planet-shell">
-                  <img
-                    class="finale-planet"
-                    data-finale-planet
-                    src="./assets/planet-center.png"
-                    alt="Центральная планета финальной сцены"
-                    width="1100"
-                    height="1100"
-                    loading="eager"
-                    decoding="async"
-                  />
-                </div>
-
-                <div class="finale-copy-shell">
-                  <p class="finale-copy" data-finale-body>
-                    Даже если дополнительные данные ещё не успели загрузиться, ваш ответ уже сохранён. Эта страница знает, что вы с нами.
-                  </p>
-                  <p class="finale-copy finale-copy--companion" data-finale-companion hidden></p>
-                </div>
-
-                <div class="finale-contact-list" data-finale-contact-list>
-                  <article class="finale-contact-card finale-contact-card--left">
-                    <h3 class="finale-contact-name">Ульяна</h3>
-                    <a class="finale-contact-link" href="tel:+79279861700">
-                      <img class="finale-contact-icon" src="./assets/трубка.png" alt="" width="28" height="28" loading="lazy" decoding="async" />
-                      <span>8 927 986 17 00</span>
-                    </a>
-                    <a class="finale-contact-link" href="https://www.instagram.com/coffee.with.cinnamon?igsh=Nm13MDhiY3lua2N6" target="_blank" rel="noopener noreferrer">
-                      <img class="finale-contact-icon" src="./assets/иснт.png" alt="" width="28" height="28" loading="lazy" decoding="async" />
-                      <span>@coffee.with.cinnamon</span>
-                    </a>
-                  </article>
-
-                  <article class="finale-contact-card finale-contact-card--right">
-                    <h3 class="finale-contact-name">Альберт</h3>
-                    <a class="finale-contact-link" href="tel:+79964030209">
-                      <img class="finale-contact-icon" src="./assets/трубка.png" alt="" width="28" height="28" loading="lazy" decoding="async" />
-                      <span>8 996 403 02 09</span>
-                    </a>
-                    <a class="finale-contact-link" href="https://www.instagram.com/a_rizee?igsh=bTh0aG5od2djN2s5&utm_source=qr" target="_blank" rel="noopener noreferrer">
-                      <img class="finale-contact-icon" src="./assets/иснт.png" alt="" width="28" height="28" loading="lazy" decoding="async" />
-                      <span>@a_rizee</span>
-                    </a>
-                  </article>
-                </div>
-              </div>
-            </div>
           </article>
+        </div>
+      </section>
+
+      <section class="finale-stage" data-finale-stage hidden aria-labelledby="finale-heading">
+        <div class="finale-stage__inner" data-finale-screen data-finale-ready="false" aria-hidden="true">
+          <div class="finale-ambient-stars" data-finale-ambient aria-hidden="true"></div>
+          <div class="finale-named-stars" data-finale-named-stars aria-label="Именные звёзды гостей"></div>
+
+          <div class="finale-planet-shell">
+            <img
+              class="finale-planet"
+              data-finale-planet
+              src="./assets/финал.png"
+              alt="Центральная планета финальной сцены"
+              width="1100"
+              height="1100"
+              loading="eager"
+              decoding="async"
+            />
+          </div>
+
+          <div class="finale-copy-shell">
+            <h2 class="finale-heading" id="finale-heading" data-finale-heading tabindex="-1">Новая звезда уже на нашем небе</h2>
+            <p class="finale-copy" data-finale-body></p>
+            <p class="finale-countdown" data-finale-countdown>00 д 00:00:00</p>
+          </div>
+
+          <div class="finale-support" data-finale-support>
+            <div class="finale-contact-list" data-finale-contact-list>
+              <article class="finale-contact-card finale-contact-card--left">
+                <h3 class="finale-contact-name">Ульяна</h3>
+                <a class="finale-contact-link" href="tel:+79279861700">
+                  <img class="finale-contact-icon" src="./assets/трубка.png" alt="" width="28" height="28" loading="lazy" decoding="async" />
+                  <span>8 927 986 17 00</span>
+                </a>
+                <a class="finale-contact-link" href="https://t.me/ulya_wedding_placeholder" target="_blank" rel="noopener noreferrer">
+                  <span>Telegram</span>
+                </a>
+                <a class="finale-contact-link" href="https://www.instagram.com/coffee.with.cinnamon?igsh=Nm13MDhiY3lua2N6" target="_blank" rel="noopener noreferrer">
+                  <img class="finale-contact-icon" src="./assets/иснт.png" alt="" width="28" height="28" loading="lazy" decoding="async" />
+                  <span>@coffee.with.cinnamon</span>
+                </a>
+              </article>
+
+              <article class="finale-contact-card finale-contact-card--right">
+                <h3 class="finale-contact-name">Альберт</h3>
+                <a class="finale-contact-link" href="tel:+79964030209">
+                  <img class="finale-contact-icon" src="./assets/трубка.png" alt="" width="28" height="28" loading="lazy" decoding="async" />
+                  <span>8 996 403 02 09</span>
+                </a>
+                <a class="finale-contact-link" href="https://t.me/albert_wedding_placeholder" target="_blank" rel="noopener noreferrer">
+                  <span>Telegram</span>
+                </a>
+                <a class="finale-contact-link" href="https://www.instagram.com/a_rizee?igsh=bTh0aG5od2djN2s5&utm_source=qr" target="_blank" rel="noopener noreferrer">
+                  <img class="finale-contact-icon" src="./assets/иснт.png" alt="" width="28" height="28" loading="lazy" decoding="async" />
+                  <span>@a_rizee</span>
+                </a>
+              </article>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -495,6 +617,6 @@
       </div>
     </main>
 
-    <script type="module" src="./src/main.js?v=20260320m"></script>
+    <script type="module" src="./src/main.js?v=20260321ag"></script>
   </body>
 </html>
