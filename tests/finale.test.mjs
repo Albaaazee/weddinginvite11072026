@@ -46,7 +46,7 @@ test("attending solo builds one named star and approved body copy", () => {
   assert.equal(model.heading, "Новая звезда уже на нашем небе");
   assert.equal(
     model.body,
-    "Спасибо, что будете рядом с нами в этот день. Наше небо уже светится теплее благодаря вам."
+    "Спасибо, что откликнулись и будете рядом с нами в этот день. Наше небо уже светится теплее благодаря вам."
   );
 
   const stars = createNamedStars(model);
@@ -64,7 +64,7 @@ test("attending duo builds two named stars and approved duo body copy", () => {
 
   assert.equal(
     model.body,
-    "Анна и Иван, спасибо, что будете рядом с нами в этот день. Наше небо уже светится теплее благодаря вам двоим."
+    "Анна и Иван, спасибо, что откликнулись и будете рядом с нами в этот день. Наше небо уже светится теплее благодаря вам двоим."
   );
 
   const stars = createNamedStars(model);
@@ -81,7 +81,7 @@ test("declined solo builds one named star and approved decline body copy", () =>
 
   assert.equal(
     model.body,
-    "Спасибо, что ответили нам. Даже если в этот день вы не рядом, ваше имя всё равно остаётся частью нашего неба."
+    "Спасибо, что откликнулись. Даже если в этот день вы не рядом, ваше имя всё равно остаётся частью нашего неба."
   );
 
   const stars = createNamedStars(model);
@@ -98,7 +98,7 @@ test("declined duo builds two named stars and approved decline duo body copy", (
 
   assert.equal(
     model.body,
-    "Анна и Иван, спасибо, что ответили нам. Даже если в этот день вы не рядом, ваши имена всё равно остаются частью нашего неба."
+    "Анна и Иван, спасибо, что откликнулись. Даже если в этот день вы не рядом, ваши имена всё равно остаются частью нашего неба."
   );
 
   const stars = createNamedStars(model);

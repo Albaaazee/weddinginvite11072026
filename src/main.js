@@ -276,7 +276,6 @@ function initRsvpForm(root = document) {
     Array.from(form.querySelectorAll("[data-error-for]")).map((node) => [node.dataset.errorFor, node])
   );
   let finaleRenderVersion = 0;
-  let audioController = null;
   const fieldConfigs = new Map([
     [
       "guestName",
@@ -394,11 +393,6 @@ function initRsvpForm(root = document) {
 
     finaleStage.hidden = false;
     renderFinale(finaleScreen, currentModel);
-    if (!audioController) {
-      audioController = initFinaleAudio(finaleScreen);
-    } else {
-      audioController.refresh();
-    }
     document.body.classList.add("finale-visible");
     finaleStage.scrollIntoView({
       behavior: reduceMotion ? "auto" : "smooth",
@@ -413,7 +407,6 @@ function initRsvpForm(root = document) {
 
     currentModel = buildFinaleModel(payload, { submissionCount });
     renderFinale(finaleScreen, currentModel);
-    audioController?.refresh();
   };
 
   const toggleAttendanceSections = () => {
@@ -829,6 +822,9 @@ function boot() {
   const guestStarTrail = initFloatingGuestStar({
     triggerStar: namedStar,
     floatingStar: floatingGuestStar
+  });
+  initFinaleAudio(document.body, {
+    volume: 0.42
   });
   initContinuationStory(continuationStory);
   initRsvpForm(continuationStory || document);

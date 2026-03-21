@@ -23,13 +23,10 @@ export function setAudioState(root, state) {
   if (toggle instanceof HTMLButtonElement) {
     toggle.hidden = state === "unavailable";
     toggle.disabled = state === "unavailable";
-    toggle.textContent =
-      state === "playing"
-        ? "Выключить"
-        : state === "muted"
-          ? "Включить снова"
-          : "Включить";
+    toggle.textContent = state === "playing" ? "mute" : "sound";
     toggle.setAttribute("aria-pressed", state === "playing" ? "true" : "false");
+    toggle.setAttribute("aria-label", state === "playing" ? "Выключить музыку" : "Включить музыку");
+    toggle.title = state === "playing" ? "Выключить музыку" : "Включить музыку";
   }
 
   if (status instanceof HTMLElement) {
@@ -44,7 +41,7 @@ export function setAudioState(root, state) {
     status.textContent = messages[state] || messages.idle;
   }
 
-  container.hidden = false;
+  container.hidden = state === "unavailable";
 }
 
 export async function attemptAutoplay(audioEl) {
@@ -127,6 +124,7 @@ export function initFinaleAudio(root, options = {}) {
 
   audio.loop = true;
   audio.volume = volume;
+  audio.playsInline = true;
 
   if (source) {
     audio.src = source;

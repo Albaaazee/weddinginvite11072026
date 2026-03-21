@@ -1717,11 +1717,8 @@ body.invite-opened .planet--scroll-active::after {
 
 .finale-stage {
   position: relative;
-  padding: clamp(3.4rem, 7vw, 5.6rem) var(--continuation-safe-left) clamp(3.2rem, 8vw, 5.4rem);
-  background:
-    radial-gradient(circle at 50% 18%, rgba(225, 195, 139, 0.16), rgba(225, 195, 139, 0) 28%),
-    radial-gradient(circle at 50% 42%, rgba(42, 63, 116, 0.28), rgba(42, 63, 116, 0) 42%),
-    linear-gradient(180deg, rgba(4, 10, 27, 0) 0%, rgba(4, 10, 27, 0.72) 14%, rgba(4, 10, 27, 0.96) 100%);
+  padding: clamp(3.8rem, 8vw, 6rem) var(--continuation-safe-left) clamp(3.4rem, 9vw, 5.8rem);
+  background: transparent;
   isolation: isolate;
 }
 
@@ -1731,21 +1728,13 @@ body.invite-opened .planet--scroll-active::after {
 
 .finale-stage__inner {
   position: relative;
-  width: min(100%, 64rem);
+  width: min(100%, 72rem);
   margin: 0 auto;
-  padding: clamp(2rem, 4vw, 3rem) clamp(1rem, 3vw, 2.2rem) clamp(1.2rem, 2vw, 1.8rem);
+  padding: 0 clamp(0.5rem, 2vw, 1.5rem) clamp(1.2rem, 2vw, 1.8rem);
   display: grid;
   justify-items: center;
-  gap: clamp(1rem, 2vw, 1.4rem);
-  border: 1px solid rgba(225, 195, 139, 0.14);
-  border-radius: 2rem;
-  background:
-    linear-gradient(180deg, #0C1634C7, #040A1BE6),
-    rgba(4, 10, 27, 0.74);
-  box-shadow:
-    0 2rem 4rem rgba(0, 0, 0, 0.28),
-    inset 0 0 0 1px rgba(255, 245, 224, 0.04);
-  overflow: hidden;
+  gap: clamp(0.8rem, 2vw, 1.3rem);
+  overflow: visible;
 }
 
 .finale-ambient-stars {
@@ -1761,16 +1750,16 @@ body.invite-opened .planet--scroll-active::after {
   position: relative;
   z-index: 3;
   display: grid;
-  justify-items: start;
+  justify-items: center;
   align-content: center;
   gap: 0.8rem;
   min-height: 0;
   overflow: visible;
   pointer-events: none;
-  margin: 0 auto clamp(0.6rem, 1.8vw, 1rem);
+  margin: 0 auto clamp(0.25rem, 1.4vw, 0.75rem);
   padding: 0 0.4rem;
-  width: fit-content;
-  max-width: min(100%, 38rem);
+  width: min(100%, 44rem);
+  max-width: min(100%, 44rem);
 }
 
 .finale-named-stars:empty {
@@ -1789,7 +1778,7 @@ body.invite-opened .planet--scroll-active::after {
 
 .finale-planet {
   display: block;
-  width: min(78vw, 34rem);
+  width: min(82vw, 35rem);
   max-width: 100%;
   height: auto;
   filter: drop-shadow(0 1.2rem 2.2rem rgba(0, 0, 0, 0.28));
@@ -1798,8 +1787,8 @@ body.invite-opened .planet--scroll-active::after {
 .finale-copy-shell {
   position: relative;
   z-index: 3;
-  width: min(100%, 38rem);
-  margin-top: -1.6rem;
+  width: min(100%, 42rem);
+  margin-top: -1rem;
   text-align: center;
 }
 
@@ -1867,7 +1856,7 @@ body.invite-opened .planet--scroll-active::after {
   display: grid;
   grid-template-columns: auto 1fr;
   align-items: center;
-  justify-content: start;
+  justify-content: center;
   column-gap: clamp(0.75rem, 1.6vw, 1rem);
   width: auto;
   height: auto;
@@ -1913,7 +1902,7 @@ body.invite-opened .planet--scroll-active::after {
   position: relative;
   z-index: 3;
   width: min(100%, 58rem);
-  margin-top: 0.85rem;
+  margin-top: 1rem;
 }
 
 .finale-contact-list {
@@ -1929,15 +1918,11 @@ body.invite-opened .planet--scroll-active::after {
   display: grid;
   justify-items: center;
   gap: 0.18rem;
-  padding: 1.35rem 1rem 1.1rem;
-  border: 1px solid rgba(225, 195, 139, 0.12);
-  border-radius: 1.35rem;
-  background:
-    linear-gradient(180deg, rgba(12, 22, 52, 0.56), rgba(4, 10, 27, 0.72)),
-    #040A1B;
-  box-shadow:
-    0 1rem 2rem rgba(0, 0, 0, 0.18),
-    inset 0 0 0 1px rgba(255, 245, 224, 0.03);
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
 }
 
 .finale-contact-card--right {
@@ -1993,61 +1978,55 @@ body.invite-opened .planet--scroll-active::after {
 }
 
 .site-audio-control {
-  position: relative;
-  z-index: 3;
+  position: fixed;
+  top: max(0.95rem, env(safe-area-inset-top));
+  right: max(0.95rem, env(safe-area-inset-right));
+  z-index: 40;
   display: grid;
-  justify-items: center;
-  gap: 0.55rem;
-  width: min(100%, 24rem);
-  margin: 1.2rem auto 0;
-  padding: 0.95rem 1rem 0.9rem;
-  border: 1px solid rgba(225, 195, 139, 0.1);
-  border-radius: 1.15rem;
-  background:
-    linear-gradient(180deg, rgba(10, 18, 42, 0.54), rgba(4, 10, 27, 0.7)),
-    rgba(4, 10, 27, 0.52);
-  box-shadow:
-    0 0.9rem 1.8rem rgba(0, 0, 0, 0.16),
-    inset 0 0 0 1px rgba(255, 245, 224, 0.03);
+  justify-items: end;
+  width: auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
 }
 
 .site-audio-toggle {
-  min-width: 8.8rem;
-  min-height: 2.4rem;
-  padding: 0.58rem 1rem;
-  border: 1px solid rgba(225, 195, 139, 0.16);
+  min-width: 0;
+  min-height: 2rem;
+  padding: 0.45rem 0.78rem;
+  border: 1px solid rgba(225, 195, 139, 0.2);
   border-radius: 999px;
-  background: rgba(8, 14, 34, 0.6);
+  background: rgba(8, 14, 34, 0.76);
   color: rgba(247, 243, 232, 0.96);
   font-family: var(--body-font);
-  font-size: 0.84rem;
+  font-size: 0.68rem;
   line-height: 1;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
   cursor: pointer;
   box-shadow:
-    0 0.7rem 1.4rem rgba(0, 0, 0, 0.14),
+    0 0.9rem 1.8rem rgba(0, 0, 0, 0.18),
     inset 0 1px 0 rgba(255, 247, 231, 0.05);
 }
 
 .site-audio-control.is-playing {
-  border-color: rgba(225, 195, 139, 0.16);
-  background:
-    linear-gradient(180deg, rgba(12, 22, 52, 0.6), rgba(4, 10, 27, 0.74)),
-    rgba(4, 10, 27, 0.56);
+  background: transparent;
 }
 
 .site-audio-control.is-blocked {
-  border-color: rgba(225, 195, 139, 0.18);
+  background: transparent;
 }
 
 .site-audio-control.is-playing .site-audio-toggle {
-  border-color: rgba(225, 195, 139, 0.24);
-  background: rgba(18, 28, 59, 0.76);
+  border-color: rgba(225, 195, 139, 0.36);
+  background: rgba(18, 28, 59, 0.84);
 }
 
 .site-audio-control.is-muted .site-audio-toggle,
 .site-audio-control.is-blocked .site-audio-toggle {
-  background: rgba(6, 10, 24, 0.7);
+  background: rgba(6, 10, 24, 0.78);
 }
 
 .site-audio-toggle:focus-visible {
@@ -2056,11 +2035,15 @@ body.invite-opened .planet--scroll-active::after {
 }
 
 .site-audio-status {
-  color: rgba(226, 235, 251, 0.8);
-  font-family: var(--body-font);
-  font-size: 0.94rem;
-  line-height: 1.45;
-  text-align: center;
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 @keyframes twinkleNear {
@@ -2617,14 +2600,13 @@ body.invite-opened .planet--scroll-active::after {
   }
 
   .finale-stage {
-    padding: 2.2rem var(--continuation-safe-left) 2.8rem;
+    padding: 2.8rem var(--continuation-safe-left) 3rem;
   }
 
   .finale-stage__inner {
     width: 100%;
     min-height: auto;
-    padding: 1.2rem 0.9rem 1rem;
-    border-radius: 1.5rem;
+    padding: 0 0.3rem 0.9rem;
   }
 
   .finale-planet {
@@ -2639,7 +2621,7 @@ body.invite-opened .planet--scroll-active::after {
   }
 
   .finale-copy-shell {
-    margin-top: -1rem;
+    margin-top: -0.75rem;
   }
 
   .finale-named-stars {
@@ -2709,16 +2691,14 @@ body.invite-opened .planet--scroll-active::after {
   }
 
   .site-audio-control {
-    width: 100%;
-    margin-top: 1rem;
-    padding: 0.9rem 0.85rem 0.85rem;
+    top: max(0.8rem, env(safe-area-inset-top));
+    right: max(0.8rem, env(safe-area-inset-right));
   }
 
   .site-audio-toggle {
-    min-width: 9.2rem;
-    min-height: 2.3rem;
-    padding: 0.56rem 0.92rem;
-    font-size: 0.82rem;
+    min-height: 1.9rem;
+    padding: 0.42rem 0.68rem;
+    font-size: 0.64rem;
   }
 
   .page::before {

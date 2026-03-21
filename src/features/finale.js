@@ -1,6 +1,6 @@
 const FINALE_HEADING = "Новая звезда уже на нашем небе";
 const WEDDING_DATE = new Date("2026-07-11T00:00:00+04:00");
-const FINALE_GUEST_STAR_URL = "/assets/finale-guest-star-crop.png";
+const FINALE_GUEST_STAR_URL = "./assets/finale-guest-star-crop.png";
 
 function hashSeed(seed) {
   let hash = 2166136261;
@@ -28,8 +28,8 @@ function buildFinaleCopy({ guestName, companionName, attendanceBranch, hasCompan
       heading: FINALE_HEADING,
       body:
         hasCompanion && companionName
-          ? `${guestName} и ${companionName}, спасибо, что ответили нам. Даже если в этот день вы не рядом, ваши имена всё равно остаются частью нашего неба.`
-          : "Спасибо, что ответили нам. Даже если в этот день вы не рядом, ваше имя всё равно остаётся частью нашего неба."
+          ? `${guestName} и ${companionName}, спасибо, что откликнулись. Даже если в этот день вы не рядом, ваши имена всё равно остаются частью нашего неба.`
+          : "Спасибо, что откликнулись. Даже если в этот день вы не рядом, ваше имя всё равно остаётся частью нашего неба."
     };
   }
 
@@ -37,8 +37,8 @@ function buildFinaleCopy({ guestName, companionName, attendanceBranch, hasCompan
     heading: FINALE_HEADING,
     body:
       hasCompanion && companionName
-        ? `${guestName} и ${companionName}, спасибо, что будете рядом с нами в этот день. Наше небо уже светится теплее благодаря вам двоим.`
-        : "Спасибо, что будете рядом с нами в этот день. Наше небо уже светится теплее благодаря вам."
+        ? `${guestName} и ${companionName}, спасибо, что откликнулись и будете рядом с нами в этот день. Наше небо уже светится теплее благодаря вам двоим.`
+        : "Спасибо, что откликнулись и будете рядом с нами в этот день. Наше небо уже светится теплее благодаря вам."
   };
 }
 

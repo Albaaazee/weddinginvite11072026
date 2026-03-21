@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Свадебное приглашение</title>
     <link rel="preload" as="image" href="./assets/finale-guest-star-crop.png" />
-    <link rel="stylesheet" href="styles.css?v=20260321ag" />
+    <link rel="stylesheet" href="styles.css?v=20260321ah" />
   </head>
   <body>
     <main class="page">
@@ -601,22 +601,28 @@
                 </a>
               </article>
             </div>
-
-            <div class="site-audio-control" data-audio-controls hidden data-audio-source="assets/music/finale-track.mp3">
-              <button class="site-audio-toggle" type="button" data-audio-toggle aria-label="Управление музыкой">Включить</button>
-              <audio
-                data-audio-element
-                data-audio-source="assets/music/finale-track.mp3"
-                preload="auto"
-                loop
-              ></audio>
-              <span class="site-audio-status" data-audio-status aria-live="polite"></span>
-            </div>
           </div>
         </div>
       </section>
     </main>
 
-    <script type="module" src="./src/main.js?v=20260321ag"></script>
+    <div
+      class="site-audio-control"
+      data-audio-controls
+      hidden
+      data-audio-source="./assets/Joris%20Voorn%20-%20Horizon%20%28Melatonin%20Version%29%20%5Baudiovk.com%5D.mp3"
+    >
+      <button class="site-audio-toggle" type="button" data-audio-toggle aria-label="Выключить музыку">mute</button>
+      <audio
+        data-audio-element
+        data-audio-source="./assets/Joris%20Voorn%20-%20Horizon%20%28Melatonin%20Version%29%20%5Baudiovk.com%5D.mp3"
+        preload="auto"
+        loop
+        playsinline
+      ></audio>
+      <span class="site-audio-status" data-audio-status aria-live="polite"></span>
+    </div>
+
+    <script type="module" src="./src/main.js?v=20260321ah"></script>
   </body>
 </html>
