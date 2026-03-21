@@ -2,6 +2,26 @@ const FINALE_HEADING = "Новая звезда уже на нашем небе"
 const WEDDING_DATE = new Date("2026-07-11T00:00:00+04:00");
 const FINALE_GUEST_STAR_URL = "/assets/finale-guest-star-crop.png";
 
+function hashSeed(seed) {
+  let hash = 2166136261;
+
+  for (let index = 0; index < seed.length; index += 1) {
+    hash ^= seed.charCodeAt(index);
+    hash = Math.imul(hash, 16777619);
+  }
+
+  return hash >>> 0;
+}
+
+function createSeededRandom(seed) {
+  let state = hashSeed(seed) || 1;
+
+  return () => {
+    state = (Math.imul(state, 1664525) + 1013904223) >>> 0;
+    return state / 4294967296;
+  };
+}
+
 function buildFinaleCopy({ guestName, companionName, attendanceBranch, hasCompanion }) {
   if (attendanceBranch === "declined") {
     return {
@@ -37,12 +57,7 @@ function getCountdownText(targetDate) {
   return `${days} д ${formatCountdownValue(hours)}:${formatCountdownValue(minutes)}:${formatCountdownValue(seconds)}`;
 }
 
-function getAcceptedCount(options = {}) {
-  const acceptedCount = Number(options.acceptedCount);
-  if (Number.isFinite(acceptedCount) && acceptedCount > 0) {
-    return Math.round(acceptedCount);
-  }
-
+function getSubmissionCount(options = {}) {
   const submissionCount = Number(options.submissionCount);
   if (Number.isFinite(submissionCount) && submissionCount > 0) {
     return Math.round(submissionCount);
@@ -57,7 +72,7 @@ export function buildFinaleModel(payload = {}, options = {}) {
   const attendanceBranch = payload.attendanceBranch === "declined" ? "declined" : "attending";
   const isAttending = attendanceBranch === "attending";
   const hasCompanion = companionName.length > 0;
-  const acceptedCount = Math.max(1, getAcceptedCount(options));
+  const submissionCount = Math.max(1, getSubmissionCount(options));
   const copy = buildFinaleCopy({
     guestName,
     companionName,
@@ -71,8 +86,7 @@ export function buildFinaleModel(payload = {}, options = {}) {
     attendanceBranch,
     isAttending,
     hasCompanion,
-    acceptedCount,
-    submissionCount: acceptedCount,
+    submissionCount,
     heading: copy.heading,
     body: copy.body
   };
@@ -98,9 +112,26 @@ export function createNamedStars(model) {
   return namedStars;
 }
 
+export function createAmbientStars(model) {
+  const submissionCount = Math.min(36, Math.max(10, Number(model.submissionCount || 1) + 8));
+  const seed = `${model.guestName}:${model.companionName}:${model.submissionCount}`;
+  const random = createSeededRandom(seed);
+
+  return Array.from({ length: submissionCount }, (_, index) => ({
+    size: (0.72 + random() * 1.2).toFixed(2),
+    opacity: (0.18 + random() * 0.26).toFixed(2),
+    delay: (random() * 4.6).toFixed(2),
+    duration: (5.6 + random() * 4.4).toFixed(2),
+    drift: Math.round((random() - 0.5) * 16),
+    lift: Math.round((random() - 0.5) * 22),
+    left: `${(8 + random() * 84).toFixed(2)}%`,
+    top: `${(10 + ((index + random()) / submissionCount) * 62).toFixed(2)}%`
+  }));
+}
+
 function createStarElement(star, { named = false } = {}) {
   const element = document.createElement("div");
-  element.className = named ? "finale-star finale-star--named" : "finale-star";
+  element.className = named ? "finale-star finale-star--named" : "finale-star finale-star--ambient";
   element.style.setProperty("--finale-star-size", `${star.size}`);
 
   if (!named) {
@@ -109,6 +140,8 @@ function createStarElement(star, { named = false } = {}) {
     element.style.setProperty("--finale-star-duration", `${star.duration}s`);
     element.style.setProperty("--finale-star-drift", `${star.drift}px`);
     element.style.setProperty("--finale-star-lift", `${star.lift}px`);
+    element.style.left = star.left;
+    element.style.top = star.top;
     return element;
   }
 
@@ -136,13 +169,14 @@ export function renderFinale(root, model) {
   const headingNode = root.querySelector("[data-finale-heading]");
   const bodyNode = root.querySelector("[data-finale-body]");
   const countdownNode = root.querySelector("[data-finale-countdown]");
+  const ambientNode = root.querySelector("[data-finale-ambient]");
   const starsNode = root.querySelector("[data-finale-named-stars]");
 
   root.hidden = false;
   root.setAttribute("aria-hidden", "false");
   root.dataset.finaleReady = "true";
   root.dataset.attendanceBranch = model.attendanceBranch;
-  root.dataset.acceptedCount = String(model.acceptedCount);
+  root.dataset.submissionCount = String(model.submissionCount);
 
   if (headingNode instanceof HTMLElement) {
     headingNode.textContent = model.heading;
@@ -162,6 +196,13 @@ export function renderFinale(root, model) {
     root.__finaleCountdownTimer = window.setInterval(() => {
       countdownNode.textContent = getCountdownText(WEDDING_DATE);
     }, 1000);
+  }
+
+  if (ambientNode instanceof HTMLElement) {
+    ambientNode.replaceChildren();
+    createAmbientStars(model).forEach((star) => {
+      ambientNode.appendChild(createStarElement(star));
+    });
   }
 
   if (starsNode instanceof HTMLElement) {
@@ -201,11 +242,6 @@ export async function loadSubmissionCount(endpoint) {
     }
 
     const data = await response.json();
-    const acceptedCount = Number(data?.acceptedCount);
-    if (data?.ok && Number.isFinite(acceptedCount) && acceptedCount > 0) {
-      return Math.round(acceptedCount);
-    }
-
     const submissionCount = Number(data?.submissionCount);
 
     if (!data?.ok || !Number.isFinite(submissionCount) || submissionCount < 1) {

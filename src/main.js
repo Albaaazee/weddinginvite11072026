@@ -388,11 +388,11 @@ function initRsvpForm(root = document) {
 
     finaleRenderVersion += 1;
     const renderVersion = finaleRenderVersion;
-    const baseModel = buildFinaleModel(payload);
+    let currentModel = buildFinaleModel(payload);
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     finaleStage.hidden = false;
-    renderFinale(finaleScreen, baseModel);
+    renderFinale(finaleScreen, currentModel);
     document.body.classList.add("finale-visible");
     finaleStage.scrollIntoView({
       behavior: reduceMotion ? "auto" : "smooth",
@@ -401,11 +401,12 @@ function initRsvpForm(root = document) {
     finaleHeading?.focus({ preventScroll: true });
 
     const submissionCount = await loadSubmissionCount(endpoint);
-    if (renderVersion !== finaleRenderVersion || submissionCount === baseModel.submissionCount) {
+    if (renderVersion !== finaleRenderVersion || submissionCount === currentModel.submissionCount) {
       return;
     }
 
-    renderFinale(finaleScreen, buildFinaleModel(payload, { submissionCount }));
+    currentModel = buildFinaleModel(payload, { submissionCount });
+    renderFinale(finaleScreen, currentModel);
   };
 
   const toggleAttendanceSections = () => {

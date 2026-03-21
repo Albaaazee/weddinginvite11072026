@@ -238,18 +238,41 @@ Phase 7 can pass the persistence checkpoint only when:
 - at least one real row is visible in Google Sheets
 - both `attendance = yes` and `attendance = no` produce sane row data
 
-## 9. Optional Phase 8 enhancement: aggregate finale count
+## 9. Phase 8 count-read contract for ambient finale density
 
-Phase 8 can optionally read a lightweight summary from the same `/exec` URL to scale the ambient finale stars.
+Phase 8 reads a tiny public summary from the same `/exec` URL to scale the ambient finale stars.
 
-Expected browser response:
+Use this exact Apps Script shape:
 
-```json
-{"ok":true,"submissionCount":12}
+```javascript
+function getSubmissionCount_() {
+  const sheet = SpreadsheetApp.openById(SPREADSHEET_ID).getSheetByName(SHEET_NAME);
+  if (!sheet) {
+    return 1;
+  }
+
+  return Math.max(1, sheet.getLastRow() - 1);
+}
+
+function getAcceptedCount_() {
+  const sheet = SpreadsheetApp.openById(SPREADSHEET_ID).getSheetByName(SHEET_NAME);
+  if (!sheet) {
+    return 0;
+  }
+
+  const rows = sheet.getDataRange().getValues().slice(1);
+  return rows.reduce((count, row) => count + (String(row[4] || "") === "yes" ? 1 : 0), 0);
+}
+
+function doGet(e) {
+  return ContentService.createTextOutput(JSON.stringify({ ok: true, submissionCount: getSubmissionCount_(), acceptedCount: getAcceptedCount_() })).setMimeType(ContentService.MimeType.JSON);
+}
 ```
+
+acceptedCount is supplemental only; the browser uses only submissionCount for FINAL-03 ambient density.
 
 Notes:
 
-- Keep the response tiny and public; it should expose only `submissionCount`, not guest names.
-- The frontend already falls back to a local `submissionCount = 1` if `doGet()` is unavailable or still returns only health data.
-- If you update the Apps Script code, redeploy the same web app so the `/exec` URL serves both `doPost(e)` and `doGet()`.
+- Keep the response tiny and public; it should expose only counts, not guest names.
+- The frontend already falls back to a local `submissionCount = 1` if `doGet(e)` is unavailable or returns no valid `submissionCount`.
+- If you update the Apps Script code, redeploy the same web app so the `/exec` URL serves both `doPost(e)` and `doGet(e)`.
