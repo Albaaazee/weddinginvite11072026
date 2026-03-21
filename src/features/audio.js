@@ -24,22 +24,27 @@ export function setAudioState(root, state) {
     toggle.hidden = state === "unavailable";
     toggle.disabled = state === "unavailable";
     toggle.textContent =
-      state === "playing" ? "mute" : state === "blocked" ? "play" : "sound";
+      state === "playing"
+        ? "Выключить"
+        : state === "muted"
+          ? "Включить снова"
+          : "Включить";
+    toggle.setAttribute("aria-pressed", state === "playing" ? "true" : "false");
   }
 
   if (status instanceof HTMLElement) {
     const messages = {
-      idle: "Музыка готова и ждёт вашего сигнала.",
-      blocked: "Браузер не разрешил автозапуск. Можно включить музыку одним тапом.",
-      playing: "Музыка вечера уже звучит.",
-      muted: "Музыка выключена, но её можно вернуть в любой момент.",
-      unavailable: "Музыкальный файл пока не подключён. Финальная сцена работает и без него."
+      idle: "Музыка готова.",
+      blocked: "Автозапуск заблокирован. Включите музыку одним тапом.",
+      playing: "Музыка уже звучит.",
+      muted: "Музыка выключена.",
+      unavailable: "Музыкальный файл пока не подключён."
     };
 
     status.textContent = messages[state] || messages.idle;
   }
 
-  container.hidden = state === "unavailable";
+  container.hidden = false;
 }
 
 export async function attemptAutoplay(audioEl) {
@@ -112,7 +117,7 @@ export function initFinaleAudio(root, options = {}) {
 
   const handleLoaded = () => {
     if (currentState === "idle") {
-      setAudioState(root, "idle");
+      updateState("idle");
     }
   };
 
@@ -136,7 +141,9 @@ export function initFinaleAudio(root, options = {}) {
 
   if (!source) {
     return {
-      refresh() {},
+      refresh() {
+        updateState("unavailable");
+      },
       destroy() {
         toggle?.removeEventListener("click", toggleAudio);
         audio.removeEventListener("loadeddata", handleLoaded);
@@ -154,8 +161,12 @@ export function initFinaleAudio(root, options = {}) {
     refresh() {
       if (!audio.paused) {
         updateState("playing");
+      } else if (currentState === "blocked") {
+        updateState("blocked");
       } else if (currentState === "muted") {
         updateState("muted");
+      } else if (currentState === "unavailable") {
+        updateState("unavailable");
       } else if (currentState !== "blocked" && currentState !== "unavailable") {
         updateState("idle");
       }
