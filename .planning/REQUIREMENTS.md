@@ -54,10 +54,10 @@
 
 ### Finale & Contact
 
-- [ ] **FINAL-01**: After successful form submission, the site opens a dedicated final page instead of stopping at inline status text
-- [ ] **FINAL-02**: The final page shows the current guest and optional companion as the brightest named stars
+- [x] **FINAL-01**: After successful form submission, the site opens a dedicated final page instead of stopping at inline status text
+- [x] **FINAL-02**: The final page shows the current guest and optional companion as the brightest named stars
 - [ ] **FINAL-03**: The final page shows additional ambient stars based on the number of submitted questionnaires without requiring full real-time multi-name sync in v1.1
-- [ ] **FINAL-04**: The final page includes actionable contact links for phones plus Telegram and Instagram
+- [x] **FINAL-04**: The final page includes actionable contact links for phones plus Telegram and Instagram
 
 ### Audio
 
@@ -119,10 +119,10 @@
 | RSVP-05 | Phase 7 | Planned |
 | DATA-01 | Phase 7 | Planned |
 | DATA-02 | Phase 7 | Planned |
-| FINAL-01 | Phase 8 | Planned |
-| FINAL-02 | Phase 8 | Planned |
+| FINAL-01 | Phase 8 | Complete |
+| FINAL-02 | Phase 8 | Complete |
 | FINAL-03 | Phase 8 | Planned |
-| FINAL-04 | Phase 8 | Planned |
+| FINAL-04 | Phase 8 | Complete |
 | AUDIO-01 | Phase 8 | Planned |
 | AUDIO-02 | Phase 8 | Planned |
 
@@ -134,4 +134,4 @@
 
 ---
 *Requirements defined: 2026-03-18*
-*Last updated: 2026-03-19 after Phase 6 completion*
+*Last updated: 2026-03-21 after Phase 8 Plan 01 completion*

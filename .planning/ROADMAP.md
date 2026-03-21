@@ -89,7 +89,7 @@ Plans:
 **Plans**: 2 plans
 
 Plans:
-- [ ] 08-01: Separate RSVP completion into a dedicated finale scene with named stars, concise branch copy, countdown, and full contact actions
+- [x] 08-01: Separate RSVP completion into a dedicated finale scene with named stars, concise branch copy, countdown, and full contact actions
 - [ ] 08-02: Add count-based ambient stars, finale-timed audio controls, and blocking multi-device QA
 
 ## Progress
@@ -102,4 +102,4 @@ Current milestone phases execute in numeric order: 5 -> 6 -> 7 -> 8
 | 5. Scroll Reliability & Page Flow | 2/2 | Complete | 05-01, 05-02 |
 | 6. Premium Visual System | 2/2 | Complete | 06-01, 06-02 |
 | 7. RSVP Data Backbone | 2/2 | Complete | 07-01, 07-02 |
-| 8. Final Star Scene & Audio | 0/2 | In Progress | — |
+| 8. Final Star Scene & Audio | 1/2 | In Progress | 08-01 |

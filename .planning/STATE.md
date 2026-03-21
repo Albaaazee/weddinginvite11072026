@@ -5,10 +5,10 @@ milestone_name: Premium Invite Upgrade
 current_phase: 8
 current_phase_name: final star scene & audio
 current_plan: 2
-status: waiting_for_user
-stopped_at: Phase 8 Plan 02 is waiting for the blocking phone checkpoint on finale, contacts, and audio fallback
-last_updated: "2026-03-19T22:32:01Z"
-last_activity: 2026-03-20 - Plan 08-01 executed and Plan 08-02 prepared for live phone QA
+status: ready_to_execute
+stopped_at: Completed 08-01-PLAN.md
+last_updated: "2026-03-21T15:50:53.397Z"
+last_activity: 2026-03-21 - Plan 08-01 re-executed against the approved finale scope; Plan 08-02 remains next
 progress:
   total_phases: 4
   completed_phases: 3
@@ -33,8 +33,8 @@ See: .planning/PROJECT.md (updated 2026-03-19)
 **Total Phases:** 4
 **Current Plan:** 2
 **Total Plans in Phase:** 2
-**Status:** Waiting for user
-**Last Activity:** 2026-03-20 - Plan 08-01 executed and Plan 08-02 prepared for live phone QA
+**Status:** Ready to execute
+**Last Activity:** 2026-03-21 - Plan 08-01 re-executed against the approved finale scope; Plan 08-02 remains next
 
 Progress: [#########.] 88%
 
@@ -57,6 +57,7 @@ Progress: [#########.] 88%
 **Recent Trend:**
 - Last 5 plans: 05-02 (61min), 06-01 (24min), 06-02 (19min), 07-01 (9min), 07-02 (22min)
 - Trend: Stable
+- Latest run: Phase 08 Plan 01 re-execution (8min, 3 tasks, 5 files)
 
 ## Accumulated Context
 
@@ -85,6 +86,9 @@ Recent decisions affecting current work:
 - [Phase 05]: Collapse hidden background layers and disable overflow anchoring before reintroducing premium body visuals.
 - [Phase 05]: After invite open, the hero may leave active document flow so manual page scroll remains authoritative.
 - [Phase 06]: Use one approved painterly background across the current landing, including the hero, while preserving readability and scroll safety through a single fixed background layer.
+- [Phase 08]: Make the finale a sibling section after the invite content so submit success ends on a real destination, not inline status text.
+- [Phase 08]: Keep finale personalization driven from the normalized RSVP payload and update count data as a non-blocking enhancement after first render.
+- [Phase 08]: Use exact approved branch copy and a countdown-only secondary line so the emotional payoff stays concise.
 
 ### Pending Todos
 
@@ -102,6 +106,6 @@ Recent decisions affecting current work:
 
 ## Session Continuity
 
-Last session: 2026-03-20T00:15:00Z
-Stopped at: Phase 8 Plan 02 is waiting for the blocking phone checkpoint on finale, contacts, and audio fallback
+Last session: 2026-03-21T15:50:53.395Z
+Stopped at: Completed 08-01-PLAN.md
 Resume file: .planning/phases/08-final-star-scene-audio/08-02-PLAN.md
