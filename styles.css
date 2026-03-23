@@ -1,6 +1,6 @@
 @font-face {
   font-family: "Handvetica Neue";
-  src: url("./assets/fonts/dehinted-HandveticaNeue-Regular.ttf") format("truetype");
+  src: url("./assets/dehinted-HandveticaNeue-Regular.ttf") format("truetype");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -34,12 +34,12 @@
   --planet-appear-delay: 2s;
   --planet-large-size: clamp(11rem, 42vw, 22rem);
   --planet-small-size: clamp(2.4rem, 4.15vw, 3.25rem);
-  --planet-one-image: url("./assets/башкирия.png");
-  --planet-two-image: url("./assets/ульяновск.png");
-  --planet-center-image: url("./assets/маленькая%20планета.png");
+  --planet-one-image: url("./assets/%D0%B1%D0%B0%D1%88%D0%BA%D0%B8%D1%80%D0%B8%D1%8F.png");
+  --planet-two-image: url("./assets/%D1%83%D0%BB%D1%8C%D1%8F%D0%BD%D0%BE%D0%B2%D1%81%D0%BA.png");
+  --planet-center-image: url("./assets/%D0%BC%D0%B0%D0%BB%D0%B5%D0%BD%D1%8C%D0%BA%D0%B0%D1%8F%20%D0%BF%D0%BB%D0%B0%D0%BD%D0%B5%D1%82%D0%B0.png");
   --planet-memory-one-image: url("./assets/memory-right.png");
   --planet-memory-two-image: url("./assets/memory-left.png");
-  --planet-memory-center-image: url("./assets/сердце.png");
+  --planet-memory-center-image: url("./assets/%D1%81%D0%B5%D1%80%D0%B4%D1%86%D0%B5.png");
   --planet-one-surface:
     radial-gradient(circle at 32% 30%, rgba(255, 244, 220, 0.92), rgba(255, 208, 147, 0.75) 24%, rgba(179, 112, 255, 0.48) 52%, rgba(74, 38, 125, 0.98) 100%);
   --planet-two-surface:
@@ -67,8 +67,18 @@ body {
   position: relative;
   isolation: isolate;
   background-color: var(--page-bg);
+  background-image: var(--site-background);
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-size: cover;
   overflow-x: hidden;
   overflow-anchor: none;
+}
+
+html[lang="tt"] {
+  --story-font: "Noto Sans", "Segoe UI", "Arial Unicode MS", system-ui, sans-serif;
+  --display-font: "Noto Sans", "Segoe UI", "Arial Unicode MS", system-ui, sans-serif;
+  --body-font: "Noto Sans", "Segoe UI", "Arial Unicode MS", system-ui, sans-serif;
 }
 
 body::before {
@@ -329,9 +339,9 @@ body::before {
 .constellation-wrap {
   position: absolute;
   left: 50%;
-  top: clamp(0.65rem, 3.2vh, 2.4rem);
+  top: clamp(1rem, 4vh, 2.9rem);
   width: min(100vw, 78rem);
-  height: clamp(15.6rem, 30vh, 21rem);
+  height: clamp(16.8rem, 32vh, 22.8rem);
   z-index: 2600;
   pointer-events: none;
   opacity: var(--hero-constellation-opacity);
@@ -339,6 +349,29 @@ body::before {
   transition:
     opacity 1.2s ease,
     transform 1.2s cubic-bezier(0.22, 0.61, 0.24, 1);
+}
+
+.hero-date {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  z-index: 1;
+  transform: translateX(-50%);
+  padding: 0.34rem 0.9rem;
+  border: 1px solid rgba(231, 213, 170, 0.24);
+  border-radius: 999px;
+  color: rgba(245, 236, 214, 0.92);
+  background: linear-gradient(180deg, rgba(14, 22, 49, 0.56), rgba(8, 13, 31, 0.26));
+  box-shadow:
+    0 0.8rem 1.6rem rgba(0, 0, 0, 0.16),
+    inset 0 1px 0 rgba(255, 247, 231, 0.08);
+  font-family: var(--body-font);
+  font-size: clamp(0.72rem, 1vw, 0.86rem);
+  line-height: 1;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  text-shadow: 0 0 0.7rem rgba(255, 241, 214, 0.08);
 }
 
 .hero-stage[data-stage="guest"] .constellation-wrap,
@@ -440,11 +473,11 @@ body::before {
 .intro-text {
   position: absolute;
   left: 50%;
-  top: calc(50% + clamp(5.1rem, 10.8vw, 7.1rem));
+  top: calc(50% + clamp(4.45rem, 9.6vw, 6.25rem));
   z-index: 3005;
   display: grid;
-  gap: clamp(0.12rem, 0.45vh, 0.28rem);
-  width: min(82vw, 34rem);
+  gap: clamp(0.2rem, 0.55vh, 0.42rem);
+  width: min(82vw, 31rem);
   transform: translate(-50%, 0) translateY(var(--hero-text-shift-y));
   opacity: 0;
   filter: blur(10px);
@@ -460,14 +493,14 @@ body::before {
 .guest-name::before {
   content: "";
   position: absolute;
-  inset: -1rem -1.2rem;
+  inset: -1.2rem -1.5rem;
   z-index: -1;
-  border-radius: 1.6rem;
+  border-radius: 1.9rem;
   opacity: var(--hero-text-support-opacity);
   background:
-    linear-gradient(180deg, rgba(5, 10, 28, 0.48), rgba(5, 10, 28, 0.18) 58%, rgba(5, 10, 28, 0)),
-    radial-gradient(circle at 50% 42%, rgba(136, 164, 235, 0.22), rgba(136, 164, 235, 0.06) 34%, rgba(136, 164, 235, 0) 72%);
-  filter: blur(16px);
+    linear-gradient(180deg, rgba(6, 11, 30, 0.54), rgba(6, 11, 30, 0.2) 58%, rgba(6, 11, 30, 0)),
+    radial-gradient(circle at 50% 40%, rgba(136, 164, 235, 0.18), rgba(136, 164, 235, 0.05) 34%, rgba(136, 164, 235, 0) 72%);
+  filter: blur(18px);
   transition: opacity 1s ease;
 }
 
@@ -487,8 +520,8 @@ body::before {
 .hero-stage[data-stage="focus"] .intro-text,
 .hero-stage[data-stage="settled"] .intro-text {
   left: 50%;
-  top: calc(50% + clamp(5.35rem, 11vw, 7.4rem));
-  width: min(92vw, 28rem);
+  top: calc(50% + clamp(4.75rem, 10.4vw, 6.7rem));
+  width: min(92vw, 27rem);
 }
 
 .hero-stage[data-stage="focus"] .guest-name,
@@ -500,31 +533,35 @@ body::before {
   margin: 0;
   color: rgba(248, 243, 235, 0.97);
   font-family: var(--display-font);
-  font-size: clamp(1.44rem, 2.35vw, 2.06rem);
-  line-height: 1.06;
+  font-size: clamp(1.28rem, 2vw, 1.74rem);
+  line-height: 1.02;
   font-weight: 600;
   font-style: normal;
-  max-width: 13ch;
+  max-width: 16ch;
   margin-inline: auto;
-  letter-spacing: 0.012em;
+  letter-spacing: 0.02em;
   text-wrap: balance;
-  text-shadow: 0 0 0.7rem rgba(255, 246, 225, 0.05);
+  text-shadow:
+    0 0 0.7rem rgba(255, 246, 225, 0.05),
+    0 0.2rem 1rem rgba(3, 7, 20, 0.36);
 }
 
 .intro-text__line--second {
   position: relative;
   margin-top: 0;
-  max-width: 15ch;
+  max-width: 14ch;
   color: rgba(248, 243, 235, 0.97);
   font-family: var(--display-font);
-  font-size: clamp(1.52rem, 2.55vw, 2.22rem);
-  line-height: 1.08;
+  font-size: clamp(1.7rem, 2.95vw, 2.42rem);
+  line-height: 1.02;
   font-weight: 600;
-  letter-spacing: 0.012em;
+  letter-spacing: 0.018em;
   text-align: center;
   margin-inline: auto;
-  padding-top: clamp(0.4rem, 1vh, 0.62rem);
-  text-shadow: 0 0 0.7rem rgba(255, 246, 225, 0.05);
+  padding-top: clamp(0.24rem, 0.7vh, 0.44rem);
+  text-shadow:
+    0 0 0.7rem rgba(255, 246, 225, 0.05),
+    0 0.2rem 1rem rgba(3, 7, 20, 0.36);
   opacity: 0;
   filter: blur(8px);
   transition:
@@ -617,7 +654,7 @@ body::before {
   position: absolute;
   left: 50%;
   top: auto;
-  bottom: max(4.55rem, calc(env(safe-area-inset-bottom) + clamp(3.9rem, 7.2vh, 5.6rem)));
+  bottom: max(4rem, calc(env(safe-area-inset-bottom) + clamp(3.5rem, 6.8vh, 5.1rem)));
   z-index: 1688;
   width: min(94vw, 27rem);
   padding: 0;
@@ -714,7 +751,7 @@ body.invite-opened .planet--scroll-active::after {
   width: 100%;
   color: rgba(248, 243, 235, 0.96);
   font-family: var(--display-font);
-  font-size: clamp(0.94rem, 1.2vw, 1.04rem);
+  font-size: clamp(0.88rem, 1.06vw, 0.98rem);
   line-height: 1;
   font-weight: 600;
   letter-spacing: 0.09em;
@@ -1728,6 +1765,7 @@ body.invite-opened .planet--scroll-active::after {
 
 .finale-stage__inner {
   position: relative;
+  box-sizing: border-box;
   width: min(100%, 72rem);
   margin: 0 auto;
   padding: 0 clamp(0.5rem, 2vw, 1.5rem) clamp(1.2rem, 2vw, 1.8rem);
@@ -1758,8 +1796,8 @@ body.invite-opened .planet--scroll-active::after {
   pointer-events: none;
   margin: 0 auto clamp(0.25rem, 1.4vw, 0.75rem);
   padding: 0 0.4rem;
-  width: min(100%, 44rem);
-  max-width: min(100%, 44rem);
+  width: min(100%, 33rem);
+  max-width: min(100%, 33rem);
 }
 
 .finale-named-stars:empty {
@@ -1788,6 +1826,7 @@ body.invite-opened .planet--scroll-active::after {
   position: relative;
   z-index: 3;
   width: min(100%, 42rem);
+  margin-inline: auto;
   margin-top: -1rem;
   text-align: center;
 }
@@ -1854,11 +1893,13 @@ body.invite-opened .planet--scroll-active::after {
 
 .finale-star--named {
   display: grid;
-  grid-template-columns: auto 1fr;
+  grid-template-columns: auto minmax(0, 12ch);
   align-items: center;
   justify-content: center;
-  column-gap: clamp(0.75rem, 1.6vw, 1rem);
+  justify-self: center;
+  column-gap: clamp(0.68rem, 1.24vw, 0.98rem);
   width: auto;
+  max-width: 100%;
   height: auto;
   margin-inline: 0;
   background: transparent;
@@ -1871,8 +1912,8 @@ body.invite-opened .planet--scroll-active::after {
 
 .finale-star__icon {
   display: block;
-  width: clamp(2.9rem, 4.8vw, 3.8rem);
-  height: clamp(2.9rem, 4.8vw, 3.8rem);
+  width: clamp(1.8rem, 3vw, 2.45rem);
+  height: clamp(1.8rem, 3vw, 2.45rem);
   flex-shrink: 0;
   object-fit: contain;
   filter:
@@ -1883,16 +1924,22 @@ body.invite-opened .planet--scroll-active::after {
 .finale-star__label {
   position: static;
   transform: none;
-  white-space: nowrap;
+  white-space: normal;
+  overflow-wrap: normal;
+  word-break: normal;
+  text-wrap: pretty;
   color: rgba(252, 247, 236, 0.98);
   font-family: var(--display-font);
-  display: flex;
-  align-items: center;
-  min-height: clamp(2.9rem, 4.8vw, 3.8rem);
-  font-size: clamp(2.7rem, 4.8vw, 3.75rem);
-  line-height: 0.98;
+  display: block;
+  min-height: clamp(1.8rem, 3vw, 2.45rem);
+  max-width: 12ch;
+  font-size: clamp(1.15rem, 2.35vw, 2rem);
+  line-height: 1.08;
   letter-spacing: 0.02em;
   font-weight: 600;
+  text-align: center;
+  justify-self: center;
+  hyphens: none;
   text-shadow:
     0 0 1rem rgba(225, 195, 139, 0.28),
     0 0.35rem 1.2rem rgba(2, 4, 15, 0.75);
@@ -1902,6 +1949,7 @@ body.invite-opened .planet--scroll-active::after {
   position: relative;
   z-index: 3;
   width: min(100%, 58rem);
+  margin-inline: auto;
   margin-top: 1rem;
 }
 
@@ -1941,16 +1989,16 @@ body.invite-opened .planet--scroll-active::after {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.95rem;
+  gap: 1.05rem;
   width: 100%;
   margin-top: 0.78rem;
   color: rgba(232, 239, 252, 0.96);
   font-family: var(--body-font);
-  font-size: clamp(1.34rem, 2.35vw, 1.72rem);
-  line-height: 1.35;
+  font-size: clamp(1.5rem, 2.75vw, 1.95rem);
+  line-height: 1.28;
   font-weight: 600;
   text-decoration: none;
-  white-space: nowrap;
+  white-space: normal;
   transition:
     opacity 180ms ease,
     transform 180ms ease,
@@ -1970,11 +2018,69 @@ body.invite-opened .planet--scroll-active::after {
 }
 
 .finale-contact-icon {
-  width: 2.3rem;
-  height: 2.3rem;
+  width: 2.7rem;
+  height: 2.7rem;
   object-fit: contain;
   flex-shrink: 0;
   filter: none;
+}
+
+.site-locale-control {
+  position: fixed;
+  top: max(0.95rem, env(safe-area-inset-top));
+  left: max(0.95rem, env(safe-area-inset-left));
+  z-index: 41;
+  display: grid;
+  width: auto;
+  margin: 0;
+  padding: 0;
+}
+
+.site-locale-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  padding: 0.22rem;
+  border: 1px solid rgba(225, 195, 139, 0.24);
+  border-radius: 999px;
+  background: rgba(8, 14, 34, 0.74);
+  cursor: pointer;
+  box-shadow:
+    0 0.9rem 1.8rem rgba(0, 0, 0, 0.18),
+    inset 0 1px 0 rgba(255, 247, 231, 0.05);
+  transition:
+    transform 180ms ease,
+    border-color 180ms ease,
+    background 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.site-locale-toggle:hover {
+  transform: translateY(-1px);
+  border-color: rgba(225, 195, 139, 0.42);
+}
+
+.site-locale-toggle.is-active {
+  border-color: rgba(225, 195, 139, 0.48);
+  background: rgba(18, 28, 59, 0.84);
+  box-shadow:
+    0 0.9rem 1.8rem rgba(0, 0, 0, 0.2),
+    0 0 1.2rem rgba(225, 195, 139, 0.14);
+}
+
+.site-locale-toggle:focus-visible {
+  outline: 2px solid rgba(234, 240, 255, 0.94);
+  outline-offset: 2px;
+}
+
+.site-locale-toggle__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 999px;
 }
 
 .site-audio-control {
@@ -2270,37 +2376,43 @@ body.invite-opened .planet--scroll-active::after {
 
   .intro-text {
     left: 50%;
-    top: calc(50% + clamp(4.8rem, 15vw, 6.4rem));
-    gap: 0.42rem;
-    width: min(92vw, 17.2rem);
+    top: calc(50% + clamp(4.45rem, 14vw, 6rem));
+    gap: 0.32rem;
+    width: min(92vw, 18.4rem);
   }
 
   .hero-stage[data-stage="focus"] .intro-text,
   .hero-stage[data-stage="settled"] .intro-text {
     left: 50%;
-    top: calc(50% + clamp(5rem, 15.4vw, 6.8rem));
-    width: min(92vw, 17.2rem);
+    top: calc(50% + clamp(4.65rem, 14.8vw, 6.35rem));
+    width: min(92vw, 18rem);
   }
 
   .intro-text__line {
-    font-size: clamp(1.22rem, 5vw, 1.64rem);
-    line-height: 1.12;
+    font-size: clamp(1.08rem, 4.2vw, 1.38rem);
+    line-height: 1.04;
     margin-inline: auto;
     max-width: 100%;
   }
 
   .intro-text__line--second {
     margin-top: 0;
-    font-size: clamp(1.34rem, 5.5vw, 1.84rem);
-    line-height: 1.14;
-    padding-top: 0.26rem;
+    font-size: clamp(1.34rem, 5.4vw, 1.86rem);
+    line-height: 1.04;
+    padding-top: 0.16rem;
   }
 
   .constellation-wrap {
     left: 50%;
-    top: clamp(0.8rem, 3.4vh, 2rem);
+    top: clamp(1.05rem, 4.2vh, 2.3rem);
     width: min(108vw, 38rem);
-    height: clamp(15.4rem, 29vh, 18.6rem);
+    height: clamp(16.2rem, 30vh, 19.2rem);
+  }
+
+  .hero-date {
+    padding: 0.28rem 0.74rem;
+    font-size: clamp(0.62rem, 2.5vw, 0.72rem);
+    letter-spacing: 0.18em;
   }
 
   .guest-name {
@@ -2626,24 +2738,29 @@ body.invite-opened .planet--scroll-active::after {
 
   .finale-named-stars {
     gap: 0.88rem;
-    width: fit-content;
+    width: 100%;
     max-width: 100%;
     margin-bottom: 0.75rem;
     padding: 0 0.1rem;
   }
 
   .finale-star--named {
-    column-gap: 0.72rem;
+    grid-template-columns: auto minmax(0, 10ch);
+    column-gap: 0.5rem;
+    width: auto;
+    max-width: 100%;
   }
 
   .finale-star__icon {
-    width: 3rem;
-    height: 3rem;
+    width: 1.95rem;
+    height: 1.95rem;
   }
 
   .finale-star__label {
-    min-height: 3rem;
-    font-size: clamp(2.2rem, 10vw, 2.9rem);
+    min-height: 1.95rem;
+    max-width: 10ch;
+    font-size: clamp(1.02rem, 5.3vw, 1.6rem);
+    line-height: 1.08;
     letter-spacing: 0.02em;
   }
 
@@ -2677,7 +2794,7 @@ body.invite-opened .planet--scroll-active::after {
 
   .finale-contact-link {
     width: 100%;
-    font-size: 1.02rem;
+    font-size: 1.2rem;
     white-space: normal;
   }
 
@@ -2686,13 +2803,24 @@ body.invite-opened .planet--scroll-active::after {
   }
 
   .finale-contact-icon {
-    width: 2.1rem;
-    height: 2.1rem;
+    width: 2.45rem;
+    height: 2.45rem;
   }
 
   .site-audio-control {
     top: max(0.8rem, env(safe-area-inset-top));
     right: max(0.8rem, env(safe-area-inset-right));
+  }
+
+  .site-locale-control {
+    top: max(0.8rem, env(safe-area-inset-top));
+    left: max(0.8rem, env(safe-area-inset-left));
+  }
+
+  .site-locale-toggle {
+    width: 2.85rem;
+    height: 2.85rem;
+    padding: 0.18rem;
   }
 
   .site-audio-toggle {

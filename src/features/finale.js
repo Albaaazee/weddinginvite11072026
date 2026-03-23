@@ -1,6 +1,20 @@
 const FINALE_HEADING = "Новая звезда уже на нашем небе";
+const FINALE_HEADING_PLURAL = "Новые звезды на нашем небе";
 const WEDDING_DATE = new Date("2026-07-11T00:00:00+04:00");
 const FINALE_GUEST_STAR_URL = "./assets/finale-guest-star-crop.png";
+const KNOWN_GIVEN_NAMES = new Set([
+  "александр", "александра", "алексей", "алена", "алёна", "алина", "альберт", "анагуль", "анастасия", "анатолий",
+  "андрей", "анжела", "анна", "антон", "арина", "артем", "артём", "богдан", "вадим", "валентина", "валерий",
+  "василий", "вера", "вероника", "виктор", "виктория", "виталий", "владимир", "владислав", "галия", "георгий",
+  "глеб", "даниил", "даниэль", "дарья", "денис", "диана", "дмитрий", "евгений", "евгения", "екатерина",
+  "елена", "елизавета", "жанна", "злата", "иван", "игорь", "ильдар", "илья", "инна", "карина", "кирилл",
+  "ксения", "лариса", "лев", "лиана", "любовь", "людмила", "максим", "маргарита", "марина", "мария",
+  "марк", "матвей", "милана", "мирослава", "надежда", "надежда", "наталья", "никита", "николай", "оксана",
+  "олеся", "ольга", "полина", "раиль", "ранис", "регина", "роман", "руслан", "сабина", "светлана",
+  "святослав", "семен", "семён", "сергей", "снежана", "софия", "степан", "таисия", "тамара", "тимур",
+  "ульяна", "фатима", "федор", "фёдор", "христина", "элина", "эльвира", "эмиль", "юлия", "юрий", "яна",
+  "ярослав"
+]);
 
 function hashSeed(seed) {
   let hash = 2166136261;
@@ -22,23 +36,131 @@ function createSeededRandom(seed) {
   };
 }
 
+function translate(key, fallback, params = {}) {
+  const translator = globalThis.__inviteI18n?.t;
+
+  if (typeof translator === "function") {
+    return translator(key, params);
+  }
+
+  return String(fallback).replace(/\{(\w+)\}/g, (_, token) => {
+    return params[token] == null ? "" : String(params[token]);
+  });
+}
+
+function getFinaleHeading(hasCompanion) {
+  return hasCompanion
+    ? translate("finale.heading.plural", FINALE_HEADING_PLURAL)
+    : translate("finale.heading.singular", FINALE_HEADING);
+}
+
+function normalizeNameToken(token) {
+  return String(token || "")
+    .trim()
+    .replace(/^[^\p{L}]+|[^\p{L}-]+$/gu, "");
+}
+
+function isLikelyPatronymic(token) {
+  return /(ич|ович|евич|оглы|улы|овна|евна|ична|инична|кызы)$/iu.test(token);
+}
+
+function isLikelySurname(token) {
+  return /(ов|ова|ев|ева|ёв|ёва|ин|ина|ын|ына|ский|ская|ской|цкий|цкая|енко|ко|ук|юк|чук|юк|ян|дзе|швили)$/iu.test(token);
+}
+
+function scoreNameToken(token) {
+  const normalized = normalizeNameToken(token).toLowerCase();
+
+  if (!normalized) {
+    return Number.NEGATIVE_INFINITY;
+  }
+
+  let score = 0;
+
+  if (KNOWN_GIVEN_NAMES.has(normalized)) {
+    score += 5;
+  }
+
+  if (isLikelyPatronymic(normalized)) {
+    score -= 6;
+  }
+
+  if (isLikelySurname(normalized)) {
+    score -= 3;
+  }
+
+  if (normalized.includes("-")) {
+    score += 0.5;
+  }
+
+  if (normalized.length <= 2) {
+    score -= 1;
+  }
+
+  return score;
+}
+
+function getDisplayName(fullName, fallback = "") {
+  const tokens = String(fullName || "")
+    .split(/\s+/)
+    .map((token) => normalizeNameToken(token))
+    .filter(Boolean);
+
+  if (!tokens.length) {
+    return fallback;
+  }
+
+  if (tokens.length === 1) {
+    return tokens[0];
+  }
+
+  let bestToken = tokens[0];
+  let bestScore = scoreNameToken(tokens[0]);
+
+  for (let index = 1; index < tokens.length; index += 1) {
+    const token = tokens[index];
+    const tokenScore = scoreNameToken(token);
+
+    if (tokenScore > bestScore) {
+      bestToken = token;
+      bestScore = tokenScore;
+    }
+  }
+
+  return bestToken || fallback;
+}
+
 function buildFinaleCopy({ guestName, companionName, attendanceBranch, hasCompanion }) {
   if (attendanceBranch === "declined") {
     return {
-      heading: FINALE_HEADING,
+      heading: getFinaleHeading(hasCompanion),
       body:
         hasCompanion && companionName
-          ? `${guestName} и ${companionName}, спасибо, что откликнулись. Даже если в этот день вы не рядом, ваши имена всё равно остаются частью нашего неба.`
-          : "Спасибо, что откликнулись. Даже если в этот день вы не рядом, ваше имя всё равно остаётся частью нашего неба."
+          ? translate(
+              "finale.body.declined.duo",
+              "{guestName} и {companionName}, спасибо, что откликнулись. Даже если в этот день вы не рядом, ваши имена всё равно остаются частью нашего неба.",
+              { guestName, companionName }
+            )
+          : translate(
+              "finale.body.declined.solo",
+              "Спасибо, что откликнулись. Даже если в этот день вы не рядом, ваше имя всё равно остаётся частью нашего неба."
+            )
     };
   }
 
   return {
-    heading: FINALE_HEADING,
+    heading: getFinaleHeading(hasCompanion),
     body:
       hasCompanion && companionName
-        ? `${guestName} и ${companionName}, спасибо, что откликнулись и будете рядом с нами в этот день. Наше небо уже светится теплее благодаря вам двоим.`
-        : "Спасибо, что откликнулись и будете рядом с нами в этот день. Наше небо уже светится теплее благодаря вам."
+        ? translate(
+            "finale.body.attending.duo",
+            "{guestName} и {companionName}, спасибо, что откликнулись и будете рядом с нами в этот день. Наше небо уже светится теплее благодаря вам двоим.",
+            { guestName, companionName }
+          )
+        : translate(
+            "finale.body.attending.solo",
+            "Спасибо, что откликнулись и будете рядом с нами в этот день. Наше небо уже светится теплее благодаря вам."
+          )
   };
 }
 
@@ -54,7 +176,7 @@ function getCountdownText(targetDate) {
   const minutes = Math.floor((totalSeconds % 3600) / 60);
   const seconds = totalSeconds % 60;
 
-  return `${days} д ${formatCountdownValue(hours)}:${formatCountdownValue(minutes)}:${formatCountdownValue(seconds)}`;
+  return `${days} ${translate("countdown.daysUnit", "д")} ${formatCountdownValue(hours)}:${formatCountdownValue(minutes)}:${formatCountdownValue(seconds)}`;
 }
 
 function getSubmissionCount(options = {}) {
@@ -67,11 +189,14 @@ function getSubmissionCount(options = {}) {
 }
 
 export function buildFinaleModel(payload = {}, options = {}) {
-  const guestName = String(payload.guestName || "Дорогой гость").trim() || "Дорогой гость";
-  const companionName = String(payload.companionName || "").trim();
+  const guestFallback = translate("finale.defaultGuest", "Дорогой гость");
+  const guestFullName = String(payload.guestName || guestFallback).trim() || guestFallback;
+  const companionFullName = String(payload.companionName || "").trim();
+  const guestName = getDisplayName(guestFullName, guestFallback);
+  const companionName = getDisplayName(companionFullName, "");
   const attendanceBranch = payload.attendanceBranch === "declined" ? "declined" : "attending";
   const isAttending = attendanceBranch === "attending";
-  const hasCompanion = companionName.length > 0;
+  const hasCompanion = companionFullName.length > 0;
   const submissionCount = Math.max(1, getSubmissionCount(options));
   const copy = buildFinaleCopy({
     guestName,
@@ -81,6 +206,8 @@ export function buildFinaleModel(payload = {}, options = {}) {
   });
 
   return {
+    guestFullName,
+    companionFullName,
     guestName,
     companionName,
     attendanceBranch,
@@ -114,7 +241,7 @@ export function createNamedStars(model) {
 
 export function createAmbientStars(model) {
   const submissionCount = Math.min(36, Math.max(10, Number(model.submissionCount || 1) + 8));
-  const seed = `${model.guestName}:${model.companionName}:${model.submissionCount}`;
+  const seed = `${model.guestFullName || model.guestName}:${model.companionFullName || model.companionName}:${model.submissionCount}`;
   const random = createSeededRandom(seed);
 
   return Array.from({ length: submissionCount }, (_, index) => ({
@@ -127,6 +254,47 @@ export function createAmbientStars(model) {
     left: `${(8 + random() * 84).toFixed(2)}%`,
     top: `${(10 + ((index + random()) / submissionCount) * 62).toFixed(2)}%`
   }));
+}
+
+function appendDisplayName(label, name) {
+  const value = String(name || "").trim();
+
+  if (!value) {
+    label.textContent = "";
+    return;
+  }
+
+  const compact = value.replace(/\s+/g, "");
+  if (value.includes(" ") || value.includes("-") || compact.length <= 9) {
+    label.textContent = value;
+    return;
+  }
+
+  const vowels = new Set(["а", "ә", "е", "ё", "и", "о", "ө", "у", "ү", "ы", "э", "ю", "я"]);
+  const midpoint = Math.floor(value.length / 2);
+  let splitIndex = -1;
+  let bestDistance = Number.POSITIVE_INFINITY;
+
+  for (let index = 2; index < value.length - 2; index += 1) {
+    const char = value[index].toLowerCase();
+    if (!vowels.has(char)) {
+      continue;
+    }
+
+    const candidateIndex = index + 1;
+    const distance = Math.abs(candidateIndex - midpoint);
+    if (distance < bestDistance) {
+      bestDistance = distance;
+      splitIndex = candidateIndex;
+    }
+  }
+
+  if (splitIndex === -1) {
+    label.textContent = value;
+    return;
+  }
+
+  label.append(value.slice(0, splitIndex), document.createElement("wbr"), value.slice(splitIndex));
 }
 
 function createStarElement(star, { named = false } = {}) {
@@ -155,7 +323,7 @@ function createStarElement(star, { named = false } = {}) {
 
   const label = document.createElement("span");
   label.className = "finale-star__label";
-  label.textContent = star.name;
+  appendDisplayName(label, star.name);
   element.append(icon, label);
 
   return element;

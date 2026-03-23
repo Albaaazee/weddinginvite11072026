@@ -41,9 +41,10 @@ module.exports = { buildFinaleModel, createNamedStars, renderFinale, loadSubmiss
 
 test("attending solo builds one named star and approved body copy", () => {
   const { buildFinaleModel, createNamedStars } = loadFinaleModule();
-  const model = buildFinaleModel({ guestName: "Анна", attendanceBranch: "attending" });
+  const model = buildFinaleModel({ guestName: "Анна Петрова", attendanceBranch: "attending" });
 
   assert.equal(model.heading, "Новая звезда уже на нашем небе");
+  assert.equal(model.guestName, "Анна");
   assert.equal(
     model.body,
     "Спасибо, что откликнулись и будете рядом с нами в этот день. Наше небо уже светится теплее благодаря вам."
@@ -52,16 +53,20 @@ test("attending solo builds one named star and approved body copy", () => {
   const stars = createNamedStars(model);
   assert.equal(stars.length, 1);
   assert.equal(stars[0].size, 1.36);
+  assert.equal(stars[0].name, "Анна");
 });
 
 test("attending duo builds two named stars and approved duo body copy", () => {
   const { buildFinaleModel, createNamedStars } = loadFinaleModule();
   const model = buildFinaleModel({
-    guestName: "Анна",
-    companionName: "Иван",
+    guestName: "Анна Петрова",
+    companionName: "Иван Смирнов",
     attendanceBranch: "attending"
   });
 
+  assert.equal(model.heading, "Новые звезды на нашем небе");
+  assert.equal(model.guestName, "Анна");
+  assert.equal(model.companionName, "Иван");
   assert.equal(
     model.body,
     "Анна и Иван, спасибо, что откликнулись и будете рядом с нами в этот день. Наше небо уже светится теплее благодаря вам двоим."
@@ -73,12 +78,17 @@ test("attending duo builds two named stars and approved duo body copy", () => {
     Array.from(stars, (star) => star.size),
     [1.24, 1.14]
   );
+  assert.deepEqual(
+    Array.from(stars, (star) => star.name),
+    ["Анна", "Иван"]
+  );
 });
 
 test("declined solo builds one named star and approved decline body copy", () => {
   const { buildFinaleModel, createNamedStars } = loadFinaleModule();
-  const model = buildFinaleModel({ guestName: "Анна", attendanceBranch: "declined" });
+  const model = buildFinaleModel({ guestName: "Анна Петрова", attendanceBranch: "declined" });
 
+  assert.equal(model.guestName, "Анна");
   assert.equal(
     model.body,
     "Спасибо, что откликнулись. Даже если в этот день вы не рядом, ваше имя всё равно остаётся частью нашего неба."
@@ -91,11 +101,14 @@ test("declined solo builds one named star and approved decline body copy", () =>
 test("declined duo builds two named stars and approved decline duo body copy", () => {
   const { buildFinaleModel, createNamedStars } = loadFinaleModule();
   const model = buildFinaleModel({
-    guestName: "Анна",
-    companionName: "Иван",
+    guestName: "Анна Петрова",
+    companionName: "Иван Смирнов",
     attendanceBranch: "declined"
   });
 
+  assert.equal(model.heading, "Новые звезды на нашем небе");
+  assert.equal(model.guestName, "Анна");
+  assert.equal(model.companionName, "Иван");
   assert.equal(
     model.body,
     "Анна и Иван, спасибо, что откликнулись. Даже если в этот день вы не рядом, ваши имена всё равно остаются частью нашего неба."
@@ -103,4 +116,26 @@ test("declined duo builds two named stars and approved decline duo body copy", (
 
   const stars = createNamedStars(model);
   assert.equal(stars.length, 2);
+});
+
+test("heuristic prefers first name when surname is entered first", () => {
+  const { buildFinaleModel, createNamedStars } = loadFinaleModule();
+  const model = buildFinaleModel({
+    guestName: "Иванов Антон",
+    companionName: "Петрова Лиана",
+    attendanceBranch: "attending"
+  });
+
+  assert.equal(model.guestName, "Антон");
+  assert.equal(model.companionName, "Лиана");
+  assert.equal(
+    model.body,
+    "Антон и Лиана, спасибо, что откликнулись и будете рядом с нами в этот день. Наше небо уже светится теплее благодаря вам двоим."
+  );
+
+  const stars = createNamedStars(model);
+  assert.deepEqual(
+    Array.from(stars, (star) => star.name),
+    ["Антон", "Лиана"]
+  );
 });

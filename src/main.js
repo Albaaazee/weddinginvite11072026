@@ -1,7 +1,8 @@
-import { initOrbit, ORBIT_CONFIG } from "./core/orbit.js";
-import { getConstellationBuildDuration, initConstellation } from "./core/constellation.js";
-import { buildFinaleModel, loadSubmissionCount, renderFinale } from "./features/finale.js";
-import { initFinaleAudio } from "./features/audio.js";
+import { initOrbit, ORBIT_CONFIG } from "./core/orbit.js?v=20260323b";
+import { getConstellationBuildDuration, initConstellation } from "./core/constellation.js?v=20260323b";
+import { buildFinaleModel, loadSubmissionCount, renderFinale } from "./features/finale.js?v=20260323b";
+import { initFinaleAudio } from "./features/audio.js?v=20260323b";
+import { initSiteLocale, onLocaleChange, t } from "./features/i18n.js?v=20260323b";
 
 function getGuestPlanetFromUrl() {
   const params = new URLSearchParams(window.location.search);
@@ -276,6 +277,8 @@ function initRsvpForm(root = document) {
     Array.from(form.querySelectorAll("[data-error-for]")).map((node) => [node.dataset.errorFor, node])
   );
   let finaleRenderVersion = 0;
+  let latestFinalePayload = null;
+  let latestSubmissionCount = 1;
   const fieldConfigs = new Map([
     [
       "guestName",
@@ -328,10 +331,11 @@ function initRsvpForm(root = document) {
     status?.classList.remove("is-success", "is-error", "is-pending");
     if (status) {
       status.textContent = "";
+      delete status.dataset.messageKey;
     }
   };
 
-  const setStatus = (type, text) => {
+  const setStatus = (type, messageKey) => {
     if (!status) {
       return;
     }
@@ -340,7 +344,8 @@ function initRsvpForm(root = document) {
     if (type) {
       status.classList.add(type);
     }
-    status.textContent = text;
+    status.dataset.messageKey = messageKey || "";
+    status.textContent = messageKey ? t(messageKey) : "";
   };
 
   const setSubmitting = (isSubmitting) => {
@@ -353,6 +358,7 @@ function initRsvpForm(root = document) {
   const clearErrors = () => {
     errorNodes.forEach((node) => {
       node.textContent = "";
+      delete node.dataset.messageKey;
     });
     fieldConfigs.forEach((_, key) => {
       setFieldInvalid(key, false);
@@ -360,18 +366,20 @@ function initRsvpForm(root = document) {
     clearStatus();
   };
 
-  const setError = (key, text) => {
+  const setError = (key, messageKey) => {
     const node = errorNodes.get(key);
     if (node) {
-      node.textContent = text;
+      node.dataset.messageKey = messageKey || "";
+      node.textContent = messageKey ? t(messageKey) : "";
     }
-    setFieldInvalid(key, Boolean(text));
+    setFieldInvalid(key, Boolean(messageKey));
   };
 
   const clearFieldError = (key) => {
     const node = errorNodes.get(key);
     if (node) {
       node.textContent = "";
+      delete node.dataset.messageKey;
     }
     setFieldInvalid(key, false);
   };
@@ -386,10 +394,12 @@ function initRsvpForm(root = document) {
       return;
     }
 
+    latestFinalePayload = payload;
     finaleRenderVersion += 1;
     const renderVersion = finaleRenderVersion;
     let currentModel = buildFinaleModel(payload);
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    latestSubmissionCount = currentModel.submissionCount;
 
     finaleStage.hidden = false;
     renderFinale(finaleScreen, currentModel);
@@ -405,9 +415,31 @@ function initRsvpForm(root = document) {
       return;
     }
 
+    latestSubmissionCount = submissionCount;
     currentModel = buildFinaleModel(payload, { submissionCount });
     renderFinale(finaleScreen, currentModel);
   };
+
+  onLocaleChange(() => {
+    errorNodes.forEach((node) => {
+      if (node.dataset.messageKey) {
+        node.textContent = t(node.dataset.messageKey);
+      }
+    });
+
+    if (status?.dataset.messageKey) {
+      status.textContent = t(status.dataset.messageKey);
+    }
+
+    if (
+      latestFinalePayload &&
+      finaleStage instanceof HTMLElement &&
+      finaleScreen instanceof HTMLElement &&
+      !finaleStage.hidden
+    ) {
+      renderFinale(finaleScreen, buildFinaleModel(latestFinalePayload, { submissionCount: latestSubmissionCount }));
+    }
+  });
 
   const toggleAttendanceSections = () => {
     const isAttending = getRadioValue("attendance") === "yes";
@@ -494,31 +526,31 @@ function initRsvpForm(root = document) {
     };
 
     if (guestName.length < 2) {
-      setError("guestName", "Пожалуйста, укажите имя и фамилию.");
+      setError("guestName", "rsvp.error.guestName");
       hasError = true;
       setFirstInvalidControl(guestNameInput);
     }
 
     if (!attendance) {
-      setError("attendance", "Пожалуйста, выберите вариант ответа.");
+      setError("attendance", "rsvp.error.attendance");
       hasError = true;
       setFirstInvalidControl(attendanceRadios[0]);
     }
 
     if (isAttending && companionName.length === 1) {
-      setError("companionName", "Укажите имя и фамилию спутника/спутницы или оставьте поле пустым.");
+      setError("companionName", "rsvp.error.companionName");
       hasError = true;
       setFirstInvalidControl(companionInput);
     }
 
     if (isAttending && !earlyArrival) {
-      setError("earlyArrival", "Пожалуйста, выберите вариант ответа.");
+      setError("earlyArrival", "rsvp.error.earlyArrival");
       hasError = true;
       setFirstInvalidControl(earlyArrivalRadios[0]);
     }
 
     if (hasError) {
-      setStatus("is-error", "Пожалуйста, заполните обязательные поля.");
+      setStatus("is-error", "rsvp.error.form");
       firstInvalidControl?.focus();
       return;
     }
@@ -539,21 +571,21 @@ function initRsvpForm(root = document) {
     console.info("[RSVP] Payload ready to send", payload);
 
     if (!endpoint) {
-      setStatus("is-success", "Ответ принят. Финальная сцена уже открыта для вас.");
+      setStatus("is-success", "rsvp.status.successLocal");
       await finalePromise;
       return;
     }
 
     setSubmitting(true);
-    setStatus("is-pending", "Сохраняем ваш ответ...");
+    setStatus("is-pending", "rsvp.status.pending");
 
     try {
       await submitRsvpToEndpoint(endpoint, payload);
-      setStatus("is-success", "Ответ сохранён. Финальная сцена уже открыта для вас.");
+      setStatus("is-success", "rsvp.status.success");
       await finalePromise;
     } catch (error) {
       console.error("[RSVP] Submit failed", error);
-      setStatus("is-error", "Не удалось отправить ответ. Финальная сцена ниже уже обновлена локально, но ответ стоит повторить позже.");
+      setStatus("is-error", "rsvp.status.error");
       await finalePromise;
     } finally {
       setSubmitting(false);
@@ -698,13 +730,23 @@ function initInviteOpen({ target, cta, reduceMotion, onOpen }) {
   };
 
   let activePlanet = null;
+  const refreshTriggerLabels = () => {
+    if (activePlanet) {
+      activePlanet.setAttribute("aria-label", t("hero.openInvite"));
+    }
+
+    if (cta) {
+      cta.setAttribute("aria-label", t("hero.openInvite"));
+    }
+  };
+
   const attachInviteTrigger = (node) => {
     if (!node) {
       return;
     }
 
     node.setAttribute("role", "button");
-    node.setAttribute("aria-label", "Открыть приглашение");
+    node.setAttribute("aria-label", t("hero.openInvite"));
     node.tabIndex = 0;
     node.addEventListener("click", openInvite);
     node.addEventListener("keydown", handleKeyOpen);
@@ -724,6 +766,8 @@ function initInviteOpen({ target, cta, reduceMotion, onOpen }) {
   if (cta) {
     cta.removeAttribute("aria-hidden");
   }
+
+  onLocaleChange(refreshTriggerLabels);
 
   return {
     activate(planet) {
@@ -749,6 +793,7 @@ function initInviteOpen({ target, cta, reduceMotion, onOpen }) {
 }
 
 function boot() {
+  initSiteLocale();
   const heroStage = document.querySelector("[data-hero-stage]");
   const leftPlanet = document.querySelector('[data-planet="left"]');
   const rightPlanet = document.querySelector('[data-planet="right"]');
@@ -810,10 +855,10 @@ function boot() {
   const memoryAssetsReady = preloadImages([
     "./assets/memory-left.png",
     "./assets/memory-right.png",
-    "./assets/сердце.png",
-    "./assets/маленькая планета.png",
-    "./assets/башкирия.png",
-    "./assets/ульяновск.png",
+    "./assets/%D1%81%D0%B5%D1%80%D0%B4%D1%86%D0%B5.png",
+    "./assets/%D0%BC%D0%B0%D0%BB%D0%B5%D0%BD%D1%8C%D0%BA%D0%B0%D1%8F%20%D0%BF%D0%BB%D0%B0%D0%BD%D0%B5%D1%82%D0%B0.png",
+    "./assets/%D0%B1%D0%B0%D1%88%D0%BA%D0%B8%D1%80%D0%B8%D1%8F.png",
+    "./assets/%D1%83%D0%BB%D1%8C%D1%8F%D0%BD%D0%BE%D0%B2%D1%81%D0%BA.png",
     "./assets/planet-center.png",
     "./assets/finale-guest-star-crop.png",
     "./assets/трубка.png",

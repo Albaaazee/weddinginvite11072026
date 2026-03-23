@@ -1,3 +1,8 @@
+function translate(key, fallback) {
+  const translator = globalThis.__inviteI18n?.t;
+  return typeof translator === "function" ? translator(key) : fallback;
+}
+
 function resolveAudioElements(root) {
   if (!(root instanceof HTMLElement) && root !== document) {
     return {};
@@ -25,17 +30,25 @@ export function setAudioState(root, state) {
     toggle.disabled = state === "unavailable";
     toggle.textContent = state === "playing" ? "mute" : "sound";
     toggle.setAttribute("aria-pressed", state === "playing" ? "true" : "false");
-    toggle.setAttribute("aria-label", state === "playing" ? "Выключить музыку" : "Включить музыку");
-    toggle.title = state === "playing" ? "Выключить музыку" : "Включить музыку";
+    toggle.setAttribute(
+      "aria-label",
+      state === "playing"
+        ? translate("audio.toggle.disable", "Выключить музыку")
+        : translate("audio.toggle.enable", "Включить музыку")
+    );
+    toggle.title =
+      state === "playing"
+        ? translate("audio.toggle.disable", "Выключить музыку")
+        : translate("audio.toggle.enable", "Включить музыку");
   }
 
   if (status instanceof HTMLElement) {
     const messages = {
-      idle: "Музыка готова.",
-      blocked: "Автозапуск заблокирован. Включите музыку одним тапом.",
-      playing: "Музыка уже звучит.",
-      muted: "Музыка выключена.",
-      unavailable: "Музыкальный файл пока не подключён."
+      idle: translate("audio.status.idle", "Музыка готова."),
+      blocked: translate("audio.status.blocked", "Автозапуск заблокирован. Включите музыку одним тапом."),
+      playing: translate("audio.status.playing", "Музыка уже звучит."),
+      muted: translate("audio.status.muted", "Музыка выключена."),
+      unavailable: translate("audio.status.unavailable", "Музыкальный файл пока не подключён.")
     };
 
     status.textContent = messages[state] || messages.idle;
@@ -118,6 +131,10 @@ export function initFinaleAudio(root, options = {}) {
     }
   };
 
+  const handleLocaleChange = () => {
+    updateState(currentState);
+  };
+
   const handleError = () => {
     updateState("unavailable");
   };
@@ -136,6 +153,7 @@ export function initFinaleAudio(root, options = {}) {
   toggle?.addEventListener("click", toggleAudio);
   audio.addEventListener("loadeddata", handleLoaded);
   audio.addEventListener("error", handleError);
+  window.addEventListener("invite:localechange", handleLocaleChange);
 
   if (!source) {
     return {
@@ -146,6 +164,7 @@ export function initFinaleAudio(root, options = {}) {
         toggle?.removeEventListener("click", toggleAudio);
         audio.removeEventListener("loadeddata", handleLoaded);
         audio.removeEventListener("error", handleError);
+        window.removeEventListener("invite:localechange", handleLocaleChange);
       }
     };
   }
@@ -173,6 +192,7 @@ export function initFinaleAudio(root, options = {}) {
       toggle?.removeEventListener("click", toggleAudio);
       audio.removeEventListener("loadeddata", handleLoaded);
       audio.removeEventListener("error", handleError);
+      window.removeEventListener("invite:localechange", handleLocaleChange);
       audio.pause();
     }
   };

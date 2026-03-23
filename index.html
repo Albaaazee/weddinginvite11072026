@@ -5,9 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Свадебное приглашение</title>
     <link rel="preload" as="image" href="./assets/finale-guest-star-crop.png" />
-    <link rel="stylesheet" href="styles.css?v=20260321ah" />
+    <link rel="preload" as="image" href="./assets/Татар.png" />
+    <link rel="stylesheet" href="styles.css?v=20260323b" />
   </head>
   <body>
+    <div class="site-locale-control">
+      <button class="site-locale-toggle" type="button" data-locale-toggle aria-label="Татарчага күчү" title="Татарчага күчү">
+        <img class="site-locale-toggle__image" src="./assets/Татар.png" alt="" loading="eager" decoding="async" />
+      </button>
+    </div>
+
     <main class="page">
       <section class="hero-stage" data-hero-stage data-stage="calm" aria-label="Пролог">
         <div class="preload-glow" aria-hidden="true"></div>
@@ -37,6 +44,7 @@
             </div>
 
             <div class="constellation-wrap" aria-hidden="true">
+              <div class="hero-date" data-hero-date>11.07.2026</div>
               <svg class="constellation" viewBox="0 0 920 540" preserveAspectRatio="xMidYMid meet" data-constellation>
                 <defs>
                   <linearGradient id="lineGradient" x1="180" y1="130" x2="760" y2="360" gradientUnits="userSpaceOnUse">
@@ -577,9 +585,6 @@
                   <img class="finale-contact-icon" src="./assets/трубка.png" alt="" width="28" height="28" loading="lazy" decoding="async" />
                   <span>8 927 986 17 00</span>
                 </a>
-                <a class="finale-contact-link" href="https://t.me/ulya_wedding_placeholder" target="_blank" rel="noopener noreferrer">
-                  <span>Telegram</span>
-                </a>
                 <a class="finale-contact-link" href="https://www.instagram.com/coffee.with.cinnamon?igsh=Nm13MDhiY3lua2N6" target="_blank" rel="noopener noreferrer">
                   <img class="finale-contact-icon" src="./assets/иснт.png" alt="" width="28" height="28" loading="lazy" decoding="async" />
                   <span>@coffee.with.cinnamon</span>
@@ -591,9 +596,6 @@
                 <a class="finale-contact-link" href="tel:+79964030209">
                   <img class="finale-contact-icon" src="./assets/трубка.png" alt="" width="28" height="28" loading="lazy" decoding="async" />
                   <span>8 996 403 02 09</span>
-                </a>
-                <a class="finale-contact-link" href="https://t.me/albert_wedding_placeholder" target="_blank" rel="noopener noreferrer">
-                  <span>Telegram</span>
                 </a>
                 <a class="finale-contact-link" href="https://www.instagram.com/a_rizee?igsh=bTh0aG5od2djN2s5&utm_source=qr" target="_blank" rel="noopener noreferrer">
                   <img class="finale-contact-icon" src="./assets/иснт.png" alt="" width="28" height="28" loading="lazy" decoding="async" />
@@ -623,6 +625,6 @@
       <span class="site-audio-status" data-audio-status aria-live="polite"></span>
     </div>
 
-    <script type="module" src="./src/main.js?v=20260321ah"></script>
+    <script type="module" src="./src/main.js?v=20260323b"></script>
   </body>
 </html>

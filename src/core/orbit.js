@@ -171,9 +171,10 @@ function getSinglePlanetLayout(guestPlanet) {
       inviteSaturate: 1.16,
       inviteContrast: 1.12,
       inviteBrightness: 1.08,
-      inviteZIndex: 1760,
-      inviteOvershoot: 22,
-      inviteRebound: 10
+      inviteZIndex: 1460,
+      inviteOvershoot: 18,
+      inviteRebound: 8,
+      inviteLaunchDrop: 18
     };
   }
 
@@ -209,9 +210,10 @@ function getSinglePlanetLayout(guestPlanet) {
       inviteSaturate: 1.14,
       inviteContrast: 1.1,
       inviteBrightness: 1.07,
-      inviteZIndex: 1760,
-      inviteOvershoot: 26,
-      inviteRebound: 12
+      inviteZIndex: 1480,
+      inviteOvershoot: 22,
+      inviteRebound: 10,
+      inviteLaunchDrop: 24
   };
 }
 
@@ -238,9 +240,14 @@ export function initOrbit({ leftPlanet, rightPlanet, centerPlanet, guestPlanet =
     center: null
   };
   let memoryLock = null;
+  let previewSequenceId = 0;
+  let activePreviewPlanetKey = null;
+  const previewTimers = new Set();
 
   const getChosenPlanet = () => (focusGuestPlanet === "right" ? rightPlanet : leftPlanet);
   const getOtherPlanet = () => (focusGuestPlanet === "right" ? leftPlanet : rightPlanet);
+  const getPlanetByKey = (planetKey) => (planetKey === "right" ? rightPlanet : leftPlanet);
+  const getOtherPlanetByKey = (planetKey) => (planetKey === "right" ? leftPlanet : rightPlanet);
   const setTrackedState = (planetKey, state) => {
     lastPlanetState[planetKey] = state;
   };
@@ -267,11 +274,26 @@ export function initOrbit({ leftPlanet, rightPlanet, centerPlanet, guestPlanet =
     });
   };
 
+  const clearPreviewTimers = () => {
+    previewTimers.forEach((timer) => {
+      window.clearTimeout(timer);
+    });
+    previewTimers.clear();
+  };
+
+  const clearPreviewState = () => {
+    activePreviewPlanetKey = null;
+    leftPlanet.classList.remove("planet--memory-back", "planet--preview-ready");
+    rightPlanet.classList.remove("planet--memory-back", "planet--preview-ready");
+  };
+
   const startCollapseToSingle = (nextGuestPlanet = focusGuestPlanet) => {
     hasCollapsedToSingle = true;
     pendingCollapseGuestPlanet = null;
     focusGuestPlanet = nextGuestPlanet;
     clearPlanetAnimations();
+    leftPlanet.classList.remove("planet--preview-ready");
+    rightPlanet.classList.remove("planet--preview-ready");
     [leftPlanet, rightPlanet, centerPlanet].forEach((planet) => {
       setPlanetTransition(planet, "none");
     });
@@ -436,6 +458,8 @@ export function initOrbit({ leftPlanet, rightPlanet, centerPlanet, guestPlanet =
       setTrackedState("center", centerState);
 
       if (progress >= 1) {
+        getChosenPlanet().classList.add("planet--preview-ready");
+        getOtherPlanet().classList.remove("planet--preview-ready");
         collapseTransition = null;
         isStopped = true;
       }
@@ -513,7 +537,8 @@ export function initOrbit({ leftPlanet, rightPlanet, centerPlanet, guestPlanet =
       `saturate(${focusLayout.inviteSaturate}) contrast(${focusLayout.inviteContrast}) brightness(${focusLayout.inviteBrightness})`;
     centerPlanet.style.zIndex = String(focusLayout.inviteZIndex);
 
-    const startTransform = `translate(-50%, -50%) translate(${focusLayout.center.x}px, ${focusLayout.center.y}px) scale(${focusLayout.center.scale})`;
+    const startTransform = `translate(-50%, -50%) translate(${focusLayout.chosen.x}px, ${focusLayout.chosen.y + focusLayout.inviteLaunchDrop}px) scale(${focusLayout.center.scale * 0.84})`;
+    const midTransform = `translate(-50%, -50%) translate(${focusLayout.center.x}px, ${focusLayout.center.y + focusLayout.inviteOffsetY * 0.7}px) scale(${focusLayout.inviteScale * 0.95})`;
     const endTransform = `translate(-50%, -50%) translate(${focusLayout.center.x}px, ${focusLayout.center.y + focusLayout.inviteOffsetY}px) scale(${focusLayout.inviteScale})`;
     const overshootTransform = `translate(-50%, -50%) translate(${focusLayout.center.x}px, ${focusLayout.center.y + focusLayout.inviteOffsetY + focusLayout.inviteOvershoot}px) scale(${focusLayout.inviteScale})`;
     const reboundTransform = `translate(-50%, -50%) translate(${focusLayout.center.x}px, ${focusLayout.center.y + focusLayout.inviteOffsetY - focusLayout.inviteRebound}px) scale(${focusLayout.inviteScale})`;
@@ -531,13 +556,14 @@ export function initOrbit({ leftPlanet, rightPlanet, centerPlanet, guestPlanet =
           centerPlanet.animate(
             [
               { transform: startTransform },
-              { transform: overshootTransform, offset: 0.84 },
+              { transform: midTransform, offset: 0.62 },
+              { transform: overshootTransform, offset: 0.86 },
               { transform: reboundTransform, offset: 0.94 },
               { transform: endTransform }
             ],
             {
-              duration: 3100,
-              easing: "cubic-bezier(0.2, 0.82, 0.18, 1)",
+              duration: 3600,
+              easing: "cubic-bezier(0.16, 0.92, 0.18, 1)",
               fill: "forwards"
             }
           );
@@ -550,11 +576,16 @@ export function initOrbit({ leftPlanet, rightPlanet, centerPlanet, guestPlanet =
   };
 
   const playFlip = (showBackFace) => {
+    if (showBackFace) {
+      centerPlanet.classList.add("planet--memory-back");
+    }
+
     planets.forEach((planet) => {
       const baseTransform = planet.style.transform || getComputedStyle(planet).transform;
       const memoryLayer = planet.querySelector(".planet__memory");
+      const isCenterPlanet = planet === centerPlanet;
 
-      if (typeof planet.animate === "function") {
+      if (!isCenterPlanet && typeof planet.animate === "function") {
         planet.animate(
           [
             {
@@ -576,25 +607,98 @@ export function initOrbit({ leftPlanet, rightPlanet, centerPlanet, guestPlanet =
       }
 
       if (memoryLayer && typeof memoryLayer.animate === "function") {
-        memoryLayer.animate(
-          [
-            { opacity: showBackFace ? 0 : 1 },
-            { opacity: showBackFace ? 0.02 : 0.98, offset: 0.45 },
-            { opacity: showBackFace ? 1 : 0 }
-          ],
-          {
-            duration: ORBIT_CONFIG.memoryFlipDuration * 0.8,
-            easing: "cubic-bezier(0.22, 0.72, 0.18, 1)"
-          }
-        );
+        if (isCenterPlanet) {
+          memoryLayer.animate(
+            [
+              {
+                opacity: showBackFace ? 0 : 1,
+                transform: showBackFace ? "scale(0.82)" : "scale(0.96)"
+              },
+              {
+                opacity: showBackFace ? 1 : 0,
+                transform: showBackFace ? "scale(0.96)" : "scale(0.88)"
+              }
+            ],
+            {
+              duration: ORBIT_CONFIG.memoryFlipDuration * 0.82,
+              easing: "cubic-bezier(0.2, 0.76, 0.18, 1)"
+            }
+          );
+        } else {
+          memoryLayer.animate(
+            [
+              { opacity: showBackFace ? 0 : 1 },
+              { opacity: showBackFace ? 0.02 : 0.98, offset: 0.45 },
+              { opacity: showBackFace ? 1 : 0 }
+            ],
+            {
+              duration: ORBIT_CONFIG.memoryFlipDuration * 0.8,
+              easing: "cubic-bezier(0.22, 0.72, 0.18, 1)"
+            }
+          );
+        }
       }
     });
 
     window.setTimeout(() => {
-      [leftPlanet, rightPlanet, centerPlanet].forEach((planet) => {
+      [leftPlanet, rightPlanet].forEach((planet) => {
         planet.classList.toggle("planet--memory-back", showBackFace);
       });
+
+      if (!showBackFace) {
+        centerPlanet.classList.remove("planet--memory-back");
+      }
     }, ORBIT_CONFIG.memoryFlipDuration * 0.5);
+  };
+
+  const playPlanetPreviewFlip = (planet, showBackFace) => {
+    if (!planet) {
+      return;
+    }
+
+    const baseTransform = planet.style.transform || getComputedStyle(planet).transform;
+    const memoryLayer = planet.querySelector(".planet__memory");
+
+    if (typeof planet.animate === "function") {
+      planet.animate(
+        [
+          {
+            transform: `${baseTransform} scaleX(1)`
+          },
+          {
+            transform: `${baseTransform} scaleX(0.18)`,
+            offset: 0.5
+          },
+          {
+            transform: `${baseTransform} scaleX(1)`
+          }
+        ],
+        {
+          duration: ORBIT_CONFIG.memoryFlipDuration,
+          easing: "cubic-bezier(0.22, 0.72, 0.18, 1)"
+        }
+      );
+    }
+
+    if (memoryLayer && typeof memoryLayer.animate === "function") {
+      memoryLayer.animate(
+        [
+          { opacity: showBackFace ? 0 : 1 },
+          { opacity: showBackFace ? 0.02 : 0.98, offset: 0.45 },
+          { opacity: showBackFace ? 1 : 0 }
+        ],
+        {
+          duration: ORBIT_CONFIG.memoryFlipDuration * 0.8,
+          easing: "cubic-bezier(0.22, 0.72, 0.18, 1)"
+        }
+      );
+    }
+
+    const toggleTimer = window.setTimeout(() => {
+      planet.classList.toggle("planet--memory-back", showBackFace);
+      previewTimers.delete(toggleTimer);
+    }, ORBIT_CONFIG.memoryFlipDuration * 0.5);
+    previewTimers.add(toggleTimer);
   };
 
   const playMemorySequence = () => {
@@ -625,6 +729,66 @@ export function initOrbit({ leftPlanet, rightPlanet, centerPlanet, guestPlanet =
     }, ORBIT_CONFIG.memoryFlipDelay + ORBIT_CONFIG.memoryFlipDuration * 2 + ORBIT_CONFIG.memoryPauseDuration + ORBIT_CONFIG.memoryResumeDelay);
   };
 
+  const previewForegroundPlanetMemory = (planetKey) => {
+    if (isMemorySequenceActive || collapseTransition || !hasCollapsedToSingle) {
+      return false;
+    }
+
+    const chosenKey = focusGuestPlanet === "right" ? "right" : "left";
+    if (planetKey !== chosenKey) {
+      return false;
+    }
+
+    if (activePreviewPlanetKey === planetKey) {
+      previewSequenceId += 1;
+      clearPlanetAnimations();
+      clearPreviewTimers();
+      activePreviewPlanetKey = null;
+      playPlanetPreviewFlip(getPlanetByKey(planetKey), false);
+      return true;
+    }
+
+    previewSequenceId += 1;
+    const currentSequenceId = previewSequenceId;
+    clearPlanetAnimations();
+    clearPreviewTimers();
+    clearPreviewState();
+
+    const selectedPlanet = getPlanetByKey(planetKey);
+    const otherPlanet = getOtherPlanetByKey(planetKey);
+    const selectedState = lastPlanetState[planetKey];
+    const otherState = lastPlanetState[planetKey === "right" ? "left" : "right"];
+    const centerState = lastPlanetState.center;
+
+    if (selectedState) {
+      applyPlanetState(selectedPlanet, selectedState);
+    }
+    if (otherState) {
+      applyPlanetState(otherPlanet, otherState);
+    }
+    if (centerState && !invitePlanetArmed) {
+      applyPlanetState(centerPlanet, centerState);
+    }
+
+    selectedPlanet.classList.add("planet--preview-ready");
+    otherPlanet.classList.remove("planet--preview-ready");
+    activePreviewPlanetKey = planetKey;
+
+    playPlanetPreviewFlip(selectedPlanet, true);
+
+    const hideTimer = window.setTimeout(() => {
+      if (currentSequenceId !== previewSequenceId) {
+        return;
+      }
+      activePreviewPlanetKey = null;
+      playPlanetPreviewFlip(selectedPlanet, false);
+      previewTimers.delete(hideTimer);
+    }, ORBIT_CONFIG.memoryFlipDelay + ORBIT_CONFIG.memoryPauseDuration);
+    previewTimers.add(hideTimer);
+
+    return true;
+  };
+
   centerPlanet.style.opacity = "0";
   leftPlanet.style.opacity = "0";
   rightPlanet.style.opacity = "0";
@@ -641,10 +805,12 @@ export function initOrbit({ leftPlanet, rightPlanet, centerPlanet, guestPlanet =
 
   return {
     playMemorySequence,
+    previewForegroundPlanetMemory,
     collapseToSinglePlanet,
     activateInvitePlanet,
     destroy() {
       isStopped = true;
+      clearPreviewTimers();
       window.cancelAnimationFrame(animationFrameId);
       document.removeEventListener("visibilitychange", handleVisibilityChange);
     }
